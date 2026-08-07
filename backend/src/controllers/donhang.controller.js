@@ -63,22 +63,23 @@ async function taoDonHang(req, res) {
       );
     }
 
-    // Nếu đủ hàng → tạo HoaDon + ThanhToan luôn
-    let maHD = null;
+    const hdTrangThai = tatCaDuHang ? 'DaThanhToan' : 'ChuaThanhToan';
+    const ttTrangThai = tatCaDuHang ? 'ThanhCong' : 'ChoThanhToan';
+
+    const [hdResult] = await conn.query(
+      `INSERT INTO HoaDon (MaNV, NgayLap, TongTien, TrangThai, MaDH)
+       VALUES (1, NOW(), ?, ?, ?)`,
+      [tongTien, hdTrangThai, maDH]
+    );
+    const maHD = hdResult.insertId;
+
+    await conn.query(
+      `INSERT INTO ThanhToan (SoTien, PhuongThuc, LoaiTT, TrangThai, NgayTT, MaHD)
+       VALUES (?, ?, 'ThanhToanToanBo', ?, NOW(), ?)`,
+      [tongTien, phuongThucThanhToan, ttTrangThai, maHD]
+    );
+
     if (tatCaDuHang) {
-      const [hdResult] = await conn.query(
-        `INSERT INTO HoaDon (MaNV, NgayLap, TongTien, TrangThai, MaDH)
-         VALUES (1, NOW(), ?, 'DaThanhToan', ?)`,
-        [tongTien, maDH]
-      );
-      maHD = hdResult.insertId;
-
-      await conn.query(
-        `INSERT INTO ThanhToan (SoTien, PhuongThuc, LoaiTT, TrangThai, NgayTT, MaHD)
-         VALUES (?, ?, 'ThanhToanToanBo', 'ThanhCong', NOW(), ?)`,
-        [tongTien, phuongThucThanhToan, maHD]
-      );
-
       for (const item of chiTietItems) {
         await conn.query(
           'UPDATE Banh SET SoLuong = SoLuong - ? WHERE MaBanh = ?',
@@ -171,13 +172,19 @@ async function layChiTietDonHang(req, res) {
 
 async function capNhatVanChuyen(req, res) {
   const { id } = req.params;
-  const { maDVVC, maVanDon } = req.body;
-
-  if (!maDVVC || !maVanDon) {
-    return res.status(400).json({ message: 'Vui lòng cung cấp mã đơn vị vận chuyển và mã vận đơn' });
-  }
+  let { maVanDon } = req.body;
 
   try {
+    const [dvvcRows] = await pool.query('SELECT MaDVVC FROM DonViVanChuyen WHERE TenDVVC = ?', ['Grab']);
+    if (dvvcRows.length === 0) {
+      return res.status(500).json({ message: 'Không tìm thấy đơn vị vận chuyển Grab' });
+    }
+    const maDVVC = dvvcRows[0].MaDVVC;
+
+    if (!maVanDon) {
+      maVanDon = `GRAB${Date.now()}`;
+    }
+
     const [result] = await pool.query(
       `UPDATE DonHang 
        SET MaDVVC = ?, MaVanDon = ?, TrangThai = 'DangGiao' 
@@ -195,13 +202,61 @@ async function capNhatVanChuyen(req, res) {
   }
 }
 
+async function xacNhanHoanThanhDonHang(req, res) {
+  const { id } = req.params;
+
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+
+    const [dhRows] = await conn.query('SELECT TrangThai, TongTien FROM DonHang WHERE MaDH = ? FOR UPDATE', [id]);
+    if (dhRows.length === 0) {
+      await conn.rollback();
+      return res.status(404).json({ message: 'Không tìm thấy đơn hàng' });
+    }
+    
+    const dh = dhRows[0];
+    if (dh.TrangThai !== 'DangXuLy' && dh.TrangThai !== 'DaGiao') {
+      await conn.rollback();
+      return res.status(400).json({ message: 'Đơn hàng không ở trạng thái hợp lệ để hoàn thành' });
+    }
+
+    await conn.query(`UPDATE DonHang SET TrangThai = 'HoanThanh' WHERE MaDH = ?`, [id]);
+
+    const [hdRows] = await conn.query('SELECT MaHD FROM HoaDon WHERE MaDH = ?', [id]);
+    if (hdRows.length > 0) {
+      const maHD = hdRows[0].MaHD;
+      await conn.query(`UPDATE HoaDon SET TrangThai = 'DaThanhToan' WHERE MaHD = ?`, [maHD]);
+      await conn.query(`UPDATE ThanhToan SET TrangThai = 'ThanhCong', NgayTT = NOW() WHERE MaHD = ?`, [maHD]);
+    } else {
+      const maNV = req.user.maNguoiDung || 1;
+      const [newHd] = await conn.query(
+        `INSERT INTO HoaDon (MaNV, NgayLap, TongTien, TrangThai, MaDH) VALUES (?, NOW(), ?, 'DaThanhToan', ?)`,
+        [maNV, dh.TongTien, id]
+      );
+      await conn.query(
+        `INSERT INTO ThanhToan (SoTien, PhuongThuc, LoaiTT, TrangThai, NgayTT, MaHD) VALUES (?, 'TienMat', 'ThanhToanToanBo', 'ThanhCong', NOW(), ?)`,
+        [dh.TongTien, newHd.insertId]
+      );
+    }
+
+    await conn.commit();
+    res.json({ message: 'Xác nhận hoàn tất đơn hàng thành công' });
+  } catch (err) {
+    await conn.rollback();
+    res.status(500).json({ message: 'Lỗi xác nhận hoàn tất đơn hàng', error: err.message });
+  } finally {
+    conn.release();
+  }
+}
+
 async function layDonHangDangXuLy(req, res) {
   try {
     const [rows] = await pool.query(
       `SELECT dh.*, u.HoTen as TenKhachHang 
        FROM DonHang dh 
        LEFT JOIN KhachHang u ON dh.MaKH = u.MaTK 
-       WHERE dh.TrangThai = 'DangXuLy' 
+       WHERE dh.TrangThai IN ('DangXuLy', 'DangGiao', 'DaGiao') 
        ORDER BY dh.NgayDat ASC`
     );
     res.json(rows);
@@ -210,4 +265,26 @@ async function layDonHangDangXuLy(req, res) {
   }
 }
 
-module.exports = { taoDonHang, layDonHangCuaToi, layChiTietDonHang, capNhatVanChuyen, layDonHangDangXuLy };
+async function khachHangXacNhanDaGiao(req, res) {
+  const maKH = req.user.maNguoiDung;
+  const { id } = req.params;
+
+  try {
+    const [result] = await pool.query(
+      `UPDATE DonHang 
+       SET TrangThai = 'DaGiao' 
+       WHERE MaDH = ? AND MaKH = ? AND TrangThai = 'DangGiao'`,
+      [id, maKH]
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(400).json({ message: 'Không thể xác nhận đã giao. Đơn hàng không tồn tại hoặc không ở trạng thái Đang giao.' });
+    }
+
+    res.json({ message: 'Xác nhận đã giao hàng thành công' });
+  } catch (err) {
+    res.status(500).json({ message: 'Lỗi xác nhận đã giao', error: err.message });
+  }
+}
+
+module.exports = { taoDonHang, layDonHangCuaToi, layChiTietDonHang, capNhatVanChuyen, layDonHangDangXuLy, xacNhanHoanThanhDonHang, khachHangXacNhanDaGiao };

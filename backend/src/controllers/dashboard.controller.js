@@ -11,7 +11,7 @@ async function doanhThu(req, res) {
               SUM(h.TongTien) AS tongTien
        FROM HoaDon h
        WHERE h.TrangThai = 'DaThanhToan'
-         AND h.NgayLap BETWEEN ? AND ?
+         AND DATE(h.NgayLap) BETWEEN ? AND ?
        GROUP BY DATE(h.NgayLap)
        ORDER BY ngay ASC`,
             [from, to]
@@ -46,7 +46,7 @@ async function topSanPham(req, res) {
        JOIN Banh b ON ct.MaBanh = b.MaBanh
        JOIN DonHang d ON ct.MaDH = d.MaDH
        WHERE d.TrangThai != 'DaHuy'
-         AND d.NgayDat BETWEEN ? AND ?
+         AND DATE(d.NgayDat) BETWEEN ? AND ?
        GROUP BY b.MaBanh, b.TenBanh
        ORDER BY tongBan DESC
        LIMIT 5`,
@@ -170,18 +170,25 @@ async function diDonHangSanXuat(req, res) {
                 );
             }
 
-            const [hdResult] = await conn.query(
-                `INSERT INTO HoaDon (MaNV, NgayLap, TongTien, TrangThai, MaDH)
-                 VALUES (1, NOW(), ?, 'DaThanhToan', ?)`,
-                [tongTien, maDH]
-            );
-            const maHD = hdResult.insertId;
+            const [hdRows] = await conn.query('SELECT MaHD FROM HoaDon WHERE MaDH = ?', [maDH]);
+            if (hdRows.length > 0) {
+                const hdId = hdRows[0].MaHD;
+                await conn.query(`UPDATE HoaDon SET TrangThai = 'DaThanhToan' WHERE MaHD = ?`, [hdId]);
+                await conn.query(`UPDATE ThanhToan SET TrangThai = 'ThanhCong', NgayTT = NOW() WHERE MaHD = ?`, [hdId]);
+            } else {
+                const [hdResult] = await conn.query(
+                    `INSERT INTO HoaDon (MaNV, NgayLap, TongTien, TrangThai, MaDH)
+                     VALUES (1, NOW(), ?, 'DaThanhToan', ?)`,
+                    [tongTien, maDH]
+                );
+                const hdId = hdResult.insertId;
 
-            await conn.query(
-                `INSERT INTO ThanhToan (SoTien, PhuongThuc, LoaiTT, TrangThai, NgayTT, MaHD)
-                 VALUES (?, 'TienMat', 'ThanhToanToanBo', 'ThanhCong', NOW(), ?)`,
-                [tongTien, maHD]
-            );
+                await conn.query(
+                    `INSERT INTO ThanhToan (SoTien, PhuongThuc, LoaiTT, TrangThai, NgayTT, MaHD)
+                     VALUES (?, 'TienMat', 'ThanhToanToanBo', 'ThanhCong', NOW(), ?)`,
+                    [tongTien, hdId]
+                );
+            }
 
             await conn.query(
                 `UPDATE DonHang SET TrangThai = 'DangXuLy' WHERE MaDH = ?`,

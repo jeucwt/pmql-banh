@@ -77,7 +77,7 @@ export default function CheckoutPage() {
                 },
                 body: JSON.stringify({
                     items: items.map(i => ({ maBanh: i.maBanh, maSize: i.maSize, soLuong: i.soLuong })),
-                    // phuongThucThanhToan: paymentMethod (backend might ignore this)
+                    phuongThucThanhToan: paymentMethod === 'transfer' ? 'ChuyenKhoan' : paymentMethod === 'card' ? 'The' : 'TienMat'
                 }),
             });
 

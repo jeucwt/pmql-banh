@@ -32,6 +32,10 @@ const DashBoardItems = [
     {
         label: "Đơn chờ sản xuất",
         href: "/dashboard/don-cho-sx",
+    },
+    {
+        label: "Quản lý giao hàng",
+        href: "/dashboard/giao-hang",
     }
 ];
 

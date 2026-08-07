@@ -48,6 +48,7 @@ export default function OrderDetailPage({
     const [chiTiet, setChiTiet] = useState<ChiTiet[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [submitting, setSubmitting] = useState(false);
     const router = useRouter();
 
     useEffect(() => {
@@ -71,6 +72,28 @@ export default function OrderDetailPage({
             .catch((err) => setError(err.message))
             .finally(() => setLoading(false));
     }, [id]);
+
+    const handleConfirmReceived = async () => {
+        if (!confirm("Bạn xác nhận đã nhận được đơn hàng này?")) return;
+        setSubmitting(true);
+        try {
+            const token = localStorage.getItem("tiem_banh_token");
+            const res = await fetch(`http://localhost:3001/api/donhang/${id}/da-giao`, {
+                method: "PATCH",
+                headers: { Authorization: `Bearer ${token}` },
+            });
+            if (!res.ok) {
+                const data = await res.json();
+                throw new Error(data.message || "Lỗi xác nhận");
+            }
+            alert("Xác nhận đã giao hàng thành công!");
+            window.location.reload();
+        } catch (e: any) {
+            alert(e.message);
+        } finally {
+            setSubmitting(false);
+        }
+    };
 
     if (loading) {
         return (
@@ -196,6 +219,20 @@ export default function OrderDetailPage({
                         {tongTien} ₫
                     </span>
                 </div>
+
+                {/* Hành động */}
+                {donHang.TrangThai === "DangGiao" && (
+                    <div className="mt-6 flex justify-end">
+                        <button
+                            onClick={handleConfirmReceived}
+                            disabled={submitting}
+                            className="px-6 py-2 rounded-xl font-semibold text-sm transition-colors text-white disabled:opacity-50"
+                            style={{ backgroundColor: "#27AE60" }}
+                        >
+                            {submitting ? "Đang xử lý..." : "Xác nhận đã nhận hàng"}
+                        </button>
+                    </div>
+                )}
 
                 {/* Back button */}
                 <div className="mt-6">

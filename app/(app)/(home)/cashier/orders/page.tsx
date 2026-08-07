@@ -29,7 +29,6 @@ export default function CashierOrdersPage() {
     const [isLoading, setIsLoading] = useState(true);
 
     const [selectedOrder, setSelectedOrder] = useState<number | null>(null);
-    const [maDVVC, setMaDVVC] = useState<number | "">("");
     const [maVanDon, setMaVanDon] = useState("");
     const [submitting, setSubmitting] = useState(false);
 
@@ -43,11 +42,6 @@ export default function CashierOrdersPage() {
             const token = localStorage.getItem("tiem_banh_token");
             const headers = { Authorization: `Bearer ${token}` };
 
-            // Fetch DVVC
-            const resDvvc = await fetch(`${API_URL}/api/dvvc`, { headers });
-            if (resDvvc.ok) setDvvcs(await resDvvc.json());
-
-            // Fetch DonHang DangXuLy
             const resDh = await fetch(`${API_URL}/api/donhang/dangxuly`, { headers });
             if (resDh.ok) setOrders(await resDh.json());
         } catch (e) {
@@ -58,8 +52,8 @@ export default function CashierOrdersPage() {
     }
 
     async function handleAssignShipping(maDH: number) {
-        if (!maDVVC || !maVanDon) {
-            alert("Vui lòng chọn đơn vị vận chuyển và nhập mã vận đơn");
+        if (!maVanDon) {
+            alert("Vui lòng nhập mã vận đơn");
             return;
         }
 
@@ -72,7 +66,7 @@ export default function CashierOrdersPage() {
                     "Content-Type": "application/json",
                     Authorization: `Bearer ${token}`
                 },
-                body: JSON.stringify({ maDVVC, maVanDon })
+                body: JSON.stringify({ maVanDon })
             });
 
             if (!res.ok) {
@@ -80,15 +74,41 @@ export default function CashierOrdersPage() {
                 throw new Error(data.message || "Lỗi cập nhật");
             }
 
-            alert("Giao hàng thành công!");
+            alert("Gán vận chuyển Grab thành công!");
             setSelectedOrder(null);
-            setMaDVVC("");
             setMaVanDon("");
             fetchData();
         } catch (e: any) {
             alert(e.message);
         } finally {
             setSubmitting(false);
+        }
+    }
+
+    async function handleCompleteOrder(maDH: number) {
+        if (!confirm(`Bạn có chắc chắn muốn xác nhận hoàn tất đơn hàng #${maDH}? Hành động này không thể hoàn tác và hóa đơn sẽ được chốt.`)) {
+            return;
+        }
+
+        try {
+            const token = localStorage.getItem("tiem_banh_token");
+            const res = await fetch(`${API_URL}/api/donhang/${maDH}/complete`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                }
+            });
+
+            if (!res.ok) {
+                const data = await res.json();
+                throw new Error(data.message || "Lỗi cập nhật");
+            }
+
+            alert("Xác nhận hoàn tất đơn hàng thành công!");
+            fetchData();
+        } catch (e: any) {
+            alert(e.message);
         }
     }
 
@@ -132,17 +152,9 @@ export default function CashierOrdersPage() {
                                 {selectedOrder === order.MaDH ? (
                                     <div className="mt-4 p-4 bg-[#FFF8F0] rounded-xl border border-[#CCBEB1]">
                                         <p className="text-sm font-semibold mb-3" style={{ color: "#664930" }}>Nhập thông tin giao hàng</p>
-                                        <select
-                                            value={maDVVC}
-                                            onChange={e => setMaDVVC(Number(e.target.value))}
-                                            className="w-full mb-3 p-2.5 rounded-lg border border-[#CCBEB1] bg-white text-sm focus:outline-none focus:ring-1 focus:ring-[#664930]"
-                                            style={{ color: "#664930" }}
-                                        >
-                                            <option value="">-- Chọn ĐVVC --</option>
-                                            {dvvcs.map(dv => (
-                                                <option key={dv.MaDVVC} value={dv.MaDVVC}>{dv.TenDVVC}</option>
-                                            ))}
-                                        </select>
+                                        <div className="w-full mb-3 p-2.5 rounded-lg border border-[#CCBEB1] bg-gray-100 text-sm" style={{ color: "#664930" }}>
+                                            Đơn vị: <strong>Grab</strong>
+                                        </div>
                                         <input
                                             type="text"
                                             placeholder="Mã vận đơn..."
@@ -169,17 +181,24 @@ export default function CashierOrdersPage() {
                                         </div>
                                     </div>
                                 ) : (
-                                    <button
-                                        onClick={() => {
-                                            setSelectedOrder(order.MaDH);
-                                            setMaDVVC("");
-                                            setMaVanDon("");
-                                        }}
-                                        className="w-full py-2.5 rounded-xl font-semibold text-sm mt-2 transition-all"
-                                        style={{ backgroundColor: "#FFDBBB", color: "#664930" }}
-                                    >
-                                        Giao cho ĐVVC
-                                    </button>
+                                    <div className="flex gap-2 mt-2">
+                                        <button
+                                            onClick={() => {
+                                                setSelectedOrder(order.MaDH);
+                                                setMaVanDon(`GRAB${Date.now()}`);
+                                            }}
+                                            className="flex-1 py-2.5 rounded-xl font-semibold text-sm transition-all"
+                                            style={{ backgroundColor: "#FFDBBB", color: "#664930" }}
+                                        >
+                                            Xác nhận đi đơn
+                                        </button>
+                                        <button
+                                            onClick={() => handleCompleteOrder(order.MaDH)}
+                                            className="flex-1 py-2.5 rounded-xl font-semibold text-sm transition-all bg-green-500 text-white hover:bg-green-600"
+                                        >
+                                            Hoàn tất
+                                        </button>
+                                    </div>
                                 )}
                             </div>
                         ))}
