@@ -23,6 +23,7 @@ Tất cả các API đều chạy tại Base URL: **`http://localhost:3001`**
 - **POST** `/api/auth/register` : Đăng ký tài khoản khách hàng mới.
 
 ### 2. Khách Hàng (Customer) - Bánh & Đơn Hàng
+- **GET** `/api/loaibanh/` : Lấy danh sách các loại bánh.
 - **GET** `/api/banh/` : Lấy danh sách các bánh đang mở bán.
 - **GET** `/api/banh/:id` : Lấy thông tin chi tiết một loại bánh (dành cho người dùng).
 - **GET** `/api/kh/me` : Lấy thông tin hồ sơ của khách hàng hiện tại (Cần Token khách hàng).
@@ -30,11 +31,13 @@ Tất cả các API đều chạy tại Base URL: **`http://localhost:3001`**
 - **POST** `/api/donhang/` : Khách hàng tạo đơn hàng mới.
 - **GET** `/api/donhang/me` : Lấy danh sách các đơn hàng mà khách hàng đã đặt.
 - **GET** `/api/donhang/:id` : Xem chi tiết một đơn hàng cụ thể.
+- **PATCH** `/api/donhang/:id/da-giao` : Khách hàng xác nhận đã nhận được hàng.
 
 ### 3. Quản Lý Bánh & Công Thức (Admin/Quản Lý)
 - **GET** `/api/admin/banh/` : Xem toàn bộ danh sách bánh trong kho (Cần Token Quản Lý).
 - **GET** `/api/admin/banh/:id` : Xem chi tiết một sản phẩm bánh theo ID.
 - **POST** `/api/admin/banh/` : Thêm một loại bánh mới vào hệ thống.
+- **POST** `/api/admin/banh/upload` : Upload hình ảnh bánh.
 - **PUT** `/api/admin/banh/:id` : Cập nhật thông tin bánh.
 - **DELETE** `/api/admin/banh/:id` : Xóa một loại bánh.
 - **GET** `/api/admin/congthuc/:maBanh` : Lấy công thức nguyên liệu cho một loại bánh.
@@ -64,6 +67,7 @@ Tất cả các API đều chạy tại Base URL: **`http://localhost:3001`**
 ### 6. Quản Lý Đơn Hàng & Hóa Đơn (Bán Hàng/Quản Lý)
 - **GET** `/api/donhang/dangxuly` : Lấy danh sách các đơn hàng đang chờ xử lý.
 - **PATCH** `/api/donhang/:id/ship` : Cập nhật trạng thái giao hàng của đơn.
+- **PATCH** `/api/donhang/:id/complete` : Xác nhận hoàn thành đơn hàng.
 - **GET** `/api/hoadon/` : Lấy danh sách các hóa đơn đã thanh toán.
 - **GET** `/api/hoadon/donhang-cho` : Xem các đơn hàng đã duyệt, đang chờ thanh toán.
 - **GET** `/api/hoadon/:id` : Chi tiết hóa đơn.
@@ -76,6 +80,9 @@ Tất cả các API đều chạy tại Base URL: **`http://localhost:3001`**
 - **GET** `/api/admin/dashboard/donhang` : Báo cáo tình trạng của các đơn hàng.
 - **GET** `/api/admin/dashboard/sanpham` : Top sản phẩm bán chạy nhất.
 - **GET** `/api/admin/dashboard/donhang-cho-sx` : Số lượng đơn hàng đang chờ để lên lịch sản xuất.
+- **POST** `/api/admin/dashboard/tao-lenh-sx` : Tạo lệnh sản xuất từ các đơn hàng chờ.
+- **GET** `/api/admin/dashboard/donhang-dang-lam` : Lấy danh sách các đơn hàng đang trong quá trình sản xuất.
+- **POST** `/api/admin/dashboard/di-don-hang-sx` : Đi đơn hàng sản xuất (chuyển trạng thái).
 
 ---
 
