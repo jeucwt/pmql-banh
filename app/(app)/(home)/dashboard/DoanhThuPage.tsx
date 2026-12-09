@@ -94,7 +94,7 @@ export default function DoanhThuPage() {
                                 <XAxis dataKey="label" tick={{ fill: "#8a6040", fontSize: 12 }} tickLine={false} axisLine={false} />
                                 <YAxis tickFormatter={(v) => fmt(v)} tick={{ fill: "#8a6040", fontSize: 12 }} tickLine={false} axisLine={false} width={48} />
                                 <Tooltip
-                                    formatter={(v: number) => [fmt(v), "Doanh thu"]}
+                                    formatter={(v) => [fmt(Number(v)), "Doanh thu"]}
                                     contentStyle={{ borderRadius: "8px", borderColor: "#e8d5b0", fontSize: 12 }}
                                     cursor={{ fill: "rgba(200, 134, 10, 0.1)" }}
                                 />

@@ -41,6 +41,7 @@ interface BanhOption {
     MaBanh: number;
     TenBanh: string;
     KichThuoc?: string;
+    sizes?: { MaSize: number; KichThuoc: string }[];
 }
 
 interface NguyenLieuThieu {

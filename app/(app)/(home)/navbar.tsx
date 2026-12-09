@@ -24,15 +24,14 @@ const NavbarItem = ({ href, children, isActive }: NavbarItemProps) => {
   return (
     <Button
       variant="outline"
-      asChild
+      nativeButton={false}
+      render={<Link href={href} />}
       className={cn(
         "bg-transparent hover:bg-transparent rounded-full hover:border-primary border-transparent px-3.5 text-lg transition-colors",
         isActive && "bg-[#664930] text-white hover:bg-[#997E67] hover:text-white"
       )}
     >
-      <Link href={href}>
-        {children}
-      </Link>
+      {children}
     </Button>
   );
 };
@@ -80,11 +79,11 @@ export default function Navbar() {
         ) : (
           // Nút Login / Signup khi chưa đăng nhập
           <div className="hidden lg:flex items-center gap-2">
-            <Button variant="ghost" asChild className="text-lg">
-              <Link href="/login">Đăng nhập</Link>
+            <Button variant="ghost" nativeButton={false} render={<Link href="/login" />} className="text-lg">
+              Đăng nhập
             </Button>
-            <Button variant="default" asChild className="text-lg bg-[#664930] text-white hover:bg-[#997E67] hover:text-white rounded-full px-6">
-              <Link href="/signup">Đăng ký</Link>
+            <Button variant="default" nativeButton={false} render={<Link href="/signup" />} className="text-lg bg-[#664930] text-white hover:bg-[#997E67] hover:text-white rounded-full px-6">
+              Đăng ký
             </Button>
           </div>
         )}
