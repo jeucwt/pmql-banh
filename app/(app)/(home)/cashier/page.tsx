@@ -218,14 +218,14 @@ export default function ThuNganPage() {
   if (loading) return null;
 
   return (
-    <div className="flex flex-col h-full gap-4">
+    <div className="flex flex-col h-full gap-4 p-4 md:p-6">
       {/* ── Tabs ──────────────────────────────────────────────────────────────── */}
       <div className="flex gap-2">
         <button
           onClick={() => setTab("pos")}
           className={`px-5 py-2 rounded-xl font-semibold text-sm transition-all ${tab === "pos"
-            ? "bg-[#664930] text-white shadow"
-            : "bg-[#FFDBBB] text-[#664930] hover:bg-[#CCBEB1]"
+            ? "bg-signal text-signal-ink"
+            : "bg-paper-2 text-ink-2 hover:bg-paper-3"
             }`}
         >
           🛒 Bán tại quầy
@@ -233,14 +233,14 @@ export default function ThuNganPage() {
         <button
           onClick={() => setTab("doncho")}
           className={`px-5 py-2 rounded-xl font-semibold text-sm transition-all ${tab === "doncho"
-            ? "bg-[#664930] text-white shadow"
-            : "bg-[#FFDBBB] text-[#664930] hover:bg-[#CCBEB1]"
+            ? "bg-signal text-signal-ink"
+            : "bg-paper-2 text-ink-2 hover:bg-paper-3"
             }`}
         >
           <span className="flex items-center gap-1.5">
             <Clock className="w-4 h-4" /> Đơn chờ duyệt
             {donChoList.length > 0 && (
-              <span className="bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+              <span className="bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-xl">
                 {donChoList.length}
               </span>
             )}
@@ -255,22 +255,22 @@ export default function ThuNganPage() {
           <div className="flex-1 flex flex-col gap-4 min-w-0">
             <div className="flex items-center gap-3">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#997E67]" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Tìm kiếm sản phẩm..."
-                  className="w-full pl-9 pr-4 py-2.5 border border-[#CCBEB1] rounded-xl bg-white focus:outline-none focus:ring-1 focus:ring-[#664930] text-sm text-[#664930] placeholder:text-[#997E67]/60"
+                  className="w-full pl-9 pr-4 py-2.5 border border-rule rounded-xl bg-paper-hi focus:outline-none focus:ring-1 focus:ring-focus text-sm text-ink-2 placeholder:text-ink-3/60"
                 />
               </div>
-              <div className="text-xs text-[#997E67] whitespace-nowrap bg-white border border-[#CCBEB1] rounded-xl px-3 py-2.5">
+              <div className="text-xs text-ink-3 whitespace-nowrap bg-paper-hi border border-rule rounded-xl px-3 py-2.5">
                 {filtered.length} sản phẩm
               </div>
             </div>
 
             <div className="flex-1 overflow-y-auto pr-1">
               {loadingProducts ? (
-                <div className="flex items-center justify-center h-40 text-[#997E67]">
+                <div className="flex items-center justify-center h-40 text-ink-3">
                   Đang tải sản phẩm...
                 </div>
               ) : (
@@ -284,22 +284,22 @@ export default function ThuNganPage() {
                       <button
                         key={p.MaBanh}
                         onClick={() => setSizeModal(p)}
-                        className={`relative bg-white rounded-2xl shadow-md p-4 text-left transition-all duration-150 hover:shadow-lg hover:-translate-y-0.5 active:scale-95 border-2 ${inCart ? "border-[#664930]" : "border-transparent"
+                        className={`relative bg-paper-hi rounded-2xl shadow-md p-4 text-left transition-all duration-150 hover:border-rule active:scale-[0.99] border-2 ${inCart ? "border-ink" : "border-transparent"
                           }`}
                       >
                         {inCart && (
-                          <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#664930] text-white text-[10px] font-bold flex items-center justify-center">
+                          <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-signal text-white text-[10px] font-bold flex items-center justify-center">
                             {cart.filter((c) => c.maBanh === p.MaBanh).reduce((s, c) => s + c.soLuong, 0)}
                           </span>
                         )}
                         <div className="text-4xl mb-3 flex items-center justify-center h-14">
-                          <ChefHat className="w-10 h-10 text-[#CCBEB1]" />
+                          <ChefHat className="w-10 h-10 text-ink-3" />
                         </div>
-                        <p className="text-[#664930] font-semibold text-sm leading-tight mb-1 line-clamp-2">
+                        <p className="text-ink-2 font-semibold text-sm leading-tight mb-1 line-clamp-2">
                           {p.TenBanh}
                         </p>
-                        <p className="text-[#997E67] text-xs mb-1">{p.TenLoai}</p>
-                        <p className="text-[#664930] font-bold text-sm">
+                        <p className="text-ink-3 text-xs mb-1">{p.TenLoai}</p>
+                        <p className="text-ink-2 font-bold text-sm">
                           {p.sizes.length > 1 ? "từ " : ""}{formatVND(minPrice)}
                         </p>
                       </button>
@@ -308,7 +308,7 @@ export default function ThuNganPage() {
                 </div>
               )}
               {!loadingProducts && filtered.length === 0 && (
-                <div className="flex flex-col items-center justify-center py-16 text-[#997E67]/50 gap-2">
+                <div className="flex flex-col items-center justify-center py-16 text-ink-3/50 gap-2">
                   <span className="text-5xl">🔍</span>
                   <p className="text-sm">Không tìm thấy sản phẩm</p>
                 </div>
@@ -317,8 +317,8 @@ export default function ThuNganPage() {
           </div>
 
           {/* RIGHT: Cart */}
-          <div className="w-72 xl:w-80 flex flex-col bg-white rounded-2xl shadow-xl overflow-hidden border border-[#CCBEB1]">
-            <div className="bg-[#664930] px-5 py-4 flex items-center justify-between">
+          <div className="w-72 xl:w-80 flex flex-col bg-paper-hi rounded-2xl shadow-xl overflow-hidden border border-rule">
+            <div className="bg-signal px-5 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2 text-white">
                 <ShoppingCart className="w-5 h-5" />
                 <span className="font-bold text-base">Hóa đơn</span>
@@ -335,7 +335,7 @@ export default function ThuNganPage() {
 
             <div className="flex-1 overflow-y-auto px-4 py-3 space-y-2">
               {cart.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-40 text-[#997E67]/40 gap-2">
+                <div className="flex flex-col items-center justify-center h-40 text-ink-3/40 gap-2">
                   <ShoppingCart className="w-10 h-10" />
                   <p className="text-sm">Chưa có sản phẩm</p>
                 </div>
@@ -343,20 +343,20 @@ export default function ThuNganPage() {
                 cart.map((item) => (
                   <div
                     key={cartKey(item.maBanh, item.maSize)}
-                    className="flex items-center gap-3 bg-[#FFF8F0] rounded-xl p-2.5 border border-[#FFDBBB]"
+                    className="flex items-center gap-3 bg-paper-hi rounded-xl p-2.5 border border-rule"
                   >
                     <div className="flex-1 min-w-0">
-                      <p className="text-[#664930] font-semibold text-xs leading-tight truncate">{item.tenBanh}</p>
-                      <p className="text-[#997E67] text-[10px]">{item.kichThuoc}</p>
-                      <p className="text-[#664930] font-bold text-xs mt-0.5">{formatVND(item.donGia)}</p>
+                      <p className="text-ink-2 font-semibold text-xs leading-tight truncate">{item.tenBanh}</p>
+                      <p className="text-ink-3 text-[10px]">{item.kichThuoc}</p>
+                      <p className="text-ink-2 font-bold text-xs mt-0.5">{formatVND(item.donGia)}</p>
                     </div>
                     <div className="flex items-center gap-1">
-                      <button onClick={() => changeQty(item.maBanh, item.maSize, -1)} className="w-6 h-6 rounded-lg bg-white border border-[#CCBEB1] flex items-center justify-center hover:bg-[#FFDBBB]">
-                        <Minus className="w-3 h-3 text-[#997E67]" />
+                      <button onClick={() => changeQty(item.maBanh, item.maSize, -1)} className="w-6 h-6 rounded-lg bg-paper-hi border border-rule flex items-center justify-center hover:bg-paper-2">
+                        <Minus className="w-3 h-3 text-ink-3" />
                       </button>
-                      <span className="w-6 text-center text-[#664930] font-bold text-sm">{item.soLuong}</span>
-                      <button onClick={() => changeQty(item.maBanh, item.maSize, 1)} className="w-6 h-6 rounded-lg bg-white border border-[#CCBEB1] flex items-center justify-center hover:bg-[#FFDBBB]">
-                        <Plus className="w-3 h-3 text-[#997E67]" />
+                      <span className="w-6 text-center text-ink-2 font-bold text-sm">{item.soLuong}</span>
+                      <button onClick={() => changeQty(item.maBanh, item.maSize, 1)} className="w-6 h-6 rounded-lg bg-paper-hi border border-rule flex items-center justify-center hover:bg-paper-2">
+                        <Plus className="w-3 h-3 text-ink-3" />
                       </button>
                     </div>
                     <button onClick={() => removeItem(item.maBanh, item.maSize)} className="w-6 h-6 rounded-lg flex items-center justify-center hover:bg-rose-50">
@@ -367,19 +367,19 @@ export default function ThuNganPage() {
               )}
             </div>
 
-            <div className="border-t border-[#CCBEB1] px-4 py-4 space-y-3 bg-[#FFF8F0]">
+            <div className="border-t border-rule px-4 py-4 space-y-3 bg-paper-hi">
               <div className="flex items-center gap-2">
-                <label className="text-xs text-[#997E67] whitespace-nowrap font-medium">Giảm giá (%)</label>
+                <label className="text-xs text-ink-3 whitespace-nowrap font-medium">Giảm giá (%)</label>
                 <input
                   type="number" min={0} max={100} value={discount}
                   onChange={(e) => setDiscount(Math.min(100, Math.max(0, Number(e.target.value))))}
-                  className="w-16 ml-auto text-right px-2 py-1 border border-[#CCBEB1] rounded-lg bg-white text-sm text-[#664930] focus:outline-none focus:ring-1 focus:ring-[#664930]"
+                  className="w-16 ml-auto text-right px-2 py-1 border border-rule rounded-lg bg-paper-hi text-sm text-ink-2 focus:outline-none focus:ring-1 focus:ring-focus"
                 />
               </div>
               <div className="space-y-1.5 text-sm">
-                <div className="flex justify-between text-[#997E67]">
+                <div className="flex justify-between text-ink-3">
                   <span>Tạm tính</span>
-                  <span className="font-medium text-[#664930]">{formatVND(subtotal)}</span>
+                  <span className="font-medium text-ink-2">{formatVND(subtotal)}</span>
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between text-emerald-600">
@@ -387,15 +387,15 @@ export default function ThuNganPage() {
                     <span className="font-medium">-{formatVND(discountAmt)}</span>
                   </div>
                 )}
-                <div className="border-t border-[#CCBEB1] pt-2 flex justify-between items-center">
-                  <span className="font-bold text-[#664930]">Tổng cộng</span>
-                  <span className="font-extrabold text-[#664930] text-lg">{formatVND(total)}</span>
+                <div className="border-t border-rule pt-2 flex justify-between items-center">
+                  <span className="font-bold text-ink-2">Tổng cộng</span>
+                  <span className="font-extrabold text-ink-2 text-lg">{formatVND(total)}</span>
                 </div>
               </div>
               <button
                 disabled={cart.length === 0}
                 onClick={() => setPayModal(true)}
-                className="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#664930] text-white font-semibold text-sm shadow-md transition-all hover:bg-[#997E67] disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-signal text-white font-semibold text-sm shadow-md transition-all hover:bg-signal-deep disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <CreditCard className="w-4 h-4" />
                 Thanh toán
@@ -409,29 +409,29 @@ export default function ThuNganPage() {
       {tab === "doncho" && (
         <div className="flex-1 overflow-y-auto">
           {loadingDonCho ? (
-            <div className="flex items-center justify-center h-40 text-[#997E67]">Đang tải...</div>
+            <div className="flex items-center justify-center h-40 text-ink-3">Đang tải...</div>
           ) : donChoList.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-40 text-[#997E67]/50 gap-2">
+            <div className="flex flex-col items-center justify-center h-40 text-ink-3/50 gap-2">
               <CheckCircle className="w-10 h-10" />
               <p className="text-sm">Không có đơn nào chờ duyệt</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {donChoList.map((don) => (
-                <div key={don.MaDH} className="bg-white rounded-2xl border border-[#CCBEB1] p-4 shadow-sm flex flex-col gap-3">
+                <div key={don.MaDH} className="bg-paper-hi rounded-2xl border border-rule p-4 shadow-sm flex flex-col gap-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#664930]">Đơn #{don.MaDH}</span>
-                    <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-medium">Chờ xác nhận</span>
+                    <span className="font-bold text-ink-2">Đơn #{don.MaDH}</span>
+                    <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-xl font-medium">Chờ xác nhận</span>
                   </div>
-                  <div className="text-sm text-[#997E67] space-y-1">
-                    <p>Khách: <span className="text-[#664930] font-medium">{don.TenKhachHang ?? "Khách vãng lai"}</span></p>
-                    <p>Ngày đặt: <span className="text-[#664930]">{new Date(don.NgayDat).toLocaleString("vi-VN")}</span></p>
-                    <p>Tổng tiền: <span className="font-bold text-[#664930]">{formatVND(don.TongTien)}</span></p>
+                  <div className="text-sm text-ink-3 space-y-1">
+                    <p>Khách: <span className="text-ink-2 font-medium">{don.TenKhachHang ?? "Khách vãng lai"}</span></p>
+                    <p>Ngày đặt: <span className="text-ink-2">{new Date(don.NgayDat).toLocaleString("vi-VN")}</span></p>
+                    <p>Tổng tiền: <span className="font-bold text-ink-2">{formatVND(don.TongTien)}</span></p>
                   </div>
                   <button
                     onClick={() => handleDuyetDon(don.MaDH)}
                     disabled={duyetId === don.MaDH}
-                    className="w-full py-2 rounded-xl bg-[#664930] text-white font-semibold text-sm hover:bg-[#997E67] transition-all disabled:opacity-50"
+                    className="w-full py-2 rounded-xl bg-signal text-white font-semibold text-sm hover:bg-signal-deep transition-all disabled:opacity-50"
                   >
                     {duyetId === don.MaDH ? "Đang duyệt..." : "✓ Duyệt & thanh toán"}
                   </button>
@@ -445,23 +445,23 @@ export default function ThuNganPage() {
       {/* ── MODAL: Chọn size ──────────────────────────────────────────────────── */}
       {sizeModal && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6">
+          <div className="bg-paper-hi rounded-2xl shadow-2xl w-full max-w-sm p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-[#664930] text-lg">{sizeModal.TenBanh}</h3>
-              <button onClick={() => setSizeModal(null)} className="text-[#997E67] hover:text-[#664930]">
+              <h3 className="font-bold text-ink-2 text-lg">{sizeModal.TenBanh}</h3>
+              <button onClick={() => setSizeModal(null)} className="text-ink-3 hover:text-ink-2">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-sm text-[#997E67] mb-4">Chọn kích thước:</p>
+            <p className="text-sm text-ink-3 mb-4">Chọn kích thước:</p>
             <div className="flex flex-col gap-2">
               {sizeModal.sizes.map((size) => (
                 <button
                   key={size.MaSize}
                   onClick={() => addToCart(sizeModal, size)}
-                  className="flex items-center justify-between px-4 py-3 rounded-xl border-2 border-[#CCBEB1] hover:border-[#664930] hover:bg-[#FFF8F0] transition-all"
+                  className="flex items-center justify-between px-4 py-3 rounded-xl border-2 border-rule hover:border-ink hover:bg-paper-hi transition-all"
                 >
-                  <span className="font-semibold text-[#664930]">{size.KichThuoc}</span>
-                  <span className="font-bold text-[#664930]">{formatVND(size.GiaTien)}</span>
+                  <span className="font-semibold text-ink-2">{size.KichThuoc}</span>
+                  <span className="font-bold text-ink-2">{formatVND(size.GiaTien)}</span>
                 </button>
               ))}
             </div>
@@ -472,21 +472,21 @@ export default function ThuNganPage() {
       {/* ── MODAL: Thanh toán ─────────────────────────────────────────────────── */}
       {payModal && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6">
+          <div className="bg-paper-hi rounded-2xl shadow-2xl w-full max-w-sm p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-[#664930] text-lg">Xác nhận thanh toán</h3>
-              <button onClick={() => setPayModal(false)} className="text-[#997E67] hover:text-[#664930]">
+              <h3 className="font-bold text-ink-2 text-lg">Xác nhận thanh toán</h3>
+              <button onClick={() => setPayModal(false)} className="text-ink-3 hover:text-ink-2">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-2xl font-extrabold text-[#664930] text-center mb-4">{formatVND(total)}</p>
-            <p className="text-sm text-[#997E67] mb-2">Phương thức thanh toán:</p>
+            <p className="text-2xl font-extrabold text-ink-2 text-center mb-4">{formatVND(total)}</p>
+            <p className="text-sm text-ink-3 mb-2">Phương thức thanh toán:</p>
             <div className="flex gap-2 mb-6">
               {(["TienMat", "ChuyenKhoan", "The"] as const).map((p) => (
                 <button
                   key={p}
                   onClick={() => setPttt(p)}
-                  className={`flex-1 py-2 rounded-xl text-sm font-semibold border-2 transition-all ${pttt === p ? "border-[#664930] bg-[#664930] text-white" : "border-[#CCBEB1] text-[#664930] hover:border-[#664930]"
+                  className={`flex-1 py-2 rounded-xl text-sm font-semibold border-2 transition-all ${pttt === p ? "border-ink bg-signal text-white" : "border-rule text-ink-2 hover:border-ink"
                     }`}
                 >
                   {p === "TienMat" ? "Tiền mặt" : p === "ChuyenKhoan" ? "Chuyển khoản" : "Thẻ"}
@@ -496,7 +496,7 @@ export default function ThuNganPage() {
             <button
               onClick={handleThanhToan}
               disabled={paying}
-              className="w-full py-3 rounded-xl bg-[#664930] text-white font-bold text-base hover:bg-[#997E67] transition-all disabled:opacity-50"
+              className="w-full py-3 rounded-xl bg-signal text-white font-bold text-base hover:bg-signal-deep transition-all disabled:opacity-50"
             >
               {paying ? "Đang xử lý..." : "Xác nhận"}
             </button>
@@ -507,14 +507,14 @@ export default function ThuNganPage() {
       {/* ── MODAL: Thành công ─────────────────────────────────────────────────── */}
       {successHD && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 text-center">
+          <div className="bg-paper-hi rounded-2xl shadow-2xl w-full max-w-sm p-6 text-center">
             <CheckCircle className="w-14 h-14 text-emerald-500 mx-auto mb-3" />
-            <h3 className="font-bold text-[#664930] text-xl mb-1">Thanh toán thành công!</h3>
-            <p className="text-[#997E67] text-sm mb-1">Mã hóa đơn: <span className="font-bold text-[#664930]">#{successHD.maHD}</span></p>
-            <p className="text-[#997E67] text-sm mb-5">Tổng tiền: <span className="font-bold text-[#664930]">{formatVND(successHD.tongTien)}</span></p>
+            <h3 className="font-bold text-ink-2 text-xl mb-1">Thanh toán thành công!</h3>
+            <p className="text-ink-3 text-sm mb-1">Mã hóa đơn: <span className="font-bold text-ink-2">#{successHD.maHD}</span></p>
+            <p className="text-ink-3 text-sm mb-5">Tổng tiền: <span className="font-bold text-ink-2">{formatVND(successHD.tongTien)}</span></p>
             <button
               onClick={() => setSuccessHD(null)}
-              className="w-full py-2.5 rounded-xl bg-[#664930] text-white font-semibold hover:bg-[#997E67] transition-all"
+              className="w-full py-2.5 rounded-xl bg-signal text-white font-semibold hover:bg-signal-deep transition-all"
             >
               Đóng
             </button>

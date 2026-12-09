@@ -23,21 +23,21 @@ export default function Page() {
   }, []);
 
   return (
-    <div style={{ backgroundColor: "#FFF8F0" }} className="min-h-screen flex flex-col">
+    <div style={{ backgroundColor: "var(--color-paper-hi)" }} className="min-h-screen flex flex-col">
       <Navbar />
       <Hero />
 
       <main id="products" className="max-w-6xl mx-auto px-6 py-8 flex-1 w-full">
-        <div className="flex justify-between items-end mb-6">
-          <h2 className="text-3xl font-bold" style={{ color: "#664930" }}>
+        <div className="flex justify-between items-end mb-8 pb-4 border-b-2 border-ink">
+          <h2 className="text-4xl md:text-5xl" style={{ color: "var(--color-ink)" }}>
             Sản Phẩm Nổi Bật
           </h2>
-          <Link href="/products" className="text-sm font-semibold hover:underline" style={{ color: "#c8860a" }}>
+          <Link href="/products" className="text-sm link-loom" style={{ color: "var(--color-signal)" }}>
             Xem tất cả →
           </Link>
         </div>
         {loading && (
-          <p className="text-center py-10" style={{ color: "#997E67" }}>
+          <p className="text-center py-10" style={{ color: "var(--color-ink-3)" }}>
             Đang tải sản phẩm...
           </p>
         )}

@@ -23,11 +23,11 @@ export default function ProductsPage() {
   }, []);
 
   return (
-    <div style={{ backgroundColor: "#FFF8F0" }} className="min-h-screen flex flex-col">
+    <div style={{ backgroundColor: "var(--color-paper-hi)" }} className="min-h-screen flex flex-col">
       <Navbar />
 
       <main className="max-w-6xl mx-auto px-6 py-12 flex-1 w-full">
-        <h1 className="text-4xl font-bold text-center mb-8" style={{ color: "#664930" }}>
+        <h1 className="text-4xl md:text-5xl text-center mb-8" style={{ color: "var(--color-ink-2)" }}>
           Tất Cả Sản Phẩm
         </h1>
         
@@ -41,7 +41,7 @@ export default function ProductsPage() {
         />
         
         {loading && (
-          <p className="text-center py-10" style={{ color: "#997E67" }}>
+          <p className="text-center py-10" style={{ color: "var(--color-ink-3)" }}>
             Đang tải sản phẩm...
           </p>
         )}

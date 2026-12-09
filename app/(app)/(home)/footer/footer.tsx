@@ -1,6 +1,6 @@
 export function Footer() {
   return (
-    <footer className="bg-[#E8C97A] border-t-2 border-[#C8A84B] h-14 flex items-center justify-between gap-1 text-sm text-[#5A3E1B]">
+    <footer className="bg-paper-2 border-t-2 border-ink h-16 px-6 flex items-center justify-between gap-1 text-sm text-ink-3">
       <span> jeujeu </span>
       <span>Tiệm bánh</span>
     </footer>

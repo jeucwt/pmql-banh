@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
-import { Noto_Sans } from "next/font/google";
+import { Hanken_Grotesk, Noto_Serif_Display } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/lib/CartContext";
 import { AuthProvider } from "@/lib/AuthContext";
 
-const notoSans = Noto_Sans({
-  variable: "--font-noto-sans",
-  subsets: ["latin"],
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600"],
+});
+
+const serifDisplay = Noto_Serif_Display({
+  variable: "--font-serif-display",
+  subsets: ["latin", "vietnamese"],
+  weight: ["400"],
 });
 
 export const metadata: Metadata = {
@@ -22,7 +29,7 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${notoSans.variable} h-full antialiased`}
+      className={`${hanken.variable} ${serifDisplay.variable} h-full antialiased`}
     >
       <body>
         <AuthProvider>

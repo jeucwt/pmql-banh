@@ -61,7 +61,7 @@ const PAYMENT_LABEL: Record<string, string> = {
 };
 
 const PAYMENT_STYLE: Record<string, string> = {
-  TienMat: "bg-[#f5ede0] text-[#8a6040]",
+  TienMat: "bg-paper-2 text-ink-3",
   ChuyenKhoan: "bg-blue-50 text-blue-600",
   The: "bg-purple-50 text-purple-600",
   ViDienTu: "bg-green-50 text-green-600",
@@ -172,31 +172,31 @@ export default function QuanLiHoaDonPage() {
       ? sortAsc ? <ChevronUp size={13} className="inline ml-0.5" /> : <ChevronDown size={13} className="inline ml-0.5" />
       : <ChevronDown size={13} className="inline ml-0.5 opacity-30" />;
 
-  const thCls = "px-3 py-2.5 text-left text-xs font-semibold text-[#8a6040] cursor-pointer select-none hover:text-[#3d1f0a] transition-colors whitespace-nowrap";
+  const thCls = "px-3 py-2.5 text-left text-xs font-semibold text-ink-3 cursor-pointer select-none hover:text-ink transition-colors whitespace-nowrap";
 
   const hasFilter = searchQ || filterDay || filterMonth || filterYear || filterStatus !== "TatCa";
   const clearFilters = () => { setSearchQ(""); setFilterDay(""); setFilterMonth(""); setFilterYear(""); setFilterStatus("TatCa"); };
 
-  if (authLoading) return <div className="p-8 text-center text-[#8a6040]">Đang tải...</div>;
+  if (authLoading) return <div className="p-8 text-center text-ink-3">Đang tải...</div>;
 
   return (
     <div className="flex flex-col gap-4 h-full">
 
       {/* ── Stats ── */}
-      <div className="grid grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
           { label: "Tổng hóa đơn", value: stats.total, icon: <Receipt size={16} />, accent: false },
           { label: "Đã thanh toán", value: stats.done, icon: <CheckCircle2 size={16} />, accent: false },
           { label: "Chưa thanh toán", value: stats.pending, icon: <Clock size={16} />, accent: stats.pending > 0 },
           { label: "Doanh thu", value: fmtVND(stats.revenue), icon: <ShoppingBag size={16} />, accent: false, big: true },
         ].map((s) => (
-          <div key={s.label} className={`bg-white rounded-2xl shadow-md px-4 py-3 flex items-center gap-3 ${s.accent ? "ring-1 ring-blue-300" : ""}`}>
-            <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${s.accent ? "bg-blue-50 text-blue-500" : "bg-[#f5ede0] text-[#c8860a]"}`}>
+          <div key={s.label} className={`bg-paper-hi rounded-2xl shadow-md px-4 py-3 flex items-center gap-3 ${s.accent ? "ring-1 ring-blue-300" : ""}`}>
+            <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${s.accent ? "bg-blue-50 text-blue-500" : "bg-paper-2 text-signal"}`}>
               {s.icon}
             </div>
             <div className="min-w-0">
-              <p className="text-xs text-[#8a6040]">{s.label}</p>
-              <p className={`font-bold leading-tight truncate ${s.accent ? "text-blue-500" : "text-[#3d1f0a]"} ${s.big ? "text-base" : "text-xl"}`}>
+              <p className="text-xs text-ink-3">{s.label}</p>
+              <p className={`font-bold leading-tight truncate ${s.accent ? "text-blue-500" : "text-ink"} ${s.big ? "text-base" : "text-xl"}`}>
                 {s.value}
               </p>
             </div>
@@ -207,17 +207,17 @@ export default function QuanLiHoaDonPage() {
       {/* ── Toolbar ── */}
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative min-w-[200px] flex-1">
-          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8a6040]" />
+          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" />
           <input
             value={searchQ}
             onChange={(e) => setSearchQ(e.target.value)}
             placeholder="Mã hóa đơn hoặc tên khách..."
-            className="w-full pl-8 pr-3 py-2 text-sm border border-[#e8d5b0] rounded-xl bg-[#fdf6e3] focus:outline-none focus:ring-1 focus:ring-[#c8860a] text-[#3d1f0a] placeholder:text-[#8a6040]/60"
+            className="w-full pl-8 pr-3 py-2 text-sm border border-rule rounded-xl bg-paper-2 focus:outline-none focus:ring-1 focus:ring-focus text-ink placeholder:text-ink-3/60"
           />
         </div>
 
         <div className="flex items-center gap-1.5">
-          <CalendarDays size={14} className="text-[#8a6040]" />
+          <CalendarDays size={14} className="text-ink-3" />
           {[
             { placeholder: "Ngày", value: filterDay, set: setFilterDay, w: "w-16" },
             { placeholder: "Tháng", value: filterMonth, set: setFilterMonth, w: "w-16" },
@@ -229,7 +229,7 @@ export default function QuanLiHoaDonPage() {
               value={f.value}
               onChange={(e) => f.set(e.target.value)}
               placeholder={f.placeholder}
-              className={`${f.w} px-2 py-2 text-sm border border-[#e8d5b0] rounded-xl bg-[#fdf6e3] focus:outline-none focus:ring-1 focus:ring-[#c8860a] text-[#3d1f0a] placeholder:text-[#8a6040]/60 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none`}
+              className={`${f.w} px-2 py-2 text-sm border border-rule rounded-xl bg-paper-2 focus:outline-none focus:ring-1 focus:ring-focus text-ink placeholder:text-ink-3/60 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none`}
             />
           ))}
         </div>
@@ -240,8 +240,8 @@ export default function QuanLiHoaDonPage() {
               key={s}
               onClick={() => setFilterStatus(s)}
               className={`px-3 py-1.5 text-xs rounded-lg font-medium transition-all ${filterStatus === s
-                ? "bg-[#c8860a] text-white shadow-sm"
-                : "bg-[#f0e6d0] text-[#8a6040] hover:bg-[#e8d5b0]"
+                ? "bg-signal text-white shadow-sm"
+                : "bg-paper-2 text-ink-3 hover:bg-paper-3"
                 }`}
             >
               {s === "TatCa" ? "Tất cả" : STATUS_LABEL[s]}
@@ -252,7 +252,7 @@ export default function QuanLiHoaDonPage() {
         {hasFilter && (
           <button
             onClick={clearFilters}
-            className="flex items-center gap-1 px-3 py-1.5 text-xs rounded-lg bg-[#f0e6d0] text-[#8a6040] hover:bg-[#e8d5b0] transition-colors"
+            className="flex items-center gap-1 px-3 py-1.5 text-xs rounded-lg bg-paper-2 text-ink-3 hover:bg-paper-3 transition-colors"
           >
             <X size={12} /> Xóa lọc
           </button>
@@ -260,13 +260,13 @@ export default function QuanLiHoaDonPage() {
       </div>
 
       {/* ── Table ── */}
-      <div className="flex-1 overflow-auto bg-white rounded-2xl shadow-md">
+      <div className="flex-1 overflow-auto bg-paper-hi rounded-2xl shadow-md">
         {fetching ? (
-          <p className="text-center py-16 text-sm text-[#8a6040]">Đang tải...</p>
+          <p className="text-center py-16 text-sm text-ink-3">Đang tải...</p>
         ) : (
           <table className="w-full border-collapse text-sm">
             <thead className="sticky top-0 z-10">
-              <tr className="bg-[#fdf6e3] border-b border-[#e8d5b0]">
+              <tr className="bg-paper-2 border-b border-rule">
                 <th className={thCls} onClick={() => handleSort("MaHD")}>Mã HĐ <SortIcon col="MaHD" /></th>
                 <th className={thCls} onClick={() => handleSort("NgayLap")}>Ngày lập <SortIcon col="NgayLap" /></th>
                 <th className={thCls} onClick={() => handleSort("TenKhachHang")}>Khách hàng <SortIcon col="TenKhachHang" /></th>
@@ -279,7 +279,7 @@ export default function QuanLiHoaDonPage() {
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="text-center py-16 text-[#8a6040] text-sm">
+                  <td colSpan={7} className="text-center py-16 text-ink-3 text-sm">
                     Không tìm thấy hóa đơn nào.
                   </td>
                 </tr>
@@ -290,26 +290,26 @@ export default function QuanLiHoaDonPage() {
                     <tr
                       key={hd.MaHD}
                       onClick={() => xemChiTiet(hd.MaHD)}
-                      className={`border-b border-[#e8d5b0]/60 hover:bg-[#fdf6e3] cursor-pointer transition-colors ${idx % 2 === 0 ? "" : "bg-[#fdf6e3]/40"}`}
+                      className={`border-b border-rule/60 hover:bg-paper-2 cursor-pointer transition-colors ${idx % 2 === 0 ? "" : "bg-paper-2/40"}`}
                     >
                       <td className="px-3 py-2.5">
-                        <span className="font-mono text-xs font-semibold text-[#c8860a]">#{hd.MaHD}</span>
+                        <span className="font-mono text-xs font-semibold text-signal">#{hd.MaHD}</span>
                       </td>
-                      <td className="px-3 py-2.5 whitespace-nowrap text-[#3d1f0a] text-xs">
+                      <td className="px-3 py-2.5 whitespace-nowrap text-ink text-xs">
                         {fmtDate(hd.NgayLap)}
                       </td>
                       <td className="px-3 py-2.5">
                         <div className="flex items-center gap-1.5">
-                          <div className="w-6 h-6 rounded-full bg-[#f5ede0] flex items-center justify-center shrink-0">
-                            <User size={11} className="text-[#c8860a]" />
+                          <div className="w-6 h-6 rounded-full bg-paper-2 flex items-center justify-center shrink-0">
+                            <User size={11} className="text-signal" />
                           </div>
-                          <span className="text-[#3d1f0a] text-xs">
+                          <span className="text-ink text-xs">
                             {hd.TenKhachHang || "Khách vãng lai"}
                           </span>
                         </div>
                       </td>
-                      <td className="px-3 py-2.5 text-xs text-[#8a6040]">{hd.TenNhanVien}</td>
-                      <td className="px-3 py-2.5 font-bold text-[#c8860a] whitespace-nowrap">
+                      <td className="px-3 py-2.5 text-xs text-ink-3">{hd.TenNhanVien}</td>
+                      <td className="px-3 py-2.5 font-bold text-signal whitespace-nowrap">
                         {fmtVND(Number(hd.TongTien))}
                       </td>
                       <td className="px-3 py-2.5">
@@ -318,11 +318,11 @@ export default function QuanLiHoaDonPage() {
                             {PAYMENT_LABEL[hd.PhuongThuc] ?? hd.PhuongThuc}
                           </span>
                         ) : (
-                          <span className="text-xs text-[#8a6040]">—</span>
+                          <span className="text-xs text-ink-3">—</span>
                         )}
                       </td>
                       <td className="px-3 py-2.5">
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${sc.bg} ${sc.color}`}>
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-xl text-xs font-semibold ${sc.bg} ${sc.color}`}>
                           {sc.icon} {STATUS_LABEL[hd.TrangThai]}
                         </span>
                       </td>
@@ -334,13 +334,13 @@ export default function QuanLiHoaDonPage() {
           </table>
         )}
 
-        <div className="px-4 py-2.5 border-t border-[#e8d5b0] flex items-center justify-between">
-          <span className="text-xs text-[#8a6040]">
-            Hiển thị <span className="font-semibold text-[#3d1f0a]">{filtered.length}</span> / {hoaDonList.length} hóa đơn
+        <div className="px-4 py-2.5 border-t border-rule flex items-center justify-between">
+          <span className="text-xs text-ink-3">
+            Hiển thị <span className="font-semibold text-ink">{filtered.length}</span> / {hoaDonList.length} hóa đơn
           </span>
-          <span className="text-xs text-[#8a6040]">
+          <span className="text-xs text-ink-3">
             Tổng lọc:{" "}
-            <span className="font-bold text-[#c8860a]">
+            <span className="font-bold text-signal">
               {fmtVND(filtered.filter((h) => h.TrangThai === "DaThanhToan").reduce((s, h) => s + Number(h.TongTien), 0))}
             </span>
           </span>
@@ -350,13 +350,13 @@ export default function QuanLiHoaDonPage() {
       {/* ── Modal chi tiết (read-only) ── */}
       {showChiTiet && chiTiet && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#e8d5b0] shrink-0">
+          <div className="bg-paper-hi rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-rule shrink-0">
               <div>
-                <h2 className="font-bold text-[#3d1f0a] text-base">Hóa đơn #{chiTiet.MaHD}</h2>
-                <p className="text-xs text-[#8a6040] mt-0.5">{fmtDate(chiTiet.NgayLap)}</p>
+                <h2 className="font-bold text-ink text-base">Hóa đơn #{chiTiet.MaHD}</h2>
+                <p className="text-xs text-ink-3 mt-0.5">{fmtDate(chiTiet.NgayLap)}</p>
               </div>
-              <button onClick={() => setShowChiTiet(false)} className="p-1 rounded-lg hover:bg-[#f5ede0] text-[#8a6040]">
+              <button onClick={() => setShowChiTiet(false)} className="p-1 rounded-lg hover:bg-paper-2 text-ink-3">
                 <X size={18} />
               </button>
             </div>
@@ -364,24 +364,24 @@ export default function QuanLiHoaDonPage() {
             <div className="px-6 py-4 flex flex-col gap-4 overflow-y-auto flex-1">
               {/* Info */}
               <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="p-3 rounded-xl bg-[#fdf6e3]">
-                  <p className="text-[#8a6040] mb-0.5">Khách hàng</p>
-                  <p className="font-semibold text-[#3d1f0a]">{chiTiet.TenKhachHang || "Khách vãng lai"}</p>
-                  {chiTiet.SDT && <p className="text-[#8a6040]">{chiTiet.SDT}</p>}
+                <div className="p-3 rounded-xl bg-paper-2">
+                  <p className="text-ink-3 mb-0.5">Khách hàng</p>
+                  <p className="font-semibold text-ink">{chiTiet.TenKhachHang || "Khách vãng lai"}</p>
+                  {chiTiet.SDT && <p className="text-ink-3">{chiTiet.SDT}</p>}
                 </div>
-                <div className="p-3 rounded-xl bg-[#fdf6e3]">
-                  <p className="text-[#8a6040] mb-0.5">Nhân viên</p>
-                  <p className="font-semibold text-[#3d1f0a]">{chiTiet.TenNhanVien}</p>
+                <div className="p-3 rounded-xl bg-paper-2">
+                  <p className="text-ink-3 mb-0.5">Nhân viên</p>
+                  <p className="font-semibold text-ink">{chiTiet.TenNhanVien}</p>
                 </div>
-                <div className="p-3 rounded-xl bg-[#fdf6e3]">
-                  <p className="text-[#8a6040] mb-0.5">Thanh toán</p>
-                  <p className="font-semibold text-[#3d1f0a]">
+                <div className="p-3 rounded-xl bg-paper-2">
+                  <p className="text-ink-3 mb-0.5">Thanh toán</p>
+                  <p className="font-semibold text-ink">
                     {chiTiet.PhuongThuc ? PAYMENT_LABEL[chiTiet.PhuongThuc] : "—"}
                   </p>
                 </div>
-                <div className="p-3 rounded-xl bg-[#fdf6e3]">
-                  <p className="text-[#8a6040] mb-0.5">Trạng thái</p>
-                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${STATUS_STYLE[chiTiet.TrangThai].bg} ${STATUS_STYLE[chiTiet.TrangThai].color}`}>
+                <div className="p-3 rounded-xl bg-paper-2">
+                  <p className="text-ink-3 mb-0.5">Trạng thái</p>
+                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-xl text-xs font-semibold ${STATUS_STYLE[chiTiet.TrangThai].bg} ${STATUS_STYLE[chiTiet.TrangThai].color}`}>
                     {STATUS_STYLE[chiTiet.TrangThai].icon} {STATUS_LABEL[chiTiet.TrangThai]}
                   </span>
                 </div>
@@ -389,23 +389,23 @@ export default function QuanLiHoaDonPage() {
 
               {/* Chi tiết sản phẩm */}
               <div>
-                <p className="text-xs font-semibold text-[#8a6040] mb-2">Sản phẩm</p>
+                <p className="text-xs font-semibold text-ink-3 mb-2">Sản phẩm</p>
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="bg-[#fdf6e3] border-b border-[#e8d5b0]">
+                    <tr className="bg-paper-2 border-b border-rule">
                       {["Tên bánh", "Size", "SL", "Đơn giá", "Thành tiền"].map((h) => (
-                        <th key={h} className="px-3 py-2 text-left font-semibold text-[#8a6040]">{h}</th>
+                        <th key={h} className="px-3 py-2 text-left font-semibold text-ink-3">{h}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
                     {chiTiet.chiTiet.map((ct, i) => (
-                      <tr key={i} className="border-b border-[#e8d5b0]/60">
-                        <td className="px-3 py-2 text-[#3d1f0a] font-medium">{ct.TenBanh}</td>
-                        <td className="px-3 py-2 text-[#8a6040]">{ct.KichThuoc}</td>
-                        <td className="px-3 py-2 text-[#3d1f0a]">{ct.SoLuong}</td>
-                        <td className="px-3 py-2 text-[#8a6040]">{fmtVND(Number(ct.DonGia))}</td>
-                        <td className="px-3 py-2 font-bold text-[#c8860a]">{fmtVND(Number(ct.ThanhTien))}</td>
+                      <tr key={i} className="border-b border-rule/60">
+                        <td className="px-3 py-2 text-ink font-medium">{ct.TenBanh}</td>
+                        <td className="px-3 py-2 text-ink-3">{ct.KichThuoc}</td>
+                        <td className="px-3 py-2 text-ink">{ct.SoLuong}</td>
+                        <td className="px-3 py-2 text-ink-3">{fmtVND(Number(ct.DonGia))}</td>
+                        <td className="px-3 py-2 font-bold text-signal">{fmtVND(Number(ct.ThanhTien))}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -413,13 +413,13 @@ export default function QuanLiHoaDonPage() {
               </div>
             </div>
 
-            <div className="px-6 py-4 border-t border-[#e8d5b0] flex justify-between items-center shrink-0">
-              <span className="text-sm font-bold text-[#3d1f0a]">
-                Tổng cộng: <span className="text-[#c8860a]">{fmtVND(Number(chiTiet.TongTien))}</span>
+            <div className="px-6 py-4 border-t border-rule flex justify-between items-center shrink-0">
+              <span className="text-sm font-bold text-ink">
+                Tổng cộng: <span className="text-signal">{fmtVND(Number(chiTiet.TongTien))}</span>
               </span>
               <button
                 onClick={() => setShowChiTiet(false)}
-                className="px-4 py-2 text-sm rounded-xl bg-[#f0e6d0] text-[#8a6040] hover:bg-[#e8d5b0] font-medium transition-colors"
+                className="px-4 py-2 text-sm rounded-xl bg-paper-2 text-ink-3 hover:bg-paper-3 font-medium transition-colors"
               >
                 Đóng
               </button>

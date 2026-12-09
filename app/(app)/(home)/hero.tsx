@@ -4,52 +4,52 @@ import { Truck, Clock } from "lucide-react";
 export function Hero() {
     return (
         <section
-            style={{ backgroundColor: "#FFDBBB" }}
-            className="rounded-2xl mx-6 mt-6 px-8 py-10 flex items-center justify-between flex-wrap gap-8"
+            style={{ backgroundColor: "var(--color-paper-2)" }}
+            className="rounded-2xl mx-6 mt-6 px-8 py-14 md:py-20 flex items-end justify-between flex-wrap gap-10"
         >
-            <div className="max-w-md">
-                <p className="text-sm font-medium mb-2" style={{ color: "#997E67" }}>
+            <div className="max-w-2xl">
+                <p className="text-sm font-medium mb-2" style={{ color: "var(--color-ink-3)" }}>
                     Jeucwt&apos;s Bakery
                 </p>
-                <h1 className="text-3xl font-medium mb-3 leading-snug" style={{ color: "#664930" }}>
+                <h1 className="text-5xl md:text-6xl mb-5 leading-[1.02]" style={{ color: "var(--color-ink-2)" }}>
                     Bánh tươi mỗi sáng, giao tận tay bạn
                 </h1>
-                <p className="text-sm mb-6 leading-relaxed" style={{ color: "#664930" }}>
+                <p className="text-lg mb-8 leading-relaxed max-w-md" style={{ color: "var(--color-ink-2)" }}>
                     Đặt bánh online chỉ trong vài bước, theo dõi đơn hàng theo thời gian thực.
                 </p>
-                <div className="flex gap-3">
+                <div className="flex flex-wrap gap-3">
                     <Link
                         href="#products"
-                        style={{ backgroundColor: "#664930", color: "#FFF8F0" }}
-                        className="px-5 py-2.5 rounded-xl text-sm font-medium hover:opacity-90 transition-opacity"
+                        style={{ backgroundColor: "var(--color-signal)", color: "var(--color-signal-ink)" }}
+                        className="px-6 py-3 rounded-xl text-sm font-medium hover:bg-signal-deep transition-colors"
                     >
                         Đặt bánh ngay
                     </Link>
                     <Link
                         href="/products"
-                        style={{ borderColor: "#664930", color: "#664930" }}
-                        className="px-5 py-2.5 rounded-xl text-sm font-medium border hover:bg-white/40 transition-colors"
+                        style={{ borderColor: "var(--color-ink)", color: "var(--color-ink-2)" }}
+                        className="px-6 py-3 rounded-xl text-sm font-medium border hover:bg-paper-hi transition-colors"
                     >
                         Xem thực đơn
                     </Link>
                     <Link
                         href="/about"
-                        style={{ borderColor: "#664930", color: "#664930" }}
-                        className="px-5 py-2.5 rounded-xl text-sm font-medium border hover:bg-white/40 transition-colors"
+                        style={{ borderColor: "var(--color-ink)", color: "var(--color-ink-2)" }}
+                        className="px-6 py-3 rounded-xl text-sm font-medium border hover:bg-paper-hi transition-colors"
                     >
                         Hiểu về chúng tôi
                     </Link>
                 </div>
             </div>
 
-            <div style={{ backgroundColor: "#FFF8F0" }} className="rounded-2xl p-5 flex gap-6">
+            <div style={{ backgroundColor: "var(--color-paper-hi)" }} className="rounded-2xl p-5 flex gap-6">
                 <div className="flex items-center gap-2">
-                    <Truck className="size-5" style={{ color: "#664930" }} />
-                    <span className="text-xs font-medium" style={{ color: "#664930" }}>Giao trong ngày</span>
+                    <Truck className="size-5" style={{ color: "var(--color-ink-2)" }} />
+                    <span className="text-xs font-medium" style={{ color: "var(--color-ink-2)" }}>Giao trong ngày</span>
                 </div>
                 <div className="flex items-center gap-2">
-                    <Clock className="size-5" style={{ color: "#664930" }} />
-                    <span className="text-xs font-medium" style={{ color: "#664930" }}>Làm mới mỗi sáng</span>
+                    <Clock className="size-5" style={{ color: "var(--color-ink-2)" }} />
+                    <span className="text-xs font-medium" style={{ color: "var(--color-ink-2)" }}>Làm mới mỗi sáng</span>
                 </div>
             </div>
         </section>
