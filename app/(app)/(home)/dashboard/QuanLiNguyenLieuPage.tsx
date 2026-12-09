@@ -78,7 +78,7 @@ function StockBar({ stock, min }: { stock: number; min: number }) {
       s.label === "Sắp hết" ? "bg-orange-400" :
         s.label === "Thấp" ? "bg-yellow-400" : "bg-green-400";
   return (
-    <div className="w-full h-1.5 bg-[#e8d5b0] rounded-full overflow-hidden">
+    <div className="w-full h-1.5 bg-paper-3 rounded-full overflow-hidden">
       <div className={`h-full rounded-full transition-all ${barColor}`} style={{ width: `${pct}%` }} />
     </div>
   );
@@ -217,10 +217,10 @@ export default function QuanLiNguyenLieuPage() {
       ? (sortAsc ? <ChevronUp size={13} className="inline ml-0.5" /> : <ChevronDown size={13} className="inline ml-0.5" />)
       : <ChevronDown size={13} className="inline ml-0.5 opacity-30" />;
 
-  const thCls = `px-3 py-2.5 text-left text-xs font-semibold text-[#8a6040] cursor-pointer select-none hover:text-[#3d1f0a] transition-colors whitespace-nowrap`;
+  const thCls = `px-3 py-2.5 text-left text-xs font-semibold text-ink-3 cursor-pointer select-none hover:text-ink transition-colors whitespace-nowrap`;
 
   if (loading) {
-    return <p className="text-sm text-[#8a6040]">Đang tải nguyên liệu...</p>;
+    return <p className="text-sm text-ink-3">Đang tải nguyên liệu...</p>;
   }
 
   return (
@@ -234,22 +234,22 @@ export default function QuanLiNguyenLieuPage() {
 
       {/* ── Stats row ── */}
       <div className="grid grid-cols-2 gap-3">
-        <div className="bg-white rounded-2xl shadow-md px-4 py-3 flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-[#f5ede0] text-[#c8860a]">
+        <div className="bg-paper-hi rounded-2xl shadow-md px-4 py-3 flex items-center gap-3">
+          <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-paper-2 text-signal">
             <Package size={16} />
           </div>
           <div>
-            <p className="text-xs text-[#8a6040]">Tổng nguyên liệu</p>
-            <p className="text-xl font-bold leading-tight text-[#3d1f0a]">{ingredients.length}</p>
+            <p className="text-xs text-ink-3">Tổng nguyên liệu</p>
+            <p className="text-xl font-bold leading-tight text-ink">{ingredients.length}</p>
           </div>
         </div>
-        <div className={`bg-white rounded-2xl shadow-md px-4 py-3 flex items-center gap-3 ${lowStockCount > 0 ? "ring-1 ring-orange-300" : ""}`}>
-          <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${lowStockCount > 0 ? "bg-orange-100 text-orange-500" : "bg-[#f5ede0] text-[#c8860a]"}`}>
+        <div className={`bg-paper-hi rounded-2xl shadow-md px-4 py-3 flex items-center gap-3 ${lowStockCount > 0 ? "ring-1 ring-orange-300" : ""}`}>
+          <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${lowStockCount > 0 ? "bg-orange-100 text-orange-500" : "bg-paper-2 text-signal"}`}>
             <AlertTriangle size={16} />
           </div>
           <div>
-            <p className="text-xs text-[#8a6040]">Sắp / hết hàng</p>
-            <p className={`text-xl font-bold leading-tight ${lowStockCount > 0 ? "text-orange-500" : "text-[#3d1f0a]"}`}>{lowStockCount}</p>
+            <p className="text-xs text-ink-3">Sắp / hết hàng</p>
+            <p className={`text-xl font-bold leading-tight ${lowStockCount > 0 ? "text-orange-500" : "text-ink"}`}>{lowStockCount}</p>
           </div>
         </div>
       </div>
@@ -257,18 +257,18 @@ export default function QuanLiNguyenLieuPage() {
       {/* ── Toolbar ── */}
       <div className="flex items-center gap-3 flex-wrap">
         <div className="relative flex-1 min-w-50">
-          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8a6040]" />
+          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Tìm nguyên liệu..."
-            className="w-full pl-8 pr-3 py-2 text-sm border border-[#e8d5b0] rounded-xl bg-[#fdf6e3] focus:outline-none focus:ring-1 focus:ring-[#c8860a] text-[#3d1f0a] placeholder:text-[#8a6040]/60"
+            className="w-full pl-8 pr-3 py-2 text-sm border border-rule rounded-xl bg-paper-2 focus:outline-none focus:ring-1 focus:ring-focus text-ink placeholder:text-ink-3/60"
           />
         </div>
 
         <button
           onClick={openAdd}
-          className="flex items-center gap-1.5 px-4 py-2 bg-[#c8860a] text-white text-sm font-medium rounded-xl shadow-sm hover:bg-[#b5780a] transition-colors ml-auto shrink-0"
+          className="flex items-center gap-1.5 px-4 py-2 bg-signal text-white text-sm font-medium rounded-xl shadow-sm hover:bg-signal-deep transition-colors ml-auto shrink-0"
         >
           <Plus size={15} />
           Thêm nguyên liệu
@@ -276,21 +276,21 @@ export default function QuanLiNguyenLieuPage() {
       </div>
 
       {/* ── Table ── */}
-      <div className="flex-1 overflow-auto bg-white rounded-2xl shadow-md">
+      <div className="flex-1 overflow-auto bg-paper-hi rounded-2xl shadow-md">
         <table className="w-full border-collapse text-sm">
           <thead className="sticky top-0 z-10">
-            <tr className="bg-[#fdf6e3] border-b border-[#e8d5b0]">
+            <tr className="bg-paper-2 border-b border-rule">
               <th className={thCls} onClick={() => handleSort("ten")}>Tên nguyên liệu <SortIcon col="ten" /></th>
               <th className={thCls} onClick={() => handleSort("soLuongTon")}>Tồn kho <SortIcon col="soLuongTon" /></th>
               <th className={thCls} onClick={() => handleSort("soLuongToiThieu")}>Tối thiểu <SortIcon col="soLuongToiThieu" /></th>
               <th className={thCls} onClick={() => handleSort("giaNhap")}>Giá nhập <SortIcon col="giaNhap" /></th>
-              <th className="px-3 py-2.5 text-xs font-semibold text-[#8a6040] text-right w-20">Thao tác</th>
+              <th className="px-3 py-2.5 text-xs font-semibold text-ink-3 text-right w-20">Thao tác</th>
             </tr>
           </thead>
           <tbody>
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={5} className="text-center py-16 text-[#8a6040] text-sm">
+                <td colSpan={5} className="text-center py-16 text-ink-3 text-sm">
                   Không tìm thấy nguyên liệu nào.
                 </td>
               </tr>
@@ -300,18 +300,18 @@ export default function QuanLiNguyenLieuPage() {
               return (
                 <tr
                   key={ing.id}
-                  className={`border-b border-[#e8d5b0]/60 hover:bg-[#fdf6e3] transition-colors group ${idx % 2 === 0 ? "" : "bg-[#fdf6e3]/40"}`}
+                  className={`border-b border-rule/60 hover:bg-paper-2 transition-colors group ${idx % 2 === 0 ? "" : "bg-paper-2/40"}`}
                 >
                   <td className="px-3 py-2.5">
-                    <span className="font-medium text-[#3d1f0a]">{ing.ten}</span>
+                    <span className="font-medium text-ink">{ing.ten}</span>
                   </td>
 
                   <td className="px-3 py-2.5 min-w-27.5">
                     <div className="flex flex-col gap-1">
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-[#3d1f0a]">{ing.soLuongTon.toLocaleString()}</span>
-                        <span className="text-[#8a6040] text-xs ml-1">{ing.donViTinh}</span>
-                        <span className={`ml-2 text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${s.bg} ${s.color}`}>
+                        <span className="font-semibold text-ink">{ing.soLuongTon.toLocaleString()}</span>
+                        <span className="text-ink-3 text-xs ml-1">{ing.donViTinh}</span>
+                        <span className={`ml-2 text-[10px] font-semibold px-1.5 py-0.5 rounded-none ${s.bg} ${s.color}`}>
                           {s.label}
                         </span>
                       </div>
@@ -319,11 +319,11 @@ export default function QuanLiNguyenLieuPage() {
                     </div>
                   </td>
 
-                  <td className="px-3 py-2.5 text-[#8a6040]">
+                  <td className="px-3 py-2.5 text-ink-3">
                     {ing.soLuongToiThieu.toLocaleString()} {ing.donViTinh}
                   </td>
 
-                  <td className="px-3 py-2.5 font-semibold text-[#c8860a]">
+                  <td className="px-3 py-2.5 font-semibold text-signal">
                     {fmtVND(ing.giaNhap)}
                   </td>
 
@@ -331,14 +331,14 @@ export default function QuanLiNguyenLieuPage() {
                     <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                       <button
                         onClick={() => openEdit(ing)}
-                        className="p-1.5 rounded-lg hover:bg-[#f5ede0] text-[#8a6040] hover:text-[#c8860a] transition-colors"
+                        className="p-1.5 rounded-lg hover:bg-paper-2 text-ink-3 hover:text-signal transition-colors"
                         title="Chỉnh sửa"
                       >
                         <Edit2 size={13} />
                       </button>
                       <button
                         onClick={() => setDeleteId(ing.id)}
-                        className="p-1.5 rounded-lg hover:bg-red-50 text-[#8a6040] hover:text-red-500 transition-colors"
+                        className="p-1.5 rounded-lg hover:bg-red-50 text-ink-3 hover:text-red-500 transition-colors"
                         title="Xóa"
                       >
                         <Trash2 size={13} />
@@ -351,9 +351,9 @@ export default function QuanLiNguyenLieuPage() {
           </tbody>
         </table>
 
-        <div className="px-4 py-2.5 border-t border-[#e8d5b0] flex items-center justify-between">
-          <span className="text-xs text-[#8a6040]">
-            Hiển thị <span className="font-semibold text-[#3d1f0a]">{filtered.length}</span> / {ingredients.length} nguyên liệu
+        <div className="px-4 py-2.5 border-t border-rule flex items-center justify-between">
+          <span className="text-xs text-ink-3">
+            Hiển thị <span className="font-semibold text-ink">{filtered.length}</span> / {ingredients.length} nguyên liệu
           </span>
           {lowStockCount > 0 && (
             <span className="flex items-center gap-1 text-xs text-orange-500 font-medium">
@@ -367,81 +367,81 @@ export default function QuanLiNguyenLieuPage() {
       {/* ── Add / Edit Modal ── */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#e8d5b0]">
-              <h2 className="font-bold text-[#3d1f0a] text-base">
+          <div className="bg-paper-hi rounded-2xl shadow-2xl w-full max-w-md">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-rule">
+              <h2 className="font-bold text-ink text-base">
                 {editId !== null ? "Cập nhật nguyên liệu" : "Thêm nguyên liệu mới"}
               </h2>
-              <button onClick={() => setShowAddModal(false)} className="p-1 rounded-lg hover:bg-[#f5ede0] text-[#8a6040]">
+              <button onClick={() => setShowAddModal(false)} className="p-1 rounded-lg hover:bg-paper-2 text-ink-3">
                 <X size={18} />
               </button>
             </div>
 
             <div className="px-6 py-4 flex flex-col gap-3">
               <div>
-                <label className="text-xs font-semibold text-[#8a6040] mb-1 block">Tên nguyên liệu *</label>
+                <label className="text-xs font-semibold text-ink-3 mb-1 block">Tên nguyên liệu *</label>
                 <input
                   value={form.ten}
                   onChange={(e) => setForm((f) => ({ ...f, ten: e.target.value }))}
                   placeholder="VD: Bột mì đa dụng"
-                  className="w-full px-3 py-2 text-sm border border-[#e8d5b0] rounded-xl bg-[#fdf6e3] focus:outline-none focus:ring-1 focus:ring-[#c8860a] text-[#3d1f0a]"
+                  className="w-full px-3 py-2 text-sm border border-rule rounded-xl bg-paper-2 focus:outline-none focus:ring-1 focus:ring-focus text-ink"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-[#8a6040] mb-1 block">Đơn vị tính</label>
+                  <label className="text-xs font-semibold text-ink-3 mb-1 block">Đơn vị tính</label>
                   <input
                     value={form.donViTinh}
                     onChange={(e) => setForm((f) => ({ ...f, donViTinh: e.target.value }))}
                     placeholder="VD: kg, lít, cái"
-                    className="w-full px-3 py-2 text-sm border border-[#e8d5b0] rounded-xl bg-[#fdf6e3] focus:outline-none focus:ring-1 focus:ring-[#c8860a] text-[#3d1f0a]"
+                    className="w-full px-3 py-2 text-sm border border-rule rounded-xl bg-paper-2 focus:outline-none focus:ring-1 focus:ring-focus text-ink"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#8a6040] mb-1 block">Giá nhập (VND)</label>
+                  <label className="text-xs font-semibold text-ink-3 mb-1 block">Giá nhập (VND)</label>
                   <input
                     type="number" min={0}
                     value={form.giaNhap}
                     onChange={(e) => setForm((f) => ({ ...f, giaNhap: Number(e.target.value) }))}
-                    className="w-full px-3 py-2 text-sm border border-[#e8d5b0] rounded-xl bg-[#fdf6e3] focus:outline-none focus:ring-1 focus:ring-[#c8860a] text-[#3d1f0a]"
+                    className="w-full px-3 py-2 text-sm border border-rule rounded-xl bg-paper-2 focus:outline-none focus:ring-1 focus:ring-focus text-ink"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-[#8a6040] mb-1 block">Tồn kho hiện tại</label>
+                  <label className="text-xs font-semibold text-ink-3 mb-1 block">Tồn kho hiện tại</label>
                   <input
                     type="number" min={0}
                     value={form.soLuongTon}
                     onChange={(e) => setForm((f) => ({ ...f, soLuongTon: Number(e.target.value) }))}
-                    className="w-full px-3 py-2 text-sm border border-[#e8d5b0] rounded-xl bg-[#fdf6e3] focus:outline-none focus:ring-1 focus:ring-[#c8860a] text-[#3d1f0a]"
+                    className="w-full px-3 py-2 text-sm border border-rule rounded-xl bg-paper-2 focus:outline-none focus:ring-1 focus:ring-focus text-ink"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#8a6040] mb-1 block">Tồn kho tối thiểu</label>
+                  <label className="text-xs font-semibold text-ink-3 mb-1 block">Tồn kho tối thiểu</label>
                   <input
                     type="number" min={0}
                     value={form.soLuongToiThieu}
                     onChange={(e) => setForm((f) => ({ ...f, soLuongToiThieu: Number(e.target.value) }))}
-                    className="w-full px-3 py-2 text-sm border border-[#e8d5b0] rounded-xl bg-[#fdf6e3] focus:outline-none focus:ring-1 focus:ring-[#c8860a] text-[#3d1f0a]"
+                    className="w-full px-3 py-2 text-sm border border-rule rounded-xl bg-paper-2 focus:outline-none focus:ring-1 focus:ring-focus text-ink"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[#e8d5b0]">
+            <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-rule">
               <button
                 onClick={() => setShowAddModal(false)}
-                className="px-4 py-2 text-sm rounded-xl bg-[#f0e6d0] text-[#8a6040] hover:bg-[#e8d5b0] transition-colors font-medium"
+                className="px-4 py-2 text-sm rounded-xl bg-paper-2 text-ink-3 hover:bg-paper-3 transition-colors font-medium"
               >
                 Hủy
               </button>
               <button
                 onClick={handleSave}
                 disabled={!form.ten.trim()}
-                className="px-4 py-2 text-sm rounded-xl bg-[#c8860a] text-white font-medium hover:bg-[#b5780a] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2 text-sm rounded-xl bg-signal text-white font-medium hover:bg-signal-deep transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {editId !== null ? "Lưu thay đổi" : "Thêm nguyên liệu"}
               </button>
@@ -455,20 +455,20 @@ export default function QuanLiNguyenLieuPage() {
         const target = ingredients.find((i) => i.id === deleteId);
         return (
           <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 flex flex-col items-center gap-4">
+            <div className="bg-paper-hi rounded-2xl shadow-2xl w-full max-w-sm p-6 flex flex-col items-center gap-4">
               <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-red-500">
                 <Trash2 size={22} />
               </div>
               <div className="text-center">
-                <h3 className="font-bold text-[#3d1f0a] text-base mb-1">Xóa nguyên liệu?</h3>
-                <p className="text-sm text-[#8a6040]">
-                  Bạn có chắc muốn xóa <span className="font-semibold text-[#3d1f0a]">"{target?.ten}"</span> khỏi danh sách không? Hành động này không thể hoàn tác.
+                <h3 className="font-bold text-ink text-base mb-1">Xóa nguyên liệu?</h3>
+                <p className="text-sm text-ink-3">
+                  Bạn có chắc muốn xóa <span className="font-semibold text-ink">"{target?.ten}"</span> khỏi danh sách không? Hành động này không thể hoàn tác.
                 </p>
               </div>
               <div className="flex gap-2 w-full">
                 <button
                   onClick={() => setDeleteId(null)}
-                  className="flex-1 py-2 text-sm rounded-xl bg-[#f0e6d0] text-[#8a6040] hover:bg-[#e8d5b0] font-medium transition-colors"
+                  className="flex-1 py-2 text-sm rounded-xl bg-paper-2 text-ink-3 hover:bg-paper-3 font-medium transition-colors"
                 >
                   Hủy
                 </button>

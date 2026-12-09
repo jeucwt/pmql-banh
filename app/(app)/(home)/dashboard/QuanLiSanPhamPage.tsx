@@ -74,7 +74,7 @@ function mapBanhApiToSanPham(banh: BanhApi): SanPham {
         maLoai: banh.MaLoai,
         trangThaiBanh: banh.TrangThaiBanh,
         sizes,
-        mauNen: banh.TenLoai === "Bánh Kem" ? "#ffd6d6" : "#f5deb3",
+        mauNen: banh.TenLoai === "Bánh Kem" ? "var(--color-paper-3)" : "var(--color-paper-2)",
         hinhAnh: banh.HinhAnh || null,
     };
 }
@@ -372,7 +372,7 @@ export default function QuanLiSanPhamPage() {
 
     // ── Render ─────────────────────────────────────────────
     if (loading) {
-        return <p className="text-sm text-[#8a6040]">Đang tải sản phẩm...</p>;
+        return <p className="text-sm text-ink-3">Đang tải sản phẩm...</p>;
     }
 
     if (error) {
@@ -384,16 +384,16 @@ export default function QuanLiSanPhamPage() {
         <div className="flex flex-col h-full gap-3 min-h-0">
 
             {/* Search + Categories */}
-            <div className="bg-white rounded-2xl shadow-md px-5 py-4 shrink-0 flex flex-col gap-3">
+            <div className="bg-paper-hi rounded-2xl shadow-md px-5 py-4 shrink-0 flex flex-col gap-3">
                 {/* Search bar */}
                 <div className="relative">
-                    <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8a6040]" />
+                    <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
                     <input
                         type="text"
                         placeholder="Tìm kiếm sản phẩm..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="w-full pl-9 pr-4 py-2 text-sm border border-[#e8d5b0] rounded-xl text-[#3d1f0a] placeholder:text-[#b0906a] focus:outline-none focus:ring-1 focus:ring-[#c8860a] bg-[#fdf6e3]"
+                        className="w-full pl-9 pr-4 py-2 text-sm border border-rule rounded-xl text-ink placeholder:text-ink-3 focus:outline-none focus:ring-1 focus:ring-focus bg-paper-2"
                     />
                 </div>
 
@@ -402,8 +402,8 @@ export default function QuanLiSanPhamPage() {
                     <button
                         onClick={() => setCategory("Tất cả")}
                         className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-colors ${category === "Tất cả"
-                            ? "bg-[#c8860a] text-white"
-                            : "bg-[#f0e6d0] text-[#8a6040] hover:bg-[#e8d5b0]"
+                            ? "bg-signal text-white"
+                            : "bg-paper-2 text-ink-3 hover:bg-paper-3"
                             }`}
                     >
                         Tất cả
@@ -413,8 +413,8 @@ export default function QuanLiSanPhamPage() {
                             key={cat.MaLoai}
                             onClick={() => setCategory(cat.TenLoai)}
                             className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-colors ${category === cat.TenLoai
-                                ? "bg-[#c8860a] text-white"
-                                : "bg-[#f0e6d0] text-[#8a6040] hover:bg-[#e8d5b0]"
+                                ? "bg-signal text-white"
+                                : "bg-paper-2 text-ink-3 hover:bg-paper-3"
                                 }`}
                         >
                             {cat.TenLoai}
@@ -426,7 +426,7 @@ export default function QuanLiSanPhamPage() {
             {/* Grid sản phẩm */}
             <div className="flex-1 overflow-auto min-h-0">
                 {filtered.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center h-full text-[#8a6040] gap-2">
+                    <div className="flex flex-col items-center justify-center h-full text-ink-3 gap-2">
                         <Package className="w-10 h-10 opacity-30" />
                         <p className="text-sm">Không tìm thấy sản phẩm</p>
                     </div>
@@ -435,7 +435,7 @@ export default function QuanLiSanPhamPage() {
                         {filtered.map((sp) => (
                             <div
                                 key={sp.id}
-                                className="bg-white rounded-2xl shadow-md overflow-hidden flex flex-col"
+                                className="bg-paper-hi rounded-2xl shadow-md overflow-hidden flex flex-col"
                             >
                                 {/* Ảnh placeholder */}
                                 {sp.hinhAnh ? (
@@ -455,18 +455,18 @@ export default function QuanLiSanPhamPage() {
 
                                 {/* Info */}
                                 <div className="px-4 py-3 flex flex-col gap-1 flex-1">
-                                    <p className="text-sm font-semibold text-[#3d1f0a] leading-tight truncate">
+                                    <p className="text-sm font-semibold text-ink leading-tight truncate">
                                         {sp.ten}
                                     </p>
-                                    <p className="text-xs text-[#8a6040] line-clamp-2 leading-relaxed">
+                                    <p className="text-xs text-ink-3 line-clamp-2 leading-relaxed">
                                         {sp.moTa}
                                     </p>
-                                    <p className="text-xs text-[#b0906a] mt-auto pt-1">
+                                    <p className="text-xs text-ink-3 mt-auto pt-1">
                                         Giá từ:{" "}
-                                        <span className="font-semibold text-[#c8860a]">{sp.giaTu.toLocaleString("vi-VN")}đ</span>
+                                        <span className="font-semibold text-signal">{sp.giaTu.toLocaleString("vi-VN")}đ</span>
                                     </p>
-                                    <p className="text-xs text-[#8a6040]">                                        Tồn kho: <span className="font-semibold">{sp.soLuong}</span>                                    </p>
-                                    <p className="text-[11px] text-[#8a6040]">
+                                    <p className="text-xs text-ink-3">                                        Tồn kho: <span className="font-semibold">{sp.soLuong}</span>                                    </p>
+                                    <p className="text-[11px] text-ink-3">
                                         Trạng thái:{" "}
                                         <span className="font-semibold">
                                             {sp.trangThaiBanh === "dang_ban" ? "Đang bán" : "Ngừng bán"}
@@ -478,14 +478,14 @@ export default function QuanLiSanPhamPage() {
                                 <div className="px-4 pb-3 grid grid-cols-2 gap-2">
                                     <button
                                         onClick={() => openEdit(sp)}
-                                        className="py-1.5 text-xs font-medium rounded-lg border border-[#e8d5b0] text-[#8a6040] hover:bg-[#fdf6e3] transition-colors"
+                                        className="py-1.5 text-xs font-medium rounded-lg border border-rule text-ink-3 hover:bg-paper-2 transition-colors"
                                     >
                                         Cập nhật
                                     </button>
                                     <button
                                         onClick={() => stopSelling(sp)}
                                         disabled={sp.trangThaiBanh === "ngung_ban"}
-                                        className="py-1.5 text-xs font-medium rounded-lg border border-[#e8d5b0] text-[#8a6040] hover:bg-[#fdf6e3] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                                        className="py-1.5 text-xs font-medium rounded-lg border border-rule text-ink-3 hover:bg-paper-2 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                                     >
                                         Ngừng bán
                                     </button>
@@ -500,7 +500,7 @@ export default function QuanLiSanPhamPage() {
             <div className="shrink-0 flex justify-end">
                 <button
                     onClick={() => setShowAdd(true)}
-                    className="flex items-center gap-2 px-5 py-2.5 bg-[#c8860a] text-white text-sm font-semibold rounded-xl shadow-md hover:bg-[#a86e08] transition-colors"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-signal text-white text-sm font-semibold rounded-xl shadow-md hover:bg-signal-deep transition-colors"
                 >
                     <Plus className="w-4 h-4" />
                     Thêm mẫu bánh
@@ -510,12 +510,12 @@ export default function QuanLiSanPhamPage() {
             {/* ── Modal Cập nhật ── */}
             {editTarget && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-                    <div className="bg-white rounded-2xl shadow-xl w-full max-w-md mx-4 overflow-hidden flex flex-col max-h-[90vh]">
+                    <div className="bg-paper-hi rounded-2xl shadow-xl w-full max-w-md mx-4 overflow-hidden flex flex-col max-h-[90vh]">
                         {/* Header */}
-                        <div className="flex items-center justify-between px-6 py-4 bg-[#fdf6e3] border-b border-[#e8d5b0]">
-                            <h3 className="font-bold text-[#3d1f0a]">Cập nhật sản phẩm</h3>
+                        <div className="flex items-center justify-between px-6 py-4 bg-paper-2 border-b border-rule">
+                            <h3 className="font-bold text-ink">Cập nhật sản phẩm</h3>
                             <button onClick={() => setEditTarget(null)}>
-                                <X className="w-5 h-5 text-[#8a6040] hover:text-[#3d1f0a]" />
+                                <X className="w-5 h-5 text-ink-3 hover:text-ink" />
                             </button>
                         </div>
 
@@ -529,7 +529,7 @@ export default function QuanLiSanPhamPage() {
                                         const file = e.target.files?.[0];
                                         if (file) setEditForm({ ...editForm, fileAnh: file });
                                     }}
-                                    className={inputCls + " file:mr-4 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#f0e6d0] file:text-[#8a6040] hover:file:bg-[#e8d5b0]"}
+                                    className={inputCls + " file:mr-4 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-paper-2 file:text-ink-3 hover:file:bg-paper-3"}
                                 />
                                 {(editForm.fileAnh || editForm.hinhAnhUrl) && (
                                     <div className="mt-2 h-20 w-20 rounded-md overflow-hidden bg-gray-100 border border-gray-200">
@@ -625,7 +625,7 @@ export default function QuanLiSanPhamPage() {
                                         ...editForm,
                                         congThucList: [...editForm.congThucList, { maNL: 0, dinhLuong: 0 }]
                                     })}
-                                    className="text-xs text-[#c8860a] hover:underline mt-1"
+                                    className="text-xs text-signal hover:underline mt-1"
                                 >
                                     + Thêm nguyên liệu
                                 </button>
@@ -671,7 +671,7 @@ export default function QuanLiSanPhamPage() {
                                         ...editForm,
                                         sizes: [...editForm.sizes, { kichThuoc: "", giaTien: 0 }]
                                     })}
-                                    className="text-xs text-[#c8860a] hover:underline mt-1"
+                                    className="text-xs text-signal hover:underline mt-1"
                                 >
                                     + Thêm size
                                 </button>
@@ -690,16 +690,16 @@ export default function QuanLiSanPhamPage() {
                         </div>
 
                         {/* Actions */}
-                        <div className="flex gap-3 px-6 pb-5 pt-4 shrink-0 border-t border-[#e8d5b0] mt-2">
+                        <div className="flex gap-3 px-6 pb-5 pt-4 shrink-0 border-t border-rule mt-2">
                             <button
                                 onClick={() => setEditTarget(null)}
-                                className="flex-1 py-2 rounded-xl border border-[#e8d5b0] text-sm text-[#8a6040] hover:bg-[#fdf6e3] transition-colors"
+                                className="flex-1 py-2 rounded-xl border border-rule text-sm text-ink-3 hover:bg-paper-2 transition-colors"
                             >
                                 Hủy
                             </button>
                             <button
                                 onClick={saveEdit}
-                                className="flex-1 py-2 rounded-xl bg-[#c8860a] text-white text-sm font-semibold hover:bg-[#a86e08] transition-colors"
+                                className="flex-1 py-2 rounded-xl bg-signal text-white text-sm font-semibold hover:bg-signal-deep transition-colors"
                             >
                                 Lưu
                             </button>
@@ -711,12 +711,12 @@ export default function QuanLiSanPhamPage() {
             {/* ── Modal Thêm mới ── */}
             {showAdd && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-                    <div className="bg-white rounded-2xl shadow-xl w-full max-w-md mx-4 overflow-hidden flex flex-col max-h-[90vh]">
+                    <div className="bg-paper-hi rounded-2xl shadow-xl w-full max-w-md mx-4 overflow-hidden flex flex-col max-h-[90vh]">
                         {/* Header */}
-                        <div className="flex items-center justify-between px-6 py-4 bg-[#fdf6e3] border-b border-[#e8d5b0]">
-                            <h3 className="font-bold text-[#3d1f0a]">Thêm mẫu bánh</h3>
+                        <div className="flex items-center justify-between px-6 py-4 bg-paper-2 border-b border-rule">
+                            <h3 className="font-bold text-ink">Thêm mẫu bánh</h3>
                             <button onClick={() => setShowAdd(false)}>
-                                <X className="w-5 h-5 text-[#8a6040] hover:text-[#3d1f0a]" />
+                                <X className="w-5 h-5 text-ink-3 hover:text-ink" />
                             </button>
                         </div>
 
@@ -730,7 +730,7 @@ export default function QuanLiSanPhamPage() {
                                         const file = e.target.files?.[0];
                                         if (file) setAddForm({ ...addForm, fileAnh: file });
                                     }}
-                                    className={inputCls + " file:mr-4 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#f0e6d0] file:text-[#8a6040] hover:file:bg-[#e8d5b0]"}
+                                    className={inputCls + " file:mr-4 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-paper-2 file:text-ink-3 hover:file:bg-paper-3"}
                                 />
                                 {addForm.fileAnh && (
                                     <div className="mt-2 h-20 w-20 rounded-md overflow-hidden bg-gray-100 border border-gray-200">
@@ -827,7 +827,7 @@ export default function QuanLiSanPhamPage() {
                                         ...addForm,
                                         congThucList: [...addForm.congThucList, { maNL: 0, dinhLuong: 0 }]
                                     })}
-                                    className="text-xs text-[#c8860a] hover:underline mt-1"
+                                    className="text-xs text-signal hover:underline mt-1"
                                 >
                                     + Thêm nguyên liệu
                                 </button>
@@ -854,17 +854,17 @@ export default function QuanLiSanPhamPage() {
                         </div>
 
                         {/* Actions */}
-                        <div className="flex gap-3 px-6 pb-5 pt-4 shrink-0 border-t border-[#e8d5b0] mt-2">
+                        <div className="flex gap-3 px-6 pb-5 pt-4 shrink-0 border-t border-rule mt-2">
                             <button
                                 onClick={() => setShowAdd(false)}
-                                className="flex-1 py-2 rounded-xl border border-[#e8d5b0] text-sm text-[#8a6040] hover:bg-[#fdf6e3] transition-colors"
+                                className="flex-1 py-2 rounded-xl border border-rule text-sm text-ink-3 hover:bg-paper-2 transition-colors"
                             >
                                 Hủy
                             </button>
                             <button
                                 onClick={saveAdd}
                                 disabled={!addForm.ten.trim()}
-                                className="flex-1 py-2 rounded-xl bg-[#c8860a] text-white text-sm font-semibold hover:bg-[#a86e08] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                                className="flex-1 py-2 rounded-xl bg-signal text-white text-sm font-semibold hover:bg-signal-deep disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                             >
                                 Thêm
                             </button>
@@ -879,12 +879,12 @@ export default function QuanLiSanPhamPage() {
 
 // ── Helper components ──────────────────────────────────────
 const inputCls =
-    "w-full px-3 py-2 text-sm border border-[#e8d5b0] rounded-xl text-[#3d1f0a] bg-[#fdf6e3] focus:outline-none focus:ring-1 focus:ring-[#c8860a] placeholder:text-[#b0906a]";
+    "w-full px-3 py-2 text-sm border border-rule rounded-xl text-ink bg-paper-2 focus:outline-none focus:ring-1 focus:ring-focus placeholder:text-ink-3";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
     return (
         <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-[#8a6040]">{label}</label>
+            <label className="text-xs font-medium text-ink-3">{label}</label>
             {children}
         </div>
     );

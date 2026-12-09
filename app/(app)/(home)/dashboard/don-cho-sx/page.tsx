@@ -137,13 +137,13 @@ export default function DonChoSXPage() {
     return (
         <div className="p-6">
             <div className="flex justify-between items-center mb-6">
-                <h1 className="text-2xl font-bold text-[#5A3E1B]">Đơn chờ sản xuất</h1>
+                <h1 className="text-2xl font-bold text-ink">Đơn chờ sản xuất</h1>
                 
                 {activeTab === "ChoXacNhan" ? (
                     <button
                         onClick={handleTaoLenh}
                         disabled={isSubmitting || selectedIds.size === 0}
-                        className="flex items-center gap-2 px-4 py-2 bg-[#C8A84B] text-white rounded-lg font-semibold hover:bg-[#B0923E] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                        className="flex items-center gap-2 px-4 py-2 bg-signal text-white rounded-lg font-semibold hover:bg-signal disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
                         <Hammer className="w-5 h-5" />
                         {isSubmitting ? "Đang xử lý..." : "Tạo lệnh sản xuất"}
@@ -161,28 +161,28 @@ export default function DonChoSXPage() {
             </div>
 
             {/* Tabs */}
-            <div className="flex gap-4 border-b border-[#E8DCC4] mb-6">
+            <div className="flex gap-4 border-b border-rule mb-6">
                 <button 
                     onClick={() => setActiveTab("ChoXacNhan")}
-                    className={`px-4 py-3 font-semibold text-sm transition-colors relative ${activeTab === "ChoXacNhan" ? "text-[#C8A84B]" : "text-[#997E67] hover:text-[#5A3E1B]"}`}
+                    className={`px-4 py-3 font-semibold text-sm transition-colors relative ${activeTab === "ChoXacNhan" ? "text-signal" : "text-ink-3 hover:text-ink"}`}
                 >
                     Đơn chờ xác nhận
-                    {activeTab === "ChoXacNhan" && <div className="absolute bottom-[-1px] left-0 w-full h-0.5 bg-[#C8A84B]"></div>}
+                    {activeTab === "ChoXacNhan" && <div className="absolute bottom-[-1px] left-0 w-full h-0.5 bg-signal"></div>}
                 </button>
                 <button 
                     onClick={() => setActiveTab("DangLam")}
-                    className={`px-4 py-3 font-semibold text-sm transition-colors relative ${activeTab === "DangLam" ? "text-[#C8A84B]" : "text-[#997E67] hover:text-[#5A3E1B]"}`}
+                    className={`px-4 py-3 font-semibold text-sm transition-colors relative ${activeTab === "DangLam" ? "text-signal" : "text-ink-3 hover:text-ink"}`}
                 >
                     Đơn đang sản xuất
-                    {activeTab === "DangLam" && <div className="absolute bottom-[-1px] left-0 w-full h-0.5 bg-[#C8A84B]"></div>}
+                    {activeTab === "DangLam" && <div className="absolute bottom-[-1px] left-0 w-full h-0.5 bg-signal"></div>}
                 </button>
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm border border-[#E8DCC4] overflow-hidden">
+            <div className="bg-paper-hi rounded-xl shadow-sm border border-rule overflow-hidden">
                 <table className="w-full text-left border-collapse">
-                    <thead className="bg-[#F5F0E6] text-[#5A3E1B]">
+                    <thead className="bg-paper-2 text-ink">
                         <tr>
-                            <th className="p-4 border-b border-[#E8DCC4] w-12 text-center">
+                            <th className="p-4 border-b border-rule w-12 text-center">
                                 <input
                                     type="checkbox"
                                     checked={
@@ -192,26 +192,26 @@ export default function DonChoSXPage() {
                                             : selectedIds.size === currentOrders.length)
                                     }
                                     onChange={toggleAll}
-                                    className="w-4 h-4 accent-[#C8A84B]"
+                                    className="w-4 h-4 accent-signal"
                                 />
                             </th>
-                            <th className="p-4 border-b border-[#E8DCC4] font-semibold">Mã đơn</th>
-                            <th className="p-4 border-b border-[#E8DCC4] font-semibold">Khách hàng</th>
-                            <th className="p-4 border-b border-[#E8DCC4] font-semibold">Ngày đặt</th>
-                            <th className="p-4 border-b border-[#E8DCC4] font-semibold">Tổng tiền</th>
+                            <th className="p-4 border-b border-rule font-semibold">Mã đơn</th>
+                            <th className="p-4 border-b border-rule font-semibold">Khách hàng</th>
+                            <th className="p-4 border-b border-rule font-semibold">Ngày đặt</th>
+                            <th className="p-4 border-b border-rule font-semibold">Tổng tiền</th>
                             {activeTab === "DangLam" && (
-                                <th className="p-4 border-b border-[#E8DCC4] font-semibold">Trạng thái bánh</th>
+                                <th className="p-4 border-b border-rule font-semibold">Trạng thái bánh</th>
                             )}
                         </tr>
                     </thead>
                     <tbody>
                         {isLoading ? (
                             <tr>
-                                <td colSpan={activeTab === "DangLam" ? 6 : 5} className="p-8 text-center text-[#997E67]">Đang tải...</td>
+                                <td colSpan={activeTab === "DangLam" ? 6 : 5} className="p-8 text-center text-ink-3">Đang tải...</td>
                             </tr>
                         ) : currentOrders.length === 0 ? (
                             <tr>
-                                <td colSpan={activeTab === "DangLam" ? 6 : 5} className="p-8 text-center text-[#997E67]">
+                                <td colSpan={activeTab === "DangLam" ? 6 : 5} className="p-8 text-center text-ink-3">
                                     {activeTab === "ChoXacNhan" ? "Không có đơn hàng nào chờ xác nhận." : "Không có đơn hàng nào đang sản xuất."}
                                 </td>
                             </tr>
@@ -220,28 +220,28 @@ export default function DonChoSXPage() {
                                 const disabledSelect = activeTab === "DangLam" && !order.isReady;
 
                                 return (
-                                <tr key={order.MaDH} className="hover:bg-[#FCFAFC] transition-colors border-b border-[#E8DCC4] last:border-0">
+                                <tr key={order.MaDH} className="hover:bg-paper-hi transition-colors border-b border-rule last:border-0">
                                     <td className="p-4 text-center">
                                         <input
                                             type="checkbox"
                                             checked={selectedIds.has(order.MaDH)}
                                             onChange={() => toggleSelect(order.MaDH)}
                                             disabled={disabledSelect}
-                                            className="w-4 h-4 accent-[#C8A84B] disabled:opacity-50 disabled:cursor-not-allowed"
+                                            className="w-4 h-4 accent-signal disabled:opacity-50 disabled:cursor-not-allowed"
                                         />
                                     </td>
-                                    <td className="p-4 font-semibold text-[#5A3E1B]">#{order.MaDH}</td>
-                                    <td className="p-4 text-[#5A3E1B]">{order.TenKhachHang || "Khách vãng lai"}</td>
-                                    <td className="p-4 text-[#5A3E1B]">{new Date(order.NgayDat).toLocaleString("vi-VN")}</td>
-                                    <td className="p-4 font-bold text-[#5A3E1B]">{order.TongTien.toLocaleString("vi-VN")} ₫</td>
+                                    <td className="p-4 font-semibold text-ink">#{order.MaDH}</td>
+                                    <td className="p-4 text-ink">{order.TenKhachHang || "Khách vãng lai"}</td>
+                                    <td className="p-4 text-ink">{new Date(order.NgayDat).toLocaleString("vi-VN")}</td>
+                                    <td className="p-4 font-bold text-ink">{order.TongTien.toLocaleString("vi-VN")} ₫</td>
                                     {activeTab === "DangLam" && (
                                         <td className="p-4">
                                             {order.isReady ? (
-                                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 border border-green-200">
+                                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-none text-xs font-medium bg-green-100 text-green-800 border border-green-200">
                                                     Đã đủ bánh
                                                 </span>
                                             ) : (
-                                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800 border border-orange-200">
+                                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-none text-xs font-medium bg-orange-100 text-orange-800 border border-orange-200">
                                                     Thiếu bánh
                                                 </span>
                                             )}

@@ -115,44 +115,44 @@ export default function CashierOrdersPage() {
     if (loading) return null;
 
     return (
-        <div style={{ backgroundColor: "#FFF8F0" }} className="min-h-screen">
+        <div style={{ backgroundColor: "var(--color-paper-hi)" }} className="min-h-screen">
             <Navbar />
             <main className="max-w-5xl mx-auto px-6 py-8">
                 <div className="flex items-center gap-3 mb-6">
-                    <Link href="/cashier" className="text-sm hover:underline" style={{ color: "#997E67" }}>Thu ngân</Link>
-                    <span style={{ color: "#997E67" }}>›</span>
-                    <span className="text-sm font-semibold" style={{ color: "#664930" }}>Giao hàng</span>
+                    <Link href="/cashier" className="text-sm hover:underline" style={{ color: "var(--color-ink-3)" }}>Thu ngân</Link>
+                    <span style={{ color: "var(--color-ink-3)" }}>›</span>
+                    <span className="text-sm font-semibold" style={{ color: "var(--color-ink-2)" }}>Giao hàng</span>
                 </div>
 
-                <h1 className="text-2xl font-bold mb-6" style={{ color: "#664930" }}>Quản lý giao hàng</h1>
+                <h1 className="text-2xl font-bold mb-6" style={{ color: "var(--color-ink-2)" }}>Quản lý giao hàng</h1>
 
                 {isLoading ? (
-                    <p className="text-center text-[#997E67] py-10">Đang tải...</p>
+                    <p className="text-center text-ink-3 py-10">Đang tải...</p>
                 ) : orders.length === 0 ? (
                     <div className="text-center py-20">
-                        <Truck className="w-12 h-12 text-[#997E67] mx-auto mb-4 opacity-50" />
-                        <p className="text-[#997E67]">Không có đơn hàng nào cần giao lúc này.</p>
+                        <Truck className="w-12 h-12 text-ink-3 mx-auto mb-4 opacity-50" />
+                        <p className="text-ink-3">Không có đơn hàng nào cần giao lúc này.</p>
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {orders.map(order => (
-                            <div key={order.MaDH} className="bg-white rounded-2xl p-5 shadow-sm border border-[#CCBEB1]">
+                            <div key={order.MaDH} className="bg-paper-hi rounded-2xl p-5 shadow-sm border border-rule">
                                 <div className="flex justify-between items-start mb-4">
                                     <div>
-                                        <p className="font-bold text-lg" style={{ color: "#664930" }}>Đơn #{order.MaDH}</p>
-                                        <p className="text-sm mt-1" style={{ color: "#997E67" }}>Khách: {order.TenKhachHang || "Khách hàng"}</p>
-                                        <p className="text-sm" style={{ color: "#997E67" }}>Tổng tiền: {order.TongTien.toLocaleString("vi-VN")} ₫</p>
-                                        <p className="text-xs mt-1" style={{ color: "#997E67" }}>{new Date(order.NgayDat).toLocaleString("vi-VN")}</p>
+                                        <p className="font-bold text-lg" style={{ color: "var(--color-ink-2)" }}>Đơn #{order.MaDH}</p>
+                                        <p className="text-sm mt-1" style={{ color: "var(--color-ink-3)" }}>Khách: {order.TenKhachHang || "Khách hàng"}</p>
+                                        <p className="text-sm" style={{ color: "var(--color-ink-3)" }}>Tổng tiền: {order.TongTien.toLocaleString("vi-VN")} ₫</p>
+                                        <p className="text-xs mt-1" style={{ color: "var(--color-ink-3)" }}>{new Date(order.NgayDat).toLocaleString("vi-VN")}</p>
                                     </div>
-                                    <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-semibold">
+                                    <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-none text-xs font-semibold">
                                         Đang xử lý
                                     </span>
                                 </div>
 
                                 {selectedOrder === order.MaDH ? (
-                                    <div className="mt-4 p-4 bg-[#FFF8F0] rounded-xl border border-[#CCBEB1]">
-                                        <p className="text-sm font-semibold mb-3" style={{ color: "#664930" }}>Nhập thông tin giao hàng</p>
-                                        <div className="w-full mb-3 p-2.5 rounded-lg border border-[#CCBEB1] bg-gray-100 text-sm" style={{ color: "#664930" }}>
+                                    <div className="mt-4 p-4 bg-paper-hi rounded-xl border border-rule">
+                                        <p className="text-sm font-semibold mb-3" style={{ color: "var(--color-ink-2)" }}>Nhập thông tin giao hàng</p>
+                                        <div className="w-full mb-3 p-2.5 rounded-lg border border-rule bg-gray-100 text-sm" style={{ color: "var(--color-ink-2)" }}>
                                             Đơn vị: <strong>Grab</strong>
                                         </div>
                                         <input
@@ -160,8 +160,8 @@ export default function CashierOrdersPage() {
                                             placeholder="Mã vận đơn..."
                                             value={maVanDon}
                                             onChange={e => setMaVanDon(e.target.value)}
-                                            className="w-full mb-4 p-2.5 rounded-lg border border-[#CCBEB1] bg-white text-sm focus:outline-none focus:ring-1 focus:ring-[#664930]"
-                                            style={{ color: "#664930" }}
+                                            className="w-full mb-4 p-2.5 rounded-lg border border-rule bg-paper-hi text-sm focus:outline-none focus:ring-1 focus:ring-focus"
+                                            style={{ color: "var(--color-ink-2)" }}
                                         />
                                         <div className="flex gap-2">
                                             <button
@@ -174,7 +174,7 @@ export default function CashierOrdersPage() {
                                                 onClick={() => handleAssignShipping(order.MaDH)}
                                                 disabled={submitting}
                                                 className="flex-1 py-2 text-sm font-semibold rounded-lg text-white hover:opacity-90 disabled:opacity-50"
-                                                style={{ backgroundColor: "#664930" }}
+                                                style={{ backgroundColor: "var(--color-signal)" }}
                                             >
                                                 {submitting ? "Đang lưu..." : "Xác nhận"}
                                             </button>
@@ -188,7 +188,7 @@ export default function CashierOrdersPage() {
                                                 setMaVanDon(`GRAB${Date.now()}`);
                                             }}
                                             className="flex-1 py-2.5 rounded-xl font-semibold text-sm transition-all"
-                                            style={{ backgroundColor: "#FFDBBB", color: "#664930" }}
+                                            style={{ backgroundColor: "var(--color-paper-2)", color: "var(--color-ink-2)" }}
                                         >
                                             Xác nhận đi đơn
                                         </button>

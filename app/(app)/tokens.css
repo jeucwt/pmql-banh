@@ -1,0 +1,40 @@
+/* Hallmark · shape: kept · genre: editorial · theme: Loom (deal 2/3, seed vietnamese-neighbourhood-bakery-shop-1a0c·fc054153·2026-12-09·r0) · redesign: restyle · copy: verbatim
+ * hero: kept · nav: kept · footer: kept · imagery: the product · signature: ecru paper ruled like a pattern book, one deep indigo · loom: ecru
+ * display face: Noto Serif Display in place of Libre Caslon Display, which has no Vietnamese glyphs
+ * axes: light/roman-serif/cool · posture: committed · v2.0.0 */
+@theme static {
+  --color-paper: oklch(95.5% 0.014 85);
+  --color-paper-hi: oklch(97.5% 0.008 85);
+  --color-paper-2: oklch(92% 0.022 84);
+  --color-paper-3: oklch(85% 0.032 80);
+  --color-ink: oklch(21% 0.012 60);
+  --color-ink-2: oklch(31% 0.012 60);
+  --color-ink-3: oklch(46% 0.014 62);
+  --color-rule: oklch(83% 0.022 84);
+  --color-signal: oklch(34% 0.115 267);
+  --color-signal-deep: oklch(43% 0.125 267);
+  --color-signal-soft: oklch(91% 0.03 267);
+  --color-signal-ink: oklch(95.5% 0.014 85);
+  --color-focus: oklch(43% 0.15 267);
+  --color-error: oklch(52% 0.19 27);
+  --color-success: oklch(50% 0.12 150);
+
+  --font-display: var(--font-serif-display), "Noto Serif Display", ui-serif, Georgia, serif;
+  --font-body: var(--font-hanken), "Hanken Grotesk", ui-sans-serif, sans-serif;
+
+  /* Loom is square and flat: no radius, no shadows. Shadow utilities become a 1px rule edge. */
+  --radius-xs: 0px; --radius-sm: 0px; --radius-md: 0px; --radius-lg: 0px; --radius-xl: 0px;
+  --radius-2xl: 0px; --radius-3xl: 0px; --radius-4xl: 0px; --radius-card: 0px;
+  --shadow-2xs: 0 0 0 1px var(--color-rule); --shadow-xs: 0 0 0 1px var(--color-rule);
+  --shadow-sm: 0 0 0 1px var(--color-rule); --shadow-md: 0 0 0 1px var(--color-rule);
+  --shadow-lg: 0 0 0 1px var(--color-rule); --shadow-xl: 0 0 0 1px var(--color-rule);
+  --shadow-2xl: 0 0 0 1px var(--color-rule); --shadow-card: none;
+
+  --tracking-display: -0.01em;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --rule-hair: 1px; --rule-ink: 2px;
+  --dur-micro: 120ms; --dur-short: 220ms;
+}

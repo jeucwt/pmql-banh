@@ -228,11 +228,11 @@ export default function PhieuNhapPage() {
         }
     };
 
-    if (loading) return <div className="p-8 text-center" style={{ color: "#664930" }}>Đang tải...</div>;
+    if (loading) return <div className="p-8 text-center" style={{ color: "var(--color-ink-2)" }}>Đang tải...</div>;
 
     return (
-        <div className="min-h-screen p-6" style={{ background: "#FFF8F0" }}>
-            <h1 className="text-2xl font-bold mb-6" style={{ color: "#664930" }}>
+        <div className="min-h-screen p-6" style={{ background: "var(--color-paper-hi)" }}>
+            <h1 className="text-2xl font-bold mb-6" style={{ color: "var(--color-ink-2)" }}>
                 Nhập Kho & Nhà Cung Cấp
             </h1>
 
@@ -245,8 +245,8 @@ export default function PhieuNhapPage() {
                         className="px-5 py-2 rounded-lg font-medium transition-colors"
                         style={
                             tab === t
-                                ? { background: "#664930", color: "#fff" }
-                                : { background: "#CCBEB1", color: "#664930" }
+                                ? { background: "var(--color-signal)", color: "var(--color-signal-ink)" }
+                                : { background: "var(--color-paper-3)", color: "var(--color-ink-2)" }
                         }
                     >
                         {t === "phieunhap" ? "Phiếu Nhập" : "Nhà Cung Cấp"}
@@ -258,24 +258,24 @@ export default function PhieuNhapPage() {
             {tab === "phieunhap" && (
                 <div>
                     <div className="flex justify-between items-center mb-4">
-                        <p className="text-sm" style={{ color: "#997E67" }}>
+                        <p className="text-sm" style={{ color: "var(--color-ink-3)" }}>
                             Tổng: {phieuList.length} phiếu nhập
                         </p>
                         <button
                             onClick={openTaoPhieu}
                             className="px-4 py-2 rounded-lg font-medium text-white"
-                            style={{ background: "#c8860a" }}
+                            style={{ background: "var(--color-signal)" }}
                         >
                             + Tạo phiếu nhập
                         </button>
                     </div>
 
-                    <div className="rounded-xl overflow-hidden shadow-sm" style={{ background: "#fff" }}>
+                    <div className="rounded-xl overflow-hidden shadow-sm" style={{ background: "var(--color-paper-hi)" }}>
                         <table className="w-full text-sm">
-                            <thead style={{ background: "#CCBEB1" }}>
+                            <thead style={{ background: "var(--color-paper-3)" }}>
                                 <tr>
                                     {["Mã PN", "Ngày nhập", "Nhà cung cấp", "Nhân viên", "Số NL", "Tổng tiền"].map((h) => (
-                                        <th key={h} className="px-4 py-3 text-left font-semibold" style={{ color: "#664930" }}>
+                                        <th key={h} className="px-4 py-3 text-left font-semibold" style={{ color: "var(--color-ink-2)" }}>
                                             {h}
                                         </th>
                                     ))}
@@ -284,7 +284,7 @@ export default function PhieuNhapPage() {
                             <tbody>
                                 {phieuList.length === 0 ? (
                                     <tr>
-                                        <td colSpan={6} className="px-4 py-8 text-center" style={{ color: "#997E67" }}>
+                                        <td colSpan={6} className="px-4 py-8 text-center" style={{ color: "var(--color-ink-3)" }}>
                                             Chưa có phiếu nhập nào
                                         </td>
                                     </tr>
@@ -293,15 +293,15 @@ export default function PhieuNhapPage() {
                                         <tr
                                             key={p.MaPN}
                                             className="border-t cursor-pointer hover:opacity-80"
-                                            style={{ borderColor: "#FFDBBB" }}
+                                            style={{ borderColor: "var(--color-rule)" }}
                                             onClick={() => xemChiTiet(p.MaPN)}
                                         >
-                                            <td className="px-4 py-3 font-medium" style={{ color: "#664930" }}>#{p.MaPN}</td>
-                                            <td className="px-4 py-3" style={{ color: "#664930" }}>{formatDate(p.NgayNhap)}</td>
-                                            <td className="px-4 py-3" style={{ color: "#664930" }}>{p.TenNCC}</td>
-                                            <td className="px-4 py-3" style={{ color: "#997E67" }}>{p.TenNhanVien}</td>
-                                            <td className="px-4 py-3" style={{ color: "#997E67" }}>{p.SoDongNguyenLieu} loại</td>
-                                            <td className="px-4 py-3 font-semibold" style={{ color: "#c8860a" }}>
+                                            <td className="px-4 py-3 font-medium" style={{ color: "var(--color-ink-2)" }}>#{p.MaPN}</td>
+                                            <td className="px-4 py-3" style={{ color: "var(--color-ink-2)" }}>{formatDate(p.NgayNhap)}</td>
+                                            <td className="px-4 py-3" style={{ color: "var(--color-ink-2)" }}>{p.TenNCC}</td>
+                                            <td className="px-4 py-3" style={{ color: "var(--color-ink-3)" }}>{p.TenNhanVien}</td>
+                                            <td className="px-4 py-3" style={{ color: "var(--color-ink-3)" }}>{p.SoDongNguyenLieu} loại</td>
+                                            <td className="px-4 py-3 font-semibold" style={{ color: "var(--color-signal)" }}>
                                                 {formatMoney(p.TongTien)}
                                             </td>
                                         </tr>
@@ -317,24 +317,24 @@ export default function PhieuNhapPage() {
             {tab === "nhacc" && (
                 <div>
                     <div className="flex justify-between items-center mb-4">
-                        <p className="text-sm" style={{ color: "#997E67" }}>
+                        <p className="text-sm" style={{ color: "var(--color-ink-3)" }}>
                             Tổng: {nccManage.length} nhà cung cấp
                         </p>
                         <button
                             onClick={openThemNCC}
                             className="px-4 py-2 rounded-lg font-medium text-white"
-                            style={{ background: "#c8860a" }}
+                            style={{ background: "var(--color-signal)" }}
                         >
                             + Thêm nhà cung cấp
                         </button>
                     </div>
 
-                    <div className="rounded-xl overflow-hidden shadow-sm" style={{ background: "#fff" }}>
+                    <div className="rounded-xl overflow-hidden shadow-sm" style={{ background: "var(--color-paper-hi)" }}>
                         <table className="w-full text-sm">
-                            <thead style={{ background: "#CCBEB1" }}>
+                            <thead style={{ background: "var(--color-paper-3)" }}>
                                 <tr>
                                     {["Tên NCC", "SĐT", "Địa chỉ", "Email", ""].map((h) => (
-                                        <th key={h} className="px-4 py-3 text-left font-semibold" style={{ color: "#664930" }}>
+                                        <th key={h} className="px-4 py-3 text-left font-semibold" style={{ color: "var(--color-ink-2)" }}>
                                             {h}
                                         </th>
                                     ))}
@@ -343,23 +343,23 @@ export default function PhieuNhapPage() {
                             <tbody>
                                 {nccManage.length === 0 ? (
                                     <tr>
-                                        <td colSpan={5} className="px-4 py-8 text-center" style={{ color: "#997E67" }}>
+                                        <td colSpan={5} className="px-4 py-8 text-center" style={{ color: "var(--color-ink-3)" }}>
                                             Chưa có nhà cung cấp nào
                                         </td>
                                     </tr>
                                 ) : (
                                     nccManage.map((n) => (
-                                        <tr key={n.MaNCC} className="border-t" style={{ borderColor: "#FFDBBB" }}>
-                                            <td className="px-4 py-3 font-medium" style={{ color: "#664930" }}>{n.TenNCC}</td>
-                                            <td className="px-4 py-3" style={{ color: "#664930" }}>{n.SDT}</td>
-                                            <td className="px-4 py-3" style={{ color: "#997E67" }}>{n.DiaChi}</td>
-                                            <td className="px-4 py-3" style={{ color: "#997E67" }}>{n.Email || "—"}</td>
+                                        <tr key={n.MaNCC} className="border-t" style={{ borderColor: "var(--color-rule)" }}>
+                                            <td className="px-4 py-3 font-medium" style={{ color: "var(--color-ink-2)" }}>{n.TenNCC}</td>
+                                            <td className="px-4 py-3" style={{ color: "var(--color-ink-2)" }}>{n.SDT}</td>
+                                            <td className="px-4 py-3" style={{ color: "var(--color-ink-3)" }}>{n.DiaChi}</td>
+                                            <td className="px-4 py-3" style={{ color: "var(--color-ink-3)" }}>{n.Email || "—"}</td>
                                             <td className="px-4 py-3">
                                                 <div className="flex gap-2">
                                                     <button
                                                         onClick={() => openSuaNCC(n)}
                                                         className="px-3 py-1 rounded text-sm font-medium"
-                                                        style={{ background: "#FFDBBB", color: "#664930" }}
+                                                        style={{ background: "var(--color-paper-2)", color: "var(--color-ink-2)" }}
                                                     >
                                                         Sửa
                                                     </button>
@@ -384,46 +384,46 @@ export default function PhieuNhapPage() {
             {/* ═══ MODAL CHI TIẾT PHIẾU NHẬP ═══ */}
             {showChiTiet && chiTiet && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-                    <div className="rounded-2xl p-6 w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-xl" style={{ background: "#FFF8F0" }}>
+                    <div className="rounded-2xl p-6 w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-xl" style={{ background: "var(--color-paper-hi)" }}>
                         <div className="flex justify-between items-start mb-4">
                             <div>
-                                <h2 className="text-xl font-bold" style={{ color: "#664930" }}>
+                                <h2 className="text-xl font-bold" style={{ color: "var(--color-ink-2)" }}>
                                     Phiếu Nhập #{chiTiet.MaPN}
                                 </h2>
-                                <p className="text-sm mt-1" style={{ color: "#997E67" }}>
+                                <p className="text-sm mt-1" style={{ color: "var(--color-ink-3)" }}>
                                     {formatDate(chiTiet.NgayNhap)} · {chiTiet.TenNhanVien}
                                 </p>
                             </div>
-                            <button onClick={() => setShowChiTiet(false)} className="text-2xl leading-none" style={{ color: "#997E67" }}>×</button>
+                            <button onClick={() => setShowChiTiet(false)} className="text-2xl leading-none" style={{ color: "var(--color-ink-3)" }}>×</button>
                         </div>
 
-                        <div className="p-3 rounded-lg mb-4" style={{ background: "#FFDBBB" }}>
-                            <p className="font-semibold" style={{ color: "#664930" }}>{chiTiet.TenNCC}</p>
-                            <p className="text-sm" style={{ color: "#997E67" }}>SĐT: {chiTiet.SDT_NCC}</p>
+                        <div className="p-3 rounded-lg mb-4" style={{ background: "var(--color-paper-2)" }}>
+                            <p className="font-semibold" style={{ color: "var(--color-ink-2)" }}>{chiTiet.TenNCC}</p>
+                            <p className="text-sm" style={{ color: "var(--color-ink-3)" }}>SĐT: {chiTiet.SDT_NCC}</p>
                         </div>
 
                         <table className="w-full text-sm mb-4">
-                            <thead style={{ background: "#CCBEB1" }}>
+                            <thead style={{ background: "var(--color-paper-3)" }}>
                                 <tr>
                                     {["Nguyên liệu", "ĐVT", "Số lượng", "Đơn giá", "Thành tiền"].map((h) => (
-                                        <th key={h} className="px-3 py-2 text-left font-semibold" style={{ color: "#664930" }}>{h}</th>
+                                        <th key={h} className="px-3 py-2 text-left font-semibold" style={{ color: "var(--color-ink-2)" }}>{h}</th>
                                     ))}
                                 </tr>
                             </thead>
                             <tbody>
                                 {chiTiet.chiTiet.map((ct) => (
-                                    <tr key={ct.MaNL} className="border-t" style={{ borderColor: "#FFDBBB" }}>
-                                        <td className="px-3 py-2" style={{ color: "#664930" }}>{ct.TenNL}</td>
-                                        <td className="px-3 py-2" style={{ color: "#997E67" }}>{ct.DonViTinh}</td>
-                                        <td className="px-3 py-2" style={{ color: "#664930" }}>{ct.SoLuong}</td>
-                                        <td className="px-3 py-2" style={{ color: "#997E67" }}>{formatMoney(ct.DonGia)}</td>
-                                        <td className="px-3 py-2 font-semibold" style={{ color: "#c8860a" }}>{formatMoney(ct.ThanhTien)}</td>
+                                    <tr key={ct.MaNL} className="border-t" style={{ borderColor: "var(--color-rule)" }}>
+                                        <td className="px-3 py-2" style={{ color: "var(--color-ink-2)" }}>{ct.TenNL}</td>
+                                        <td className="px-3 py-2" style={{ color: "var(--color-ink-3)" }}>{ct.DonViTinh}</td>
+                                        <td className="px-3 py-2" style={{ color: "var(--color-ink-2)" }}>{ct.SoLuong}</td>
+                                        <td className="px-3 py-2" style={{ color: "var(--color-ink-3)" }}>{formatMoney(ct.DonGia)}</td>
+                                        <td className="px-3 py-2 font-semibold" style={{ color: "var(--color-signal)" }}>{formatMoney(ct.ThanhTien)}</td>
                                     </tr>
                                 ))}
                             </tbody>
                         </table>
 
-                        <div className="text-right font-bold text-lg" style={{ color: "#664930" }}>
+                        <div className="text-right font-bold text-lg" style={{ color: "var(--color-ink-2)" }}>
                             Tổng cộng: {formatMoney(chiTiet.TongTien)}
                         </div>
                     </div>
@@ -433,22 +433,22 @@ export default function PhieuNhapPage() {
             {/* ═══ MODAL TẠO PHIẾU NHẬP ═══ */}
             {showTao && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-                    <div className="rounded-2xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-xl" style={{ background: "#FFF8F0" }}>
+                    <div className="rounded-2xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-xl" style={{ background: "var(--color-paper-hi)" }}>
                         <div className="flex justify-between items-center mb-5">
-                            <h2 className="text-xl font-bold" style={{ color: "#664930" }}>Tạo Phiếu Nhập</h2>
-                            <button onClick={() => setShowTao(false)} className="text-2xl leading-none" style={{ color: "#997E67" }}>×</button>
+                            <h2 className="text-xl font-bold" style={{ color: "var(--color-ink-2)" }}>Tạo Phiếu Nhập</h2>
+                            <button onClick={() => setShowTao(false)} className="text-2xl leading-none" style={{ color: "var(--color-ink-3)" }}>×</button>
                         </div>
 
                         {/* Chọn NCC */}
                         <div className="mb-4">
-                            <label className="block text-sm font-medium mb-1" style={{ color: "#664930" }}>
+                            <label className="block text-sm font-medium mb-1" style={{ color: "var(--color-ink-2)" }}>
                                 Nhà cung cấp <span className="text-red-500">*</span>
                             </label>
                             <select
                                 value={formMaNCC}
                                 onChange={(e) => setFormMaNCC(Number(e.target.value))}
                                 className="w-full border rounded-lg px-3 py-2 text-sm"
-                                style={{ borderColor: "#CCBEB1", color: "#664930" }}
+                                style={{ borderColor: "var(--color-rule)", color: "var(--color-ink-2)" }}
                             >
                                 <option value="">-- Chọn nhà cung cấp --</option>
                                 {nccList.map((n) => (
@@ -459,17 +459,17 @@ export default function PhieuNhapPage() {
 
                         {/* Danh sách nguyên liệu */}
                         <div className="mb-2">
-                            <label className="block text-sm font-medium mb-2" style={{ color: "#664930" }}>
+                            <label className="block text-sm font-medium mb-2" style={{ color: "var(--color-ink-2)" }}>
                                 Danh sách nguyên liệu <span className="text-red-500">*</span>
                             </label>
                             <div className="space-y-2">
                                 {dongList.map((dong, idx) => (
-                                    <div key={idx} className="flex gap-2 items-center p-3 rounded-lg" style={{ background: "#FFDBBB" }}>
+                                    <div key={idx} className="flex gap-2 items-center p-3 rounded-lg" style={{ background: "var(--color-paper-2)" }}>
                                         <select
                                             value={dong.maNL || ""}
                                             onChange={(e) => chonNguyenLieu(idx, Number(e.target.value))}
                                             className="flex-1 border rounded-lg px-2 py-1.5 text-sm"
-                                            style={{ borderColor: "#CCBEB1", color: "#664930" }}
+                                            style={{ borderColor: "var(--color-rule)", color: "var(--color-ink-2)" }}
                                         >
                                             <option value="">-- Chọn NL --</option>
                                             {nlList.map((nl) => (
@@ -487,7 +487,7 @@ export default function PhieuNhapPage() {
                                             value={dong.soLuong}
                                             onChange={(e) => updateDong(idx, "soLuong", Number(e.target.value))}
                                             className="w-24 border rounded-lg px-2 py-1.5 text-sm"
-                                            style={{ borderColor: "#CCBEB1", color: "#664930" }}
+                                            style={{ borderColor: "var(--color-rule)", color: "var(--color-ink-2)" }}
                                         />
 
                                         <input
@@ -497,7 +497,7 @@ export default function PhieuNhapPage() {
                                             value={dong.donGia}
                                             onChange={(e) => updateDong(idx, "donGia", Number(e.target.value))}
                                             className="w-32 border rounded-lg px-2 py-1.5 text-sm"
-                                            style={{ borderColor: "#CCBEB1", color: "#664930" }}
+                                            style={{ borderColor: "var(--color-rule)", color: "var(--color-ink-2)" }}
                                         />
 
                                         {dongList.length > 1 && (
@@ -516,15 +516,15 @@ export default function PhieuNhapPage() {
                             <button
                                 onClick={themDong}
                                 className="mt-2 text-sm px-3 py-1.5 rounded-lg"
-                                style={{ background: "#CCBEB1", color: "#664930" }}
+                                style={{ background: "var(--color-paper-3)", color: "var(--color-ink-2)" }}
                             >
                                 + Thêm dòng
                             </button>
                         </div>
 
                         {/* Tổng tiền preview */}
-                        <div className="text-right my-3 font-semibold" style={{ color: "#664930" }}>
-                            Tổng tiền: <span style={{ color: "#c8860a" }}>{formatMoney(tongTienForm)}</span>
+                        <div className="text-right my-3 font-semibold" style={{ color: "var(--color-ink-2)" }}>
+                            Tổng tiền: <span style={{ color: "var(--color-signal)" }}>{formatMoney(tongTienForm)}</span>
                         </div>
 
                         {taoError && (
@@ -535,7 +535,7 @@ export default function PhieuNhapPage() {
                             <button
                                 onClick={() => setShowTao(false)}
                                 className="px-4 py-2 rounded-lg text-sm"
-                                style={{ background: "#CCBEB1", color: "#664930" }}
+                                style={{ background: "var(--color-paper-3)", color: "var(--color-ink-2)" }}
                             >
                                 Hủy
                             </button>
@@ -543,7 +543,7 @@ export default function PhieuNhapPage() {
                                 onClick={submitTaoPhieu}
                                 disabled={taoLoading}
                                 className="px-5 py-2 rounded-lg text-sm font-medium text-white disabled:opacity-60"
-                                style={{ background: "#c8860a" }}
+                                style={{ background: "var(--color-signal)" }}
                             >
                                 {taoLoading ? "Đang lưu..." : "Xác nhận nhập kho"}
                             </button>
@@ -555,12 +555,12 @@ export default function PhieuNhapPage() {
             {/* ═══ MODAL THÊM/SỬA NCC ═══ */}
             {showNccModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-                    <div className="rounded-2xl p-6 w-full max-w-md shadow-xl" style={{ background: "#FFF8F0" }}>
+                    <div className="rounded-2xl p-6 w-full max-w-md shadow-xl" style={{ background: "var(--color-paper-hi)" }}>
                         <div className="flex justify-between items-center mb-5">
-                            <h2 className="text-xl font-bold" style={{ color: "#664930" }}>
+                            <h2 className="text-xl font-bold" style={{ color: "var(--color-ink-2)" }}>
                                 {editingNCC ? "Sửa nhà cung cấp" : "Thêm nhà cung cấp"}
                             </h2>
-                            <button onClick={() => setShowNccModal(false)} className="text-2xl leading-none" style={{ color: "#997E67" }}>×</button>
+                            <button onClick={() => setShowNccModal(false)} className="text-2xl leading-none" style={{ color: "var(--color-ink-3)" }}>×</button>
                         </div>
 
                         {[
@@ -570,7 +570,7 @@ export default function PhieuNhapPage() {
                             { key: "email", label: "Email", required: false },
                         ].map(({ key, label, required }) => (
                             <div key={key} className="mb-3">
-                                <label className="block text-sm font-medium mb-1" style={{ color: "#664930" }}>
+                                <label className="block text-sm font-medium mb-1" style={{ color: "var(--color-ink-2)" }}>
                                     {label} {required && <span className="text-red-500">*</span>}
                                 </label>
                                 <input
@@ -578,7 +578,7 @@ export default function PhieuNhapPage() {
                                     value={nccForm[key as keyof typeof nccForm]}
                                     onChange={(e) => setNccForm((f) => ({ ...f, [key]: e.target.value }))}
                                     className="w-full border rounded-lg px-3 py-2 text-sm"
-                                    style={{ borderColor: "#CCBEB1", color: "#664930" }}
+                                    style={{ borderColor: "var(--color-rule)", color: "var(--color-ink-2)" }}
                                 />
                             </div>
                         ))}
@@ -591,14 +591,14 @@ export default function PhieuNhapPage() {
                             <button
                                 onClick={() => setShowNccModal(false)}
                                 className="px-4 py-2 rounded-lg text-sm"
-                                style={{ background: "#CCBEB1", color: "#664930" }}
+                                style={{ background: "var(--color-paper-3)", color: "var(--color-ink-2)" }}
                             >
                                 Hủy
                             </button>
                             <button
                                 onClick={submitNCC}
                                 className="px-5 py-2 rounded-lg text-sm font-medium text-white"
-                                style={{ background: "#c8860a" }}
+                                style={{ background: "var(--color-signal)" }}
                             >
                                 {editingNCC ? "Lưu thay đổi" : "Thêm mới"}
                             </button>

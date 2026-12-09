@@ -102,36 +102,36 @@ export default function CustomerProfilePage() {
     if (loading) {
         return (
             <div className="flex justify-center items-center min-h-[400px]">
-                <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2" style={{ borderColor: "#664930" }}></div>
+                <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2" style={{ borderColor: "var(--color-ink)" }}></div>
             </div>
         );
     }
 
     return (
-        <div className="max-w-6xl mx-auto px-4 py-8 bg-[#FFF8F0] min-h-screen">
+        <div className="max-w-6xl mx-auto px-4 py-8 bg-paper-hi min-h-screen">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
 
                 {/* SIDEBAR BÊN TRÁI */}
-                <div className="md:col-span-1 bg-white rounded-2xl p-6 shadow-xs border" style={{ borderColor: "#CCBEB1" }}>
-                    <div className="flex flex-col items-center border-b pb-6 mb-6" style={{ borderColor: "#CCBEB1" }}>
-                        <div className="w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold mb-3" style={{ backgroundColor: "#FFDBBB", color: "#664930" }}>
+                <div className="md:col-span-1 bg-paper-hi rounded-2xl p-6 shadow-xs border" style={{ borderColor: "var(--color-rule)" }}>
+                    <div className="flex flex-col items-center border-b pb-6 mb-6" style={{ borderColor: "var(--color-rule)" }}>
+                        <div className="w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold mb-3" style={{ backgroundColor: "var(--color-paper-2)", color: "var(--color-ink-2)" }}>
                             {profile.HoTen ? profile.HoTen.charAt(0).toUpperCase() : "?"}
                         </div>
-                        <h3 className="font-semibold text-lg" style={{ color: "#664930" }}>{profile.TenDangNhap || "Khách hàng"}</h3>
+                        <h3 className="font-semibold text-lg" style={{ color: "var(--color-ink-2)" }}>{profile.TenDangNhap || "Khách hàng"}</h3>
                     </div>
 
                     <nav className="space-y-2">
-                        <button className="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-xl font-medium transition" style={{ backgroundColor: "#FFDBBB", color: "#664930" }}>
+                        <button className="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-xl font-medium transition" style={{ backgroundColor: "var(--color-paper-2)", color: "var(--color-ink-2)" }}>
                             <span>Thông tin tài khoản</span>
                         </button>
                         <button
                             onClick={() => router.push("/customer/orders")}
                             className="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-xl transition hover:opacity-80"
-                            style={{ color: "#997E67" }}
+                            style={{ color: "var(--color-ink-3)" }}
                         >
                             <span>Đơn hàng của tôi</span>
                         </button>
-                        <button className="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-xl transition hover:opacity-80" style={{ color: "#997E67" }}>
+                        <button className="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-xl transition hover:opacity-80" style={{ color: "var(--color-ink-3)" }}>
                             <span>Thay đổi mật khẩu</span>
                         </button>
                         <button
@@ -144,8 +144,8 @@ export default function CustomerProfilePage() {
                 </div>
 
                 {/* CONTAINER FORM BÊN PHẢI */}
-                <div className="md:col-span-3 bg-white rounded-2xl p-8 shadow-xs border" style={{ borderColor: "#CCBEB1" }}>
-                    <h2 className="text-2xl font-bold mb-6" style={{ color: "#664930" }}>Thông tin khách hàng</h2>
+                <div className="md:col-span-3 bg-paper-hi rounded-2xl p-8 shadow-xs border" style={{ borderColor: "var(--color-rule)" }}>
+                    <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--color-ink-2)" }}>Thông tin khách hàng</h2>
 
                     {message && (
                         <div className={`p-4 mb-6 rounded-xl text-sm ${message.type === "success" ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"}`}>
@@ -156,39 +156,39 @@ export default function CustomerProfilePage() {
                     <form onSubmit={handleSave} className="space-y-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <label className="block text-sm font-medium mb-2" style={{ color: "#997E67" }}>Họ tên</label>
+                                <label className="block text-sm font-medium mb-2" style={{ color: "var(--color-ink-3)" }}>Họ tên</label>
                                 <input
                                     type="text"
                                     value={profile.HoTen}
                                     onChange={(e) => setProfile({ ...profile, HoTen: e.target.value })}
                                     placeholder="Nhập họ và tên"
                                     className="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 transition"
-                                    style={{ borderColor: "#CCBEB1", color: "#664930" }}
+                                    style={{ borderColor: "var(--color-rule)", color: "var(--color-ink-2)" }}
                                     required
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-sm font-medium mb-2" style={{ color: "#997E67" }}>Số điện thoại</label>
+                                <label className="block text-sm font-medium mb-2" style={{ color: "var(--color-ink-3)" }}>Số điện thoại</label>
                                 <input
                                     type="text"
                                     value={profile.SDT}
                                     onChange={(e) => setProfile({ ...profile, SDT: e.target.value })}
                                     placeholder="Nhập số điện thoại"
                                     className="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 transition"
-                                    style={{ borderColor: "#CCBEB1", color: "#664930" }}
+                                    style={{ borderColor: "var(--color-rule)", color: "var(--color-ink-2)" }}
                                 />
                             </div>
 
                             <div className="md:col-span-2">
-                                <label className="block text-sm font-medium mb-2" style={{ color: "#997E67" }}>Email</label>
+                                <label className="block text-sm font-medium mb-2" style={{ color: "var(--color-ink-3)" }}>Email</label>
                                 <input
                                     type="email"
                                     value={profile.Email}
                                     onChange={(e) => setProfile({ ...profile, Email: e.target.value })}
                                     placeholder="name@example.com"
                                     className="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 transition"
-                                    style={{ borderColor: "#CCBEB1", color: "#664930" }}
+                                    style={{ borderColor: "var(--color-rule)", color: "var(--color-ink-2)" }}
                                     required
                                 />
                             </div>
@@ -198,8 +198,8 @@ export default function CustomerProfilePage() {
                             <button
                                 type="submit"
                                 disabled={saving}
-                                className="px-6 py-3 font-medium rounded-full shadow-md hover:opacity-90 transition duration-200 disabled:opacity-50"
-                                style={{ backgroundColor: "#664930", color: "#FFDBBB" }}
+                                className="px-6 py-3 font-medium rounded-none shadow-md hover:opacity-90 transition duration-200 disabled:opacity-50"
+                                style={{ backgroundColor: "var(--color-signal)", color: "var(--color-signal-ink)" }}
                             >
                                 {saving ? "Đang lưu..." : "Lưu thông tin"}
                             </button>
@@ -207,15 +207,15 @@ export default function CustomerProfilePage() {
                     </form>
 
                     {/* ĐỊA CHỈ GIAO HÀNG */}
-                    <div className="mt-10 pt-10 border-t" style={{ borderColor: "#CCBEB1" }}>
-                        <h3 className="text-xl font-bold mb-4" style={{ color: "#664930" }}>Địa chỉ giao hàng</h3>
+                    <div className="mt-10 pt-10 border-t" style={{ borderColor: "var(--color-rule)" }}>
+                        <h3 className="text-xl font-bold mb-4" style={{ color: "var(--color-ink-2)" }}>Địa chỉ giao hàng</h3>
 
                         <div className="space-y-4">
                             {profile.DiaChi ? (
-                                <div className="p-4 rounded-xl border flex justify-between items-center" style={{ borderColor: "#CCBEB1", backgroundColor: "#FFF8F0" }}>
+                                <div className="p-4 rounded-xl border flex justify-between items-center" style={{ borderColor: "var(--color-rule)", backgroundColor: "var(--color-paper-hi)" }}>
                                     <div className="flex items-center space-x-3">
                                         <span className="text-xl">📍</span>
-                                        <span style={{ color: "#664930" }}>{profile.DiaChi}</span>
+                                        <span style={{ color: "var(--color-ink-2)" }}>{profile.DiaChi}</span>
                                     </div>
                                     <button
                                         onClick={() => {
@@ -225,13 +225,13 @@ export default function CustomerProfilePage() {
                                             }
                                         }}
                                         className="text-sm font-semibold hover:underline"
-                                        style={{ color: "#997E67" }}
+                                        style={{ color: "var(--color-ink-3)" }}
                                     >
                                         Chỉnh sửa
                                     </button>
                                 </div>
                             ) : (
-                                <p className="text-sm" style={{ color: "#997E67" }}>Chưa cập nhật địa chỉ giao hàng.</p>
+                                <p className="text-sm" style={{ color: "var(--color-ink-3)" }}>Chưa cập nhật địa chỉ giao hàng.</p>
                             )}
 
                             <button
@@ -242,8 +242,8 @@ export default function CustomerProfilePage() {
                                         setProfile({ ...profile, DiaChi: address });
                                     }
                                 }}
-                                className="mt-2 flex items-center space-x-2 px-6 py-2.5 font-medium rounded-full transition hover:opacity-90"
-                                style={{ backgroundColor: "#664930", color: "#FFDBBB" }}
+                                className="mt-2 flex items-center space-x-2 px-6 py-2.5 font-medium rounded-none transition hover:opacity-90"
+                                style={{ backgroundColor: "var(--color-signal)", color: "var(--color-signal-ink)" }}
                             >
                                 <span>Thêm địa chỉ</span>
                                 <span>→</span>

@@ -44,16 +44,16 @@ export default function SideBarDashBoard() {
     const pathname = usePathname();
 
     return (
-        <aside className=" h-full bg-[#EDE0CC] flex flex-col">
+        <aside className="h-full bg-paper-2 flex flex-col">
 
             {/* Name */}
-            <div className="h-14 flex items-center px-5 gap-3 border-b border-[#C8A84B]">
-                <div className="flex items-center gap-2 text-base font-bold text-[#5A3E1B] no-underline">
-                    <a href="/" className="cursor-pointer" style={{ fontSize: 20, color: "#5C2D0A", fontWeight: 700, textDecoration: "none" }}>Jeucwt's Bakery</a>
+            <div className="h-14 flex items-center px-5 gap-3 border-b-2 border-ink">
+                <div className="flex items-center gap-2 text-base font-bold text-ink no-underline">
+                    <a href="/" className="cursor-pointer" style={{ fontSize: 26, color: "var(--color-ink)", fontFamily: "var(--font-display)", fontWeight: 400, textDecoration: "none" }}>Jeucwt's Bakery</a>
                 </div>
             </div>
             {/* Nav Links */}
-            <nav className="flex-1 py-4 overflow-y-auto">
+            <nav className="flex-1 flex md:block py-2 md:py-4 overflow-x-auto md:overflow-x-visible md:overflow-y-auto">
                 {DashBoardItems.map((item) => {
                     const isActive = pathname === item.href;
                     return (
@@ -61,7 +61,7 @@ export default function SideBarDashBoard() {
                             key={item.href}
                             href={item.href}
                             className={
-                                `block px-5 py-3 text-[#5A3E1B] no-underline ${isActive ? "bg-[#C8A84B]/20 font-bold" : "hover:bg-[#C8A84B]/10"
+                                `block shrink-0 whitespace-nowrap px-5 py-3 text-ink no-underline border-b-2 md:border-b-0 md:border-l-2 transition-colors ${isActive ? "border-signal bg-paper font-semibold text-signal" : "border-transparent hover:bg-paper hover:border-rule"
                                 }`
                             }
 

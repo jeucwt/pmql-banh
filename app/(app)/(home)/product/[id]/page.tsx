@@ -33,10 +33,10 @@ export default function ProductDetailPage({
 
   if (loading) {
     return (
-      <div style={{ backgroundColor: "#FFFDBBB" }} className="min-h-screen flex flex-col">
+      <div style={{ backgroundColor: "var(--color-paper-2)" }} className="min-h-screen flex flex-col">
         <Navbar />
         <main className="flex-1 w-full flex items-center justify-center">
-          <p className="text-center py-20" style={{ color: "#997E67" }}>
+          <p className="text-center py-20" style={{ color: "var(--color-ink-3)" }}>
             Đang tải...
           </p>
         </main>
@@ -47,13 +47,13 @@ export default function ProductDetailPage({
 
   if (error || !product) {
     return (
-      <div style={{ backgroundColor: "#FFF8F0" }} className="min-h-screen flex flex-col">
+      <div style={{ backgroundColor: "var(--color-paper-hi)" }} className="min-h-screen flex flex-col">
         <Navbar />
         <main className="max-w-4xl mx-auto px-6 py-20 text-center flex-1 w-full">
-          <p style={{ color: "#664930" }} className="text-xl font-semibold">
+          <p style={{ color: "var(--color-ink-2)" }} className="text-xl font-semibold">
             Không tìm thấy sản phẩm.
           </p>
-          <Link href="/" style={{ color: "#997E67" }} className="mt-4 inline-block underline">
+          <Link href="/" style={{ color: "var(--color-ink-3)" }} className="mt-4 inline-block underline">
             ← Quay về trang chủ
           </Link>
         </main>
@@ -103,17 +103,17 @@ export default function ProductDetailPage({
     router.push("/checkout");
   }
   return (
-    <div style={{ backgroundColor: "#FFF8F0" }} className="min-h-screen flex flex-col">
+    <div style={{ backgroundColor: "var(--color-paper-hi)" }} className="min-h-screen flex flex-col">
       <Navbar />
 
       <main className="max-w-5xl mx-auto px-6 py-8 flex-1 w-full">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm mb-6" style={{ color: "#997E67" }}>
+        <nav className="flex items-center gap-2 text-sm mb-6" style={{ color: "var(--color-ink-3)" }}>
           <Link href="/" className="hover:underline">
             Trang chủ
           </Link>
           <span>›</span>
-          <span style={{ color: "#664930" }} className="font-semibold">
+          <span style={{ color: "var(--color-ink-2)" }} className="font-semibold">
             {product.TenBanh}
           </span>
         </nav>
@@ -123,7 +123,7 @@ export default function ProductDetailPage({
           {/* Image */}
           <div
             className="md:w-1/2 rounded-2xl overflow-hidden flex items-center justify-center relative"
-            style={{ backgroundColor: "#FFDBBB", minHeight: "360px" }}
+            style={{ backgroundColor: "var(--color-paper-2)", minHeight: "360px" }}
           >
             {product.HinhAnh ? (
               <img
@@ -140,14 +140,14 @@ export default function ProductDetailPage({
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                 >
-                  <rect width="80" height="80" rx="16" fill="#CCBEB1" />
+                  <rect width="80" height="80" rx="16" fill="var(--color-paper-3)" />
                   <path
                     d="M20 55 L30 40 L40 48 L52 30 L60 55 Z"
-                    fill="#997E67"
+                    fill="var(--color-ink-3)"
                   />
-                  <circle cx="28" cy="30" r="6" fill="#997E67" />
+                  <circle cx="28" cy="30" r="6" fill="var(--color-ink-3)" />
                 </svg>
-                <span style={{ color: "#664930", fontSize: 13 }}>
+                <span style={{ color: "var(--color-ink-2)", fontSize: 13 }}>
                   Hình ảnh sản phẩm
                 </span>
               </div>
@@ -159,19 +159,19 @@ export default function ProductDetailPage({
             {/* Title */}
             <div>
               <h1
-                className="text-3xl font-bold mb-1"
-                style={{ color: "#664930" }}
+                className="text-4xl md:text-5xl mb-3"
+                style={{ color: "var(--color-ink)" }}
               >
                 {product.TenBanh}
               </h1>
               <span
-                className="inline-block text-xs px-3 py-0.5 rounded-full mb-4"
-                style={{ backgroundColor: "#CCBEB1", color: "#664930" }}
+                className="inline-block text-xs px-3 py-0.5 rounded-none mb-4"
+                style={{ backgroundColor: "var(--color-paper-3)", color: "var(--color-ink-2)" }}
               >
                 {product.TenLoai}
               </span>
               <span
-                className="inline-block text-xs px-3 py-0.5 rounded-full mb-4 ml-2"
+                className="inline-block text-xs px-3 py-0.5 rounded-none mb-4 ml-2"
                 style={{ backgroundColor: product.SoLuong > 0 ? "#e6f4ea" : "#fce8e6", color: product.SoLuong > 0 ? "#137333" : "#c5221f" }}
               >
                 {product.SoLuong > 0 ? `Còn hàng (${product.SoLuong})` : "Hết hàng"}
@@ -179,7 +179,7 @@ export default function ProductDetailPage({
 
               {/* Size + Price */}
               <div className="mb-4">
-                <p className="text-sm font-medium mb-2" style={{ color: "#664930" }}>
+                <p className="text-sm font-medium mb-2" style={{ color: "var(--color-ink-2)" }}>
                   Chọn size:
                 </p>
                 <div className="flex gap-2 flex-wrap">
@@ -189,9 +189,9 @@ export default function ProductDetailPage({
                       onClick={() => setSelectedSize(s.MaSize)}
                       className="px-4 py-2 rounded-lg text-sm font-semibold border-2 transition-all"
                       style={{
-                        borderColor: selectedSize === s.MaSize ? "#664930" : "#CCBEB1",
-                        backgroundColor: selectedSize === s.MaSize ? "#664930" : "transparent",
-                        color: selectedSize === s.MaSize ? "#FFDBBB" : "#664930",
+                        borderColor: selectedSize === s.MaSize ? "var(--color-signal)" : "var(--color-rule)",
+                        backgroundColor: selectedSize === s.MaSize ? "var(--color-signal)" : "transparent",
+                        color: selectedSize === s.MaSize ? "var(--color-signal-ink)" : "var(--color-ink-2)",
                       }}
                     >
                       {s.KichThuoc} — {s.GiaTien.toLocaleString("vi-VN")} ₫
@@ -201,28 +201,28 @@ export default function ProductDetailPage({
               </div>
 
               {/* Description */}
-              <p className="text-sm mb-4 leading-relaxed" style={{ color: "#664930" }}>
+              <p className="text-sm mb-4 leading-relaxed" style={{ color: "var(--color-ink-2)" }}>
                 {product.MoTa}
               </p>
 
               {/* Quantity */}
               <div className="flex items-center gap-3 mb-6">
-                <span className="text-sm font-medium" style={{ color: "#664930" }}>
+                <span className="text-sm font-medium" style={{ color: "var(--color-ink-2)" }}>
                   Số lượng:
                 </span>
-                <div className="flex items-center border rounded-lg overflow-hidden" style={{ borderColor: "#CCBEB1" }}>
+                <div className="flex items-center border rounded-lg overflow-hidden" style={{ borderColor: "var(--color-rule)" }}>
                   <button
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     className="px-3 py-1.5 text-lg font-bold"
-                    style={{ backgroundColor: "#CCBEB1", color: "#664930" }}
+                    style={{ backgroundColor: "var(--color-paper-3)", color: "var(--color-ink-2)" }}
                   >−</button>
-                  <span className="px-5 py-1.5 text-sm font-semibold" style={{ color: "#664930" }}>
+                  <span className="px-5 py-1.5 text-sm font-semibold" style={{ color: "var(--color-ink-2)" }}>
                     {quantity}
                   </span>
                   <button
                     onClick={() => setQuantity((q) => q + 1)}
                     className="px-3 py-1.5 text-lg font-bold"
-                    style={{ backgroundColor: "#CCBEB1", color: "#664930" }}
+                    style={{ backgroundColor: "var(--color-paper-3)", color: "var(--color-ink-2)" }}
                   >+</button>
                 </div>
               </div>
@@ -234,14 +234,14 @@ export default function ProductDetailPage({
                 onClick={handleOrder}
                 disabled={ordering}
                 className="flex-1 py-3 rounded-xl font-semibold text-sm transition-opacity hover:opacity-85 active:scale-95 disabled:opacity-50"
-                style={{ backgroundColor: "#664930", color: "#FFDBBB" }}
+                style={{ backgroundColor: "var(--color-signal)", color: "var(--color-signal-ink)" }}
               >
                 {ordering ? "Đang đặt..." : "🛒 Mua ngay"}
               </button>
               <button
                 onClick={handleAddToCart}
                 className="flex-1 py-3 rounded-xl font-semibold text-sm border-2 transition-opacity hover:opacity-85 active:scale-95"
-                style={{ borderColor: "#664930", color: "#664930", backgroundColor: "transparent" }}
+                style={{ borderColor: "var(--color-ink)", color: "var(--color-ink-2)", backgroundColor: "transparent" }}
               >
                 Thêm vào giỏ hàng
               </button>

@@ -231,7 +231,7 @@ export default function SanXuatPage() {
     );
 
     if (loading) {
-        return <p className="text-sm text-[#8a6040]">Đang tải phiếu sản xuất...</p>;
+        return <p className="text-sm text-ink-3">Đang tải phiếu sản xuất...</p>;
     }
 
     return (
@@ -261,10 +261,10 @@ export default function SanXuatPage() {
 
             {/* ── Toolbar ── */}
             <div className="flex items-center justify-between">
-                <h1 className="text-lg font-bold text-[#3d1f0a]">Phiếu sản xuất</h1>
+                <h1 className="text-lg font-bold text-ink">Phiếu sản xuất</h1>
                 <button
                     onClick={openAdd}
-                    className="flex items-center gap-1.5 px-4 py-2 bg-[#c8860a] text-white text-sm font-medium rounded-xl shadow-sm hover:bg-[#b5780a] transition-colors"
+                    className="flex items-center gap-1.5 px-4 py-2 bg-signal text-white text-sm font-medium rounded-xl shadow-sm hover:bg-signal-deep transition-colors"
                 >
                     <Plus size={15} />
                     Tạo phiếu mới
@@ -272,21 +272,21 @@ export default function SanXuatPage() {
             </div>
 
             {/* ── List ── */}
-            <div className="flex-1 overflow-auto bg-white rounded-2xl shadow-md">
+            <div className="flex-1 overflow-auto bg-paper-hi rounded-2xl shadow-md">
                 {sorted.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center h-full text-[#8a6040] gap-2 py-16">
+                    <div className="flex flex-col items-center justify-center h-full text-ink-3 gap-2 py-16">
                         <Factory className="w-10 h-10 opacity-30" />
                         <p className="text-sm">Chưa có phiếu sản xuất nào</p>
                     </div>
                 ) : (
                     <table className="w-full border-collapse text-sm">
                         <thead className="sticky top-0 z-10">
-                            <tr className="bg-[#fdf6e3] border-b border-[#e8d5b0]">
-                                <th className="px-4 py-2.5 text-left text-xs font-semibold text-[#8a6040]">Mã phiếu</th>
-                                <th className="px-4 py-2.5 text-left text-xs font-semibold text-[#8a6040]">Ngày lập</th>
-                                <th className="px-4 py-2.5 text-left text-xs font-semibold text-[#8a6040]">Nhân viên</th>
-                                <th className="px-4 py-2.5 text-left text-xs font-semibold text-[#8a6040]">Số dòng SP</th>
-                                <th className="px-4 py-2.5 text-left text-xs font-semibold text-[#8a6040]">Trạng thái</th>
+                            <tr className="bg-paper-2 border-b border-rule">
+                                <th className="px-4 py-2.5 text-left text-xs font-semibold text-ink-3">Mã phiếu</th>
+                                <th className="px-4 py-2.5 text-left text-xs font-semibold text-ink-3">Ngày lập</th>
+                                <th className="px-4 py-2.5 text-left text-xs font-semibold text-ink-3">Nhân viên</th>
+                                <th className="px-4 py-2.5 text-left text-xs font-semibold text-ink-3">Số dòng SP</th>
+                                <th className="px-4 py-2.5 text-left text-xs font-semibold text-ink-3">Trạng thái</th>
                                 <th className="px-4 py-2.5 w-8"></th>
                             </tr>
                         </thead>
@@ -297,18 +297,18 @@ export default function SanXuatPage() {
                                     <tr
                                         key={p.MaPSX}
                                         onClick={() => openDetail(p.MaPSX)}
-                                        className={`border-b border-[#e8d5b0]/60 hover:bg-[#fdf6e3] cursor-pointer transition-colors ${idx % 2 === 0 ? "" : "bg-[#fdf6e3]/40"}`}
+                                        className={`border-b border-rule/60 hover:bg-paper-2 cursor-pointer transition-colors ${idx % 2 === 0 ? "" : "bg-paper-2/40"}`}
                                     >
-                                        <td className="px-4 py-2.5 font-medium text-[#3d1f0a]">#{p.MaPSX}</td>
-                                        <td className="px-4 py-2.5 text-[#8a6040] text-xs whitespace-nowrap">{fmtDate(p.NgaySanXuat)}</td>
-                                        <td className="px-4 py-2.5 text-[#8a6040]">{p.TenNV || `NV #${p.MaNV}`}</td>
-                                        <td className="px-4 py-2.5 text-[#8a6040]">{p.SoDongChiTiet}</td>
+                                        <td className="px-4 py-2.5 font-medium text-ink">#{p.MaPSX}</td>
+                                        <td className="px-4 py-2.5 text-ink-3 text-xs whitespace-nowrap">{fmtDate(p.NgaySanXuat)}</td>
+                                        <td className="px-4 py-2.5 text-ink-3">{p.TenNV || `NV #${p.MaNV}`}</td>
+                                        <td className="px-4 py-2.5 text-ink-3">{p.SoDongChiTiet}</td>
                                         <td className="px-4 py-2.5">
-                                            <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${t.bg} ${t.color}`}>
+                                            <span className={`text-xs font-semibold px-2 py-0.5 rounded-none ${t.bg} ${t.color}`}>
                                                 {t.label}
                                             </span>
                                         </td>
-                                        <td className="px-4 py-2.5 text-[#8a6040]"><ChevronRight size={16} /></td>
+                                        <td className="px-4 py-2.5 text-ink-3"><ChevronRight size={16} /></td>
                                     </tr>
                                 );
                             })}
@@ -320,14 +320,14 @@ export default function SanXuatPage() {
             {/* ── Detail Modal ── */}
             {(detail || detailLoading) && (
                 <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-                    <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col">
-                        <div className="flex items-center justify-between px-6 py-4 border-b border-[#e8d5b0] shrink-0">
-                            <h2 className="font-bold text-[#3d1f0a] text-base">
+                    <div className="bg-paper-hi rounded-2xl shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col">
+                        <div className="flex items-center justify-between px-6 py-4 border-b border-rule shrink-0">
+                            <h2 className="font-bold text-ink text-base">
                                 {detail ? `Phiếu sản xuất #${detail.MaPSX}` : "Đang tải..."}
                             </h2>
                             <button
                                 onClick={() => { setDetail(null); setActionError(""); setThieuNL(null); }}
-                                className="p-1 rounded-lg hover:bg-[#f5ede0] text-[#8a6040]"
+                                className="p-1 rounded-lg hover:bg-paper-2 text-ink-3"
                             >
                                 <X size={18} />
                             </button>
@@ -336,17 +336,17 @@ export default function SanXuatPage() {
                         <div className="px-6 py-4 overflow-auto flex-1">
                             {detailLoading && (
                                 <div className="flex justify-center py-8">
-                                    <Loader2 className="w-5 h-5 animate-spin text-[#c8860a]" />
+                                    <Loader2 className="w-5 h-5 animate-spin text-signal" />
                                 </div>
                             )}
 
                             {detail && !detailLoading && (
                                 <div className="flex flex-col gap-4">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-xs text-[#8a6040]">
-                                            Ngày lập: <span className="font-medium text-[#3d1f0a]">{fmtDate(detail.NgaySanXuat)}</span>
+                                        <span className="text-xs text-ink-3">
+                                            Ngày lập: <span className="font-medium text-ink">{fmtDate(detail.NgaySanXuat)}</span>
                                         </span>
-                                        <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${TRANG_THAI_LABEL[detail.TrangThai].bg} ${TRANG_THAI_LABEL[detail.TrangThai].color}`}>
+                                        <span className={`text-xs font-semibold px-2 py-0.5 rounded-none ${TRANG_THAI_LABEL[detail.TrangThai].bg} ${TRANG_THAI_LABEL[detail.TrangThai].color}`}>
                                             {TRANG_THAI_LABEL[detail.TrangThai].label}
                                         </span>
                                     </div>
@@ -372,11 +372,11 @@ export default function SanXuatPage() {
                                     )}
 
                                     <div className="flex flex-col gap-2">
-                                        <p className="text-xs font-semibold text-[#8a6040]">Danh sách sản phẩm</p>
+                                        <p className="text-xs font-semibold text-ink-3">Danh sách sản phẩm</p>
                                         {detail.ChiTiet.map((ct, i) => (
-                                            <div key={i} className="flex items-center justify-between px-3 py-2 bg-[#fdf6e3] rounded-xl text-sm">
-                                                <span className="text-[#3d1f0a] font-medium">{ct.TenBanh} {ct.KichThuoc ? `(Size ${ct.KichThuoc})` : ""}</span>
-                                                <span className="text-[#8a6040] text-xs">
+                                            <div key={i} className="flex items-center justify-between px-3 py-2 bg-paper-2 rounded-xl text-sm">
+                                                <span className="text-ink font-medium">{ct.TenBanh} {ct.KichThuoc ? `(Size ${ct.KichThuoc})` : ""}</span>
+                                                <span className="text-ink-3 text-xs">
                                                     {ct.SoLuongHoanThanh}/{ct.SoLuong}
                                                 </span>
                                             </div>
@@ -387,18 +387,18 @@ export default function SanXuatPage() {
                         </div>
 
                         {detail && !detailLoading && (
-                            <div className="flex items-center gap-2 px-6 py-4 border-t border-[#e8d5b0] shrink-0">
+                            <div className="flex items-center gap-2 px-6 py-4 border-t border-rule shrink-0">
                                 {detail.TrangThai === "ChoSanXuat" && (
                                     <>
                                         <button
                                             onClick={() => chuyenTrangThai(detail.MaPSX, "DaHuy")}
-                                            className="px-4 py-2 text-sm rounded-xl bg-[#f0e6d0] text-[#8a6040] hover:bg-[#e8d5b0] font-medium transition-colors"
+                                            className="px-4 py-2 text-sm rounded-xl bg-paper-2 text-ink-3 hover:bg-paper-3 font-medium transition-colors"
                                         >
                                             Hủy phiếu
                                         </button>
                                         <button
                                             onClick={() => chuyenTrangThai(detail.MaPSX, "DangSanXuat")}
-                                            className="flex-1 py-2 text-sm rounded-xl bg-[#c8860a] text-white font-medium hover:bg-[#b5780a] transition-colors"
+                                            className="flex-1 py-2 text-sm rounded-xl bg-signal text-white font-medium hover:bg-signal-deep transition-colors"
                                         >
                                             Bắt đầu sản xuất
                                         </button>
@@ -408,7 +408,7 @@ export default function SanXuatPage() {
                                     <>
                                         <button
                                             onClick={() => chuyenTrangThai(detail.MaPSX, "DaHuy")}
-                                            className="px-4 py-2 text-sm rounded-xl bg-[#f0e6d0] text-[#8a6040] hover:bg-[#e8d5b0] font-medium transition-colors"
+                                            className="px-4 py-2 text-sm rounded-xl bg-paper-2 text-ink-3 hover:bg-paper-3 font-medium transition-colors"
                                         >
                                             Hủy phiếu
                                         </button>
@@ -423,7 +423,7 @@ export default function SanXuatPage() {
                                 {(detail.TrangThai === "HoanThanh" || detail.TrangThai === "DaHuy") && (
                                     <button
                                         onClick={() => { setDetail(null); setActionError(""); setThieuNL(null); }}
-                                        className="flex-1 py-2 text-sm rounded-xl bg-[#f0e6d0] text-[#8a6040] hover:bg-[#e8d5b0] font-medium transition-colors"
+                                        className="flex-1 py-2 text-sm rounded-xl bg-paper-2 text-ink-3 hover:bg-paper-3 font-medium transition-colors"
                                     >
                                         Đóng
                                     </button>
@@ -437,10 +437,10 @@ export default function SanXuatPage() {
             {/* ── Add Modal ── */}
             {showAdd && (
                 <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-                    <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md">
-                        <div className="flex items-center justify-between px-6 py-4 border-b border-[#e8d5b0]">
-                            <h2 className="font-bold text-[#3d1f0a] text-base">Tạo phiếu sản xuất</h2>
-                            <button onClick={() => setShowAdd(false)} className="p-1 rounded-lg hover:bg-[#f5ede0] text-[#8a6040]">
+                    <div className="bg-paper-hi rounded-2xl shadow-2xl w-full max-w-md">
+                        <div className="flex items-center justify-between px-6 py-4 border-b border-rule">
+                            <h2 className="font-bold text-ink text-base">Tạo phiếu sản xuất</h2>
+                            <button onClick={() => setShowAdd(false)} className="p-1 rounded-lg hover:bg-paper-2 text-ink-3">
                                 <X size={18} />
                             </button>
                         </div>
@@ -451,7 +451,7 @@ export default function SanXuatPage() {
                                     <select
                                         value={item.maBanh}
                                         onChange={(e) => updateItem(idx, { maBanh: Number(e.target.value), maSize: 0 })}
-                                        className="flex-1 px-3 py-2 text-sm border border-[#e8d5b0] rounded-xl bg-[#fdf6e3] focus:outline-none focus:ring-1 focus:ring-[#c8860a] text-[#3d1f0a]"
+                                        className="flex-1 px-3 py-2 text-sm border border-rule rounded-xl bg-paper-2 focus:outline-none focus:ring-1 focus:ring-focus text-ink"
                                     >
                                         <option value={0}>Chọn bánh...</option>
                                         {banhOptions.map((b) => (
@@ -461,7 +461,7 @@ export default function SanXuatPage() {
                                     <select
                                         value={item.maSize || 0}
                                         onChange={(e) => updateItem(idx, { maSize: Number(e.target.value) })}
-                                        className="w-28 px-3 py-2 text-sm border border-[#e8d5b0] rounded-xl bg-[#fdf6e3] focus:outline-none focus:ring-1 focus:ring-[#c8860a] text-[#3d1f0a]"
+                                        className="w-28 px-3 py-2 text-sm border border-rule rounded-xl bg-paper-2 focus:outline-none focus:ring-1 focus:ring-focus text-ink"
                                     >
                                         <option value={0}>Size...</option>
                                         {banhOptions.find(b => b.MaBanh === item.maBanh)?.sizes?.map((s) => (
@@ -473,12 +473,12 @@ export default function SanXuatPage() {
                                         min={1}
                                         value={item.soLuong}
                                         onChange={(e) => updateItem(idx, { soLuong: Number(e.target.value) })}
-                                        className="w-20 px-3 py-2 text-sm border border-[#e8d5b0] rounded-xl bg-[#fdf6e3] focus:outline-none focus:ring-1 focus:ring-[#c8860a] text-[#3d1f0a]"
+                                        className="w-20 px-3 py-2 text-sm border border-rule rounded-xl bg-paper-2 focus:outline-none focus:ring-1 focus:ring-focus text-ink"
                                     />
                                     <button
                                         onClick={() => setAddItems((items) => items.filter((_, i) => i !== idx))}
                                         disabled={addItems.length === 1}
-                                        className="p-1.5 rounded-lg hover:bg-red-50 text-[#8a6040] hover:text-red-500 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                                        className="p-1.5 rounded-lg hover:bg-red-50 text-ink-3 hover:text-red-500 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                                     >
                                         <Trash2 size={14} />
                                     </button>
@@ -486,23 +486,23 @@ export default function SanXuatPage() {
                             ))}
                             <button
                                 onClick={() => setAddItems((items) => [...items, { maBanh: 0, soLuong: 1, maSize: 0 }])}
-                                className="text-xs text-[#c8860a] hover:underline self-start"
+                                className="text-xs text-signal hover:underline self-start"
                             >
                                 + Thêm sản phẩm
                             </button>
                         </div>
 
-                        <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-[#e8d5b0]">
+                        <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-rule">
                             <button
                                 onClick={() => setShowAdd(false)}
-                                className="px-4 py-2 text-sm rounded-xl bg-[#f0e6d0] text-[#8a6040] hover:bg-[#e8d5b0] transition-colors font-medium"
+                                className="px-4 py-2 text-sm rounded-xl bg-paper-2 text-ink-3 hover:bg-paper-3 transition-colors font-medium"
                             >
                                 Hủy
                             </button>
                             <button
                                 onClick={saveAdd}
                                 disabled={saving || addItems.some((it) => it.maBanh === 0 || !it.maSize)}
-                                className="px-4 py-2 text-sm rounded-xl bg-[#c8860a] text-white font-medium hover:bg-[#b5780a] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                                className="px-4 py-2 text-sm rounded-xl bg-signal text-white font-medium hover:bg-signal-deep transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                             >
                                 {saving && <Loader2 size={14} className="animate-spin" />}
                                 Tạo phiếu
