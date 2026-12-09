@@ -140,7 +140,7 @@ export default function CustomerOrdersPage() {
                                                 {tongTien} ₫
                                             </p>
                                             <span
-                                                className="inline-block text-xs px-3 py-0.5 rounded-none mt-1 font-medium"
+                                                className="inline-block text-xs px-3 py-0.5 rounded-xl mt-1 font-medium"
                                                 style={{ backgroundColor: "var(--color-paper-3)", color: trangThai.color }}
                                             >
                                                 {trangThai.label}

@@ -168,7 +168,7 @@ export default function OrderDetailPage({
                         )}
                     </div>
                     <span
-                        className="text-sm px-4 py-1.5 rounded-none font-semibold"
+                        className="text-sm px-4 py-1.5 rounded-xl font-semibold"
                         style={{ backgroundColor: "var(--color-paper-3)", color: trangThai.color }}
                     >
                         {trangThai.label}

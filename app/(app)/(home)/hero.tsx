@@ -5,7 +5,7 @@ export function Hero() {
     return (
         <section
             style={{ backgroundColor: "var(--color-paper-2)" }}
-            className="mx-6 mt-6 px-8 py-14 md:py-20 flex items-end justify-between flex-wrap gap-10 border-b border-rule"
+            className="rounded-2xl mx-6 mt-6 px-8 py-14 md:py-20 flex items-end justify-between flex-wrap gap-10"
         >
             <div className="max-w-2xl">
                 <p className="text-sm font-medium mb-2" style={{ color: "var(--color-ink-3)" }}>
@@ -21,21 +21,21 @@ export function Hero() {
                     <Link
                         href="#products"
                         style={{ backgroundColor: "var(--color-signal)", color: "var(--color-signal-ink)" }}
-                        className="px-6 py-3 text-sm font-medium hover:bg-signal-deep transition-colors"
+                        className="px-6 py-3 rounded-xl text-sm font-medium hover:bg-signal-deep transition-colors"
                     >
                         Đặt bánh ngay
                     </Link>
                     <Link
                         href="/products"
                         style={{ borderColor: "var(--color-ink)", color: "var(--color-ink-2)" }}
-                        className="px-6 py-3 text-sm font-medium border hover:bg-paper-hi transition-colors"
+                        className="px-6 py-3 rounded-xl text-sm font-medium border hover:bg-paper-hi transition-colors"
                     >
                         Xem thực đơn
                     </Link>
                     <Link
                         href="/about"
                         style={{ borderColor: "var(--color-ink)", color: "var(--color-ink-2)" }}
-                        className="px-6 py-3 text-sm font-medium border hover:bg-paper-hi transition-colors"
+                        className="px-6 py-3 rounded-xl text-sm font-medium border hover:bg-paper-hi transition-colors"
                     >
                         Hiểu về chúng tôi
                     </Link>

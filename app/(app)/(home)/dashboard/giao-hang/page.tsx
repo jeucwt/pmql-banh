@@ -177,7 +177,7 @@ export default function DashboardGiaoHangPage() {
                                     <td className="p-4 text-ink">{new Date(order.NgayDat).toLocaleString("vi-VN")}</td>
                                     <td className="p-4 font-bold text-ink">{order.TongTien.toLocaleString("vi-VN")} ₫</td>
                                     <td className="p-4">
-                                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-none text-xs font-medium ${st.bg} ${st.color} border ${st.border}`}>
+                                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-xl text-xs font-medium ${st.bg} ${st.color} border ${st.border}`}>
                                             {st.label}
                                         </span>
                                     </td>

@@ -51,17 +51,17 @@ export default function LoginPage() {
               <div className="flex flex-col gap-1">
                 <p className="text-bold text-md">Email</p>
                 <input
-                  className="border border-rule bg-paper-hi rounded-none px-3 py-2 outline-none focus:border-signal focus:ring-2 focus:ring-focus/30"
+                  className="border border-rule bg-paper-hi rounded-xl px-3 py-2 outline-none focus:border-signal focus:ring-2 focus:ring-focus/30"
                   type="email" placeholder="Example@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
               </div>
               <div className="flex flex-col gap-1">
                 <p className="text-bold text-md">Mật khẩu</p>
                 <input
-                  className="border border-rule bg-paper-hi rounded-none px-3 py-2 outline-none focus:border-signal focus:ring-2 focus:ring-focus/30"
+                  className="border border-rule bg-paper-hi rounded-xl px-3 py-2 outline-none focus:border-signal focus:ring-2 focus:ring-focus/30"
                   type="password" placeholder="********" value={password} onChange={(e) => setPassword(e.target.value)} required />
               </div>
               <button
-                className="text-md font-medium rounded-none px-4 py-3 bg-signal text-signal-ink w-full hover:bg-signal-deep transition-colors disabled:opacity-60"
+                className="text-md font-medium rounded-xl px-4 py-3 bg-signal text-signal-ink w-full hover:bg-signal-deep transition-colors disabled:opacity-60"
                 type="submit" disabled={loading} >
                 {loading ? <span /> : "Đăng nhập"}
               </button>

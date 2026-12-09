@@ -144,7 +144,7 @@ export default function CashierOrdersPage() {
                                         <p className="text-sm" style={{ color: "var(--color-ink-3)" }}>Tổng tiền: {order.TongTien.toLocaleString("vi-VN")} ₫</p>
                                         <p className="text-xs mt-1" style={{ color: "var(--color-ink-3)" }}>{new Date(order.NgayDat).toLocaleString("vi-VN")}</p>
                                     </div>
-                                    <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-none text-xs font-semibold">
+                                    <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-xl text-xs font-semibold">
                                         Đang xử lý
                                     </span>
                                 </div>

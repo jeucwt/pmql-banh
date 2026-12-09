@@ -73,7 +73,7 @@
   --chart-3: var(--color-ink-3);
   --chart-4: oklch(65% 0.12 268);
   --chart-5: var(--color-ink);
-  --radius: 0px;
+  --radius: 0.625rem;
   --sidebar: var(--color-paper-2);
   --sidebar-foreground: var(--color-ink);
   --sidebar-primary: var(--color-signal);

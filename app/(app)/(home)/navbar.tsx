@@ -64,7 +64,7 @@ export default function Navbar() {
           // Nút User khi đã đăng nhập
           <Link
             href={user.role === "admin" ? "/dashboard" : user.role === "cashier" ? "/cashier" : "/customer"}
-            className="flex items-center gap-2 px-4 py-2 rounded-none font-medium bg-signal text-signal-ink hover:bg-signal-deep transition-colors"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl font-medium bg-signal text-signal-ink hover:bg-signal-deep transition-colors"
           >
             <span>👤</span>
             <span className="max-w-[120px] truncate">{user.name}</span>
@@ -75,7 +75,7 @@ export default function Navbar() {
             <Button variant="ghost" nativeButton={false} render={<Link href="/login" />} className="text-lg">
               Đăng nhập
             </Button>
-            <Button variant="default" nativeButton={false} render={<Link href="/signup" />} className="text-lg bg-signal text-white hover:bg-signal-deep hover:text-white rounded-none px-6">
+            <Button variant="default" nativeButton={false} render={<Link href="/signup" />} className="text-lg bg-signal text-white hover:bg-signal-deep hover:text-white rounded-xl px-6">
               Đăng ký
             </Button>
           </div>

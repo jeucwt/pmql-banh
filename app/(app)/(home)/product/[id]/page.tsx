@@ -165,13 +165,13 @@ export default function ProductDetailPage({
                 {product.TenBanh}
               </h1>
               <span
-                className="inline-block text-xs px-3 py-0.5 rounded-none mb-4"
+                className="inline-block text-xs px-3 py-0.5 rounded-xl mb-4"
                 style={{ backgroundColor: "var(--color-paper-3)", color: "var(--color-ink-2)" }}
               >
                 {product.TenLoai}
               </span>
               <span
-                className="inline-block text-xs px-3 py-0.5 rounded-none mb-4 ml-2"
+                className="inline-block text-xs px-3 py-0.5 rounded-xl mb-4 ml-2"
                 style={{ backgroundColor: product.SoLuong > 0 ? "#e6f4ea" : "#fce8e6", color: product.SoLuong > 0 ? "#137333" : "#c5221f" }}
               >
                 {product.SoLuong > 0 ? `Còn hàng (${product.SoLuong})` : "Hết hàng"}

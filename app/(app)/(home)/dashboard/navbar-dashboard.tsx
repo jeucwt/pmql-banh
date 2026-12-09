@@ -32,14 +32,14 @@ export const NavbarDashBoard = () => {
             <div className="flex items-center gap-2">
                 {user ? (
                     <>
-                        <div className="flex items-center gap-2 bg-ink/10 border border-ink/20 rounded-none px-3 py-1">
+                        <div className="flex items-center gap-2 bg-ink/10 border border-ink/20 rounded-xl px-3 py-1">
                             <div className="w-7 h-7 rounded-full bg-paper-hi flex items-center justify-center text-md font-bold text-black">{user.name[0]}</div>
                             <div>
                                 <div className="text-md font-bold text-black leading-tight">{user.name}</div>
                                 <div className="text-xs font-bold text-black leading-tight">{ROLE_LABELS[user.role]}</div>
                             </div>
                         </div>
-                        <button className="text-md font-bold text-ink bg-ink/10 border border-ink/20 rounded-none px-3 py-1.5 cursor-pointer hover:bg-ink/20 transition-colors " onClick={logout}>Đăng xuất</button>
+                        <button className="text-md font-bold text-ink bg-ink/10 border border-ink/20 rounded-xl px-3 py-1.5 cursor-pointer hover:bg-ink/20 transition-colors " onClick={logout}>Đăng xuất</button>
                     </>
                 ) : (
                     <>

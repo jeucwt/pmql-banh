@@ -198,7 +198,7 @@ export default function CustomerProfilePage() {
                             <button
                                 type="submit"
                                 disabled={saving}
-                                className="px-6 py-3 font-medium rounded-none shadow-md hover:opacity-90 transition duration-200 disabled:opacity-50"
+                                className="px-6 py-3 font-medium rounded-xl shadow-md hover:opacity-90 transition duration-200 disabled:opacity-50"
                                 style={{ backgroundColor: "var(--color-signal)", color: "var(--color-signal-ink)" }}
                             >
                                 {saving ? "Đang lưu..." : "Lưu thông tin"}
@@ -242,7 +242,7 @@ export default function CustomerProfilePage() {
                                         setProfile({ ...profile, DiaChi: address });
                                     }
                                 }}
-                                className="mt-2 flex items-center space-x-2 px-6 py-2.5 font-medium rounded-none transition hover:opacity-90"
+                                className="mt-2 flex items-center space-x-2 px-6 py-2.5 font-medium rounded-xl transition hover:opacity-90"
                                 style={{ backgroundColor: "var(--color-signal)", color: "var(--color-signal-ink)" }}
                             >
                                 <span>Thêm địa chỉ</span>

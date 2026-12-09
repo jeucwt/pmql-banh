@@ -322,7 +322,7 @@ export default function QuanLiHoaDonPage() {
                         )}
                       </td>
                       <td className="px-3 py-2.5">
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-xs font-semibold ${sc.bg} ${sc.color}`}>
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-xl text-xs font-semibold ${sc.bg} ${sc.color}`}>
                           {sc.icon} {STATUS_LABEL[hd.TrangThai]}
                         </span>
                       </td>
@@ -381,7 +381,7 @@ export default function QuanLiHoaDonPage() {
                 </div>
                 <div className="p-3 rounded-xl bg-paper-2">
                   <p className="text-ink-3 mb-0.5">Trạng thái</p>
-                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-xs font-semibold ${STATUS_STYLE[chiTiet.TrangThai].bg} ${STATUS_STYLE[chiTiet.TrangThai].color}`}>
+                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-xl text-xs font-semibold ${STATUS_STYLE[chiTiet.TrangThai].bg} ${STATUS_STYLE[chiTiet.TrangThai].color}`}>
                     {STATUS_STYLE[chiTiet.TrangThai].icon} {STATUS_LABEL[chiTiet.TrangThai]}
                   </span>
                 </div>

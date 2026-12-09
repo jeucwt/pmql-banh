@@ -34,7 +34,7 @@ export const Categories = ({
                                     ? { backgroundColor: "var(--color-signal)", color: "var(--color-signal-ink)", borderColor: "var(--color-ink)" }
                                     : { backgroundColor: "transparent", color: "var(--color-ink-2)", borderColor: "var(--color-rule)" }
                             }
-                            className="whitespace-nowrap text-center px-4 py-2 text-sm rounded-none border transition-colors hover:opacity-80"
+                            className="whitespace-nowrap text-center px-4 py-2 text-sm rounded-xl border transition-colors hover:opacity-80"
                         >
                             {label}
                         </button>

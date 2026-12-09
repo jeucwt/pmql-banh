@@ -240,7 +240,7 @@ export default function ThuNganPage() {
           <span className="flex items-center gap-1.5">
             <Clock className="w-4 h-4" /> Đơn chờ duyệt
             {donChoList.length > 0 && (
-              <span className="bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-none">
+              <span className="bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-xl">
                 {donChoList.length}
               </span>
             )}
@@ -421,7 +421,7 @@ export default function ThuNganPage() {
                 <div key={don.MaDH} className="bg-paper-hi rounded-2xl border border-rule p-4 shadow-sm flex flex-col gap-3">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-ink-2">Đơn #{don.MaDH}</span>
-                    <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-none font-medium">Chờ xác nhận</span>
+                    <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-xl font-medium">Chờ xác nhận</span>
                   </div>
                   <div className="text-sm text-ink-3 space-y-1">
                     <p>Khách: <span className="text-ink-2 font-medium">{don.TenKhachHang ?? "Khách vãng lai"}</span></p>

@@ -311,7 +311,7 @@ export default function QuanLiNguyenLieuPage() {
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-ink">{ing.soLuongTon.toLocaleString()}</span>
                         <span className="text-ink-3 text-xs ml-1">{ing.donViTinh}</span>
-                        <span className={`ml-2 text-[10px] font-semibold px-1.5 py-0.5 rounded-none ${s.bg} ${s.color}`}>
+                        <span className={`ml-2 text-[10px] font-semibold px-1.5 py-0.5 rounded-xl ${s.bg} ${s.color}`}>
                           {s.label}
                         </span>
                       </div>

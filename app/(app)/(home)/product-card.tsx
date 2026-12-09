@@ -39,7 +39,7 @@ export default function ProductCard({ id, name, description, price, soLuong, ima
           <p className="text-xs mt-1 line-clamp-1" style={{ color: "var(--color-ink-3)" }}>{description}</p>
           {soLuong !== undefined && (
             <span
-              className="inline-block text-[10px] px-2 py-0.5 rounded-none mt-1.5"
+              className="inline-block text-[10px] px-2 py-0.5 rounded-xl mt-1.5"
               style={{ backgroundColor: soLuong > 0 ? "#e6f4ea" : "#fce8e6", color: soLuong > 0 ? "#137333" : "#c5221f" }}
             >
               {soLuong > 0 ? `Còn hàng (${soLuong})` : "Hết hàng"}

@@ -304,7 +304,7 @@ export default function SanXuatPage() {
                                         <td className="px-4 py-2.5 text-ink-3">{p.TenNV || `NV #${p.MaNV}`}</td>
                                         <td className="px-4 py-2.5 text-ink-3">{p.SoDongChiTiet}</td>
                                         <td className="px-4 py-2.5">
-                                            <span className={`text-xs font-semibold px-2 py-0.5 rounded-none ${t.bg} ${t.color}`}>
+                                            <span className={`text-xs font-semibold px-2 py-0.5 rounded-xl ${t.bg} ${t.color}`}>
                                                 {t.label}
                                             </span>
                                         </td>
@@ -346,7 +346,7 @@ export default function SanXuatPage() {
                                         <span className="text-xs text-ink-3">
                                             Ngày lập: <span className="font-medium text-ink">{fmtDate(detail.NgaySanXuat)}</span>
                                         </span>
-                                        <span className={`text-xs font-semibold px-2 py-0.5 rounded-none ${TRANG_THAI_LABEL[detail.TrangThai].bg} ${TRANG_THAI_LABEL[detail.TrangThai].color}`}>
+                                        <span className={`text-xs font-semibold px-2 py-0.5 rounded-xl ${TRANG_THAI_LABEL[detail.TrangThai].bg} ${TRANG_THAI_LABEL[detail.TrangThai].color}`}>
                                             {TRANG_THAI_LABEL[detail.TrangThai].label}
                                         </span>
                                     </div>
