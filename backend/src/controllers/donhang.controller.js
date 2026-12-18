@@ -16,11 +16,13 @@ async function taoDonHang(req, res) {
     let tongTien = 0;
     const chiTietItems = [];
     let tatCaDuHang = true;
+    const canTheoBanh = {}; // cùng 1 bánh nhiều size dùng chung tồn kho Banh.SoLuong
 
     for (const item of items) {
-      const { maBanh, maSize, soLuong } = item;
+      const { maBanh, maSize } = item;
+      const soLuong = Number(item.soLuong);
 
-      if (!maBanh || !maSize || !soLuong || soLuong <= 0) {
+      if (!maBanh || !maSize || !Number.isInteger(soLuong) || soLuong <= 0) {
         await conn.rollback();
         return res.status(400).json({ message: 'Thông tin sản phẩm không hợp lệ' });
       }
@@ -29,7 +31,8 @@ async function taoDonHang(req, res) {
         `SELECT b.MaBanh, b.SoLuong AS TonKho, s.MaSize, s.GiaTien
          FROM Banh b
          INNER JOIN SizeBanh s ON b.MaBanh = s.MaBanh
-         WHERE b.MaBanh = ? AND s.MaSize = ? AND b.TrangThaiBanh = 'dang_ban'`,
+         WHERE b.MaBanh = ? AND s.MaSize = ? AND b.TrangThaiBanh = 'dang_ban'
+         FOR UPDATE`,
         [maBanh, maSize]
       );
 
@@ -42,7 +45,8 @@ async function taoDonHang(req, res) {
       const donGia = Number(sanPham.GiaTien);
       tongTien += donGia * soLuong;
 
-      if (Number(sanPham.TonKho) < soLuong) tatCaDuHang = false;
+      canTheoBanh[maBanh] = (canTheoBanh[maBanh] || 0) + soLuong;
+      if (Number(sanPham.TonKho) < canTheoBanh[maBanh]) tatCaDuHang = false;
 
       chiTietItems.push({ maBanh, maSize, soLuong, donGia });
     }
@@ -129,8 +133,9 @@ async function layDonHangCuaToi(req, res) {
 }
 
 async function layChiTietDonHang(req, res) {
-  const maKH = req.user.maNguoiDung;
   const { id } = req.params;
+  // Khách chỉ xem đơn của mình; nhân viên/quản lý xem mọi đơn (maNguoiDung của họ là MaNV, không phải MaKH)
+  const laKhach = req.user.role === 'KhachHang';
 
   try {
     const [donHangRows] = await pool.query(
@@ -138,9 +143,9 @@ async function layChiTietDonHang(req, res) {
       SELECT dh.*, dv.TenDVVC
       FROM DonHang dh
       LEFT JOIN DonViVanChuyen dv ON dh.MaDVVC = dv.MaDVVC
-      WHERE dh.MaDH = ? AND dh.MaKH = ?
+      WHERE dh.MaDH = ? ${laKhach ? 'AND dh.MaKH = ?' : ''}
       `,
-      [id, maKH]
+      laKhach ? [id, req.user.maNguoiDung] : [id]
     );
 
     if (donHangRows.length === 0) {

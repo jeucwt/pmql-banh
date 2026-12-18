@@ -10,7 +10,9 @@ app.use(cors({ origin: 'http://localhost:3000' }));
 app.use(express.json());
 
 // Phục vụ các file tĩnh trong thư mục public
-app.use('/uploads', express.static(path.join(__dirname, '../public/uploads')));
+app.use('/uploads', express.static(path.join(__dirname, '../public/uploads'), {
+  setHeaders: (res) => res.setHeader('X-Content-Type-Options', 'nosniff'),
+}));
 
 // Test route
 app.get('/', (req, res) => {

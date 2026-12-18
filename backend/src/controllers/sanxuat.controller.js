@@ -173,13 +173,23 @@ async function capNhatTrangThai(req, res) {
         });
       }
 
-      await pool.query('UPDATE PhieuSanXuat SET TrangThai = ? WHERE MaPSX = ?', [targetTrangThai, id]);
+      const [u] = await pool.query(
+        "UPDATE PhieuSanXuat SET TrangThai = 'DangSanXuat' WHERE MaPSX = ? AND TrangThai = 'ChoSanXuat'", [id]);
+      if (u.affectedRows === 0) return res.status(409).json({ message: 'Phiếu vừa được cập nhật bởi người khác' });
       return res.json({ message: 'Chuyển sang trạng thái đang sản xuất thành công.' });
 
     } else if (targetTrangThai === 'HoanThanh') {
       const conn = await pool.getConnection();
       try {
         await conn.beginTransaction();
+
+        // Đổi trạng thái trước, có điều kiện: bấm "Hoàn thành" 2 lần chỉ cộng kho 1 lần
+        const [u] = await conn.query(
+          "UPDATE PhieuSanXuat SET TrangThai = 'HoanThanh' WHERE MaPSX = ? AND TrangThai = 'DangSanXuat'", [id]);
+        if (u.affectedRows === 0) {
+          await conn.rollback();
+          return res.status(409).json({ message: 'Phiếu vừa được cập nhật bởi người khác' });
+        }
 
         await conn.query('UPDATE ChiTietPSX SET SoLuongHoanThanh = SoLuong WHERE MaPSX = ?', [id]);
 
@@ -206,8 +216,6 @@ async function capNhatTrangThai(req, res) {
           await conn.query('UPDATE Kho SET SoLuongTon = SoLuongTon - ? WHERE MaNL = ?', [nl.CanDung, nl.MaNL]);
         }
 
-        await conn.query('UPDATE PhieuSanXuat SET TrangThai = ? WHERE MaPSX = ?', [targetTrangThai, id]);
-
         await conn.commit();
         res.json({ message: 'Hoàn thành phiếu sản xuất thành công.' });
       } catch (err) {
@@ -219,7 +227,9 @@ async function capNhatTrangThai(req, res) {
 
     } else {
       // DaHuy
-      await pool.query('UPDATE PhieuSanXuat SET TrangThai = ? WHERE MaPSX = ?', [targetTrangThai, id]);
+      const [u] = await pool.query(
+        "UPDATE PhieuSanXuat SET TrangThai = 'DaHuy' WHERE MaPSX = ? AND TrangThai IN ('ChoSanXuat', 'DangSanXuat')", [id]);
+      if (u.affectedRows === 0) return res.status(409).json({ message: 'Phiếu vừa được cập nhật bởi người khác' });
       res.json({ message: 'Hủy phiếu sản xuất thành công.' });
     }
 

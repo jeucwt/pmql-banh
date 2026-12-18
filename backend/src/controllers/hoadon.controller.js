@@ -1,5 +1,14 @@
 const pool = require('../config/db');
 
+// Trừ tồn kho nguyên tử: chỉ trừ khi còn đủ, trả về false nếu thiếu hàng
+async function truKho(conn, maBanh, soLuong) {
+    const [r] = await conn.query(
+        'UPDATE Banh SET SoLuong = SoLuong - ? WHERE MaBanh = ? AND SoLuong >= ?',
+        [soLuong, maBanh, soLuong]
+    );
+    return r.affectedRows === 1;
+}
+
 // GET /api/hoadon — danh sách hóa đơn (cashier xem)
 async function layDanhSachHoaDon(req, res) {
     try {
@@ -86,9 +95,9 @@ async function taoHoaDonTuDonHang(req, res) {
     try {
         await conn.beginTransaction();
 
-        // Lấy thông tin đơn hàng
+        // Khóa đơn để 2 lần bấm duyệt không tạo 2 hóa đơn / trừ kho 2 lần
         const [donHangRows] = await conn.query(
-            'SELECT * FROM DonHang WHERE MaDH = ?',
+            'SELECT * FROM DonHang WHERE MaDH = ? FOR UPDATE',
             [maDH]
         );
         if (donHangRows.length === 0) {
@@ -96,35 +105,56 @@ async function taoHoaDonTuDonHang(req, res) {
             return res.status(404).json({ message: 'Không tìm thấy đơn hàng' });
         }
         const donHang = donHangRows[0];
-        if (donHang.TrangThai === 'DaHuy') {
+        if (donHang.TrangThai !== 'ChoXacNhan') {
             await conn.rollback();
-            return res.status(400).json({ message: 'Đơn hàng đã bị hủy' });
+            return res.status(400).json({ message: 'Đơn hàng không ở trạng thái chờ xác nhận' });
         }
 
-        // Tạo HoaDon
-        const [hdResult] = await conn.query(
-            `INSERT INTO HoaDon (MaNV, NgayLap, TongTien, TrangThai, MaDH)
-       VALUES (1, NOW(), ?, 'DaThanhToan', ?)`,
-            [donHang.TongTien, maDH]
-        );
+        // Đơn ChoXacNhan lúc tạo chưa trừ kho → trừ ngay bây giờ
+        const [chiTiet] = await conn.query('SELECT MaBanh, SoLuong FROM ChiTietDH WHERE MaDH = ?', [maDH]);
+        for (const ct of chiTiet) {
+            if (!(await truKho(conn, ct.MaBanh, ct.SoLuong))) {
+                await conn.rollback();
+                return res.status(400).json({ message: `Không đủ hàng cho MaBanh=${ct.MaBanh}` });
+            }
+        }
 
-        // Cập nhật DonHang → HoanThanh
+        // taoDonHang đã tạo sẵn HoaDon + ThanhToan → cập nhật, chỉ tạo mới nếu chưa có
+        let maHD;
+        const [hdRows] = await conn.query('SELECT MaHD FROM HoaDon WHERE MaDH = ?', [maDH]);
+        if (hdRows.length > 0) {
+            maHD = hdRows[0].MaHD;
+            await conn.query(
+                `UPDATE HoaDon SET MaNV = ?, NgayLap = NOW(), TrangThai = 'DaThanhToan' WHERE MaHD = ?`,
+                [maNV, maHD]
+            );
+            await conn.query(
+                `UPDATE ThanhToan SET PhuongThuc = ?, TrangThai = 'ThanhCong', NgayTT = NOW() WHERE MaHD = ?`,
+                [phuongThucThanhToan, maHD]
+            );
+        } else {
+            const [hdResult] = await conn.query(
+                `INSERT INTO HoaDon (MaNV, NgayLap, TongTien, TrangThai, MaDH)
+       VALUES (?, NOW(), ?, 'DaThanhToan', ?)`,
+                [maNV, donHang.TongTien, maDH]
+            );
+            maHD = hdResult.insertId;
+            await conn.query(
+                `INSERT INTO ThanhToan (SoTien, PhuongThuc, LoaiTT, TrangThai, NgayTT, MaHD)
+       VALUES (?, ?, 'ThanhToanToanBo', 'ThanhCong', NOW(), ?)`,
+                [donHang.TongTien, phuongThucThanhToan, maHD]
+            );
+        }
+
         await conn.query(
             "UPDATE DonHang SET TrangThai = 'HoanThanh' WHERE MaDH = ?",
             [maDH]
         );
 
-        // Tạo ThanhToan
-        await conn.query(
-            `INSERT INTO ThanhToan (SoTien, PhuongThuc, LoaiTT, TrangThai, NgayTT, MaHD)
-       VALUES (?, ?, 'ThanhToanToanBo', 'ThanhCong', NOW(), ?)`,
-            [donHang.TongTien, phuongThucThanhToan, hdResult.insertId]
-        );
-
         await conn.commit();
         res.status(201).json({
             message: 'Tạo hóa đơn thành công',
-            maHD: hdResult.insertId,
+            maHD,
         });
     } catch (err) {
         await conn.rollback();
@@ -139,6 +169,8 @@ async function taoHoaDonTaiQuay(req, res) {
     const maNV = req.user.maNguoiDung;
     const { items, phuongThucThanhToan } = req.body;
     // items: [{ maBanh, maSize, soLuong }]
+    if (!Array.isArray(items) || items.length === 0)
+        return res.status(400).json({ message: 'Hóa đơn phải có ít nhất 1 sản phẩm' });
 
     const conn = await pool.getConnection();
     try {
@@ -148,14 +180,25 @@ async function taoHoaDonTaiQuay(req, res) {
         const chiTiet = [];
 
         for (const item of items) {
-            const { maBanh, maSize, soLuong } = item;
+            const { maBanh, maSize } = item;
+            const soLuong = Number(item.soLuong);
+            if (!maBanh || !maSize || !Number.isInteger(soLuong) || soLuong <= 0) {
+                await conn.rollback();
+                return res.status(400).json({ message: 'Thông tin sản phẩm không hợp lệ' });
+            }
             const [rows] = await conn.query(
-                `SELECT s.GiaTien FROM SizeBanh s WHERE s.MaBanh = ? AND s.MaSize = ?`,
+                `SELECT s.GiaTien FROM SizeBanh s
+                 JOIN Banh b ON b.MaBanh = s.MaBanh
+                 WHERE s.MaBanh = ? AND s.MaSize = ? AND b.TrangThaiBanh = 'dang_ban'`,
                 [maBanh, maSize]
             );
             if (rows.length === 0) {
                 await conn.rollback();
                 return res.status(400).json({ message: `Không tìm thấy sản phẩm MaBanh=${maBanh}` });
+            }
+            if (!(await truKho(conn, maBanh, soLuong))) {
+                await conn.rollback();
+                return res.status(400).json({ message: `Không đủ hàng cho MaBanh=${maBanh}` });
             }
             const donGia = Number(rows[0].GiaTien);
             tongTien += donGia * soLuong;

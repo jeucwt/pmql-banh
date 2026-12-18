@@ -138,7 +138,7 @@ async function diDonHangSanXuat(req, res) {
         await conn.beginTransaction();
 
         for (const maDH of danhSachMaDH) {
-            const [orderRows] = await conn.query('SELECT TrangThai, TongTien FROM DonHang WHERE MaDH = ?', [maDH]);
+            const [orderRows] = await conn.query('SELECT TrangThai, TongTien FROM DonHang WHERE MaDH = ? FOR UPDATE', [maDH]);
             if (orderRows.length === 0 || orderRows[0].TrangThai !== 'DangLam') continue;
 
             const tongTien = orderRows[0].TongTien;
@@ -147,7 +147,8 @@ async function diDonHangSanXuat(req, res) {
                 `SELECT ct.MaBanh, ct.MaSize, ct.SoLuong, b.SoLuong as TonKho
                  FROM ChiTietDH ct
                  JOIN Banh b ON ct.MaBanh = b.MaBanh
-                 WHERE ct.MaDH = ?`,
+                 WHERE ct.MaDH = ?
+                 FOR UPDATE`,
                 [maDH]
             );
 
