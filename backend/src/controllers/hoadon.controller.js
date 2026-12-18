@@ -27,7 +27,8 @@ async function layDanhSachHoaDon(req, res) {
         `);
         res.json(rows);
     } catch (err) {
-        res.status(500).json({ message: 'Lỗi khi lấy danh sách hóa đơn', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi khi lấy danh sách hóa đơn' });
     }
 }
 
@@ -65,7 +66,8 @@ async function layChiTietHoaDon(req, res) {
 
         res.json({ ...hoaDon, chiTiet });
     } catch (err) {
-        res.status(500).json({ message: 'Lỗi khi lấy chi tiết hóa đơn', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi khi lấy chi tiết hóa đơn' });
     }
 }
 
@@ -81,7 +83,8 @@ async function layDonHangCho(req, res) {
     `);
         res.json(rows);
     } catch (err) {
-        res.status(500).json({ message: 'Lỗi khi lấy đơn chờ', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi khi lấy đơn chờ' });
     }
 }
 
@@ -154,11 +157,12 @@ async function taoHoaDonTuDonHang(req, res) {
         await conn.commit();
         res.status(201).json({
             message: 'Tạo hóa đơn thành công',
-            maHD,
+            maHD
         });
     } catch (err) {
         await conn.rollback();
-        res.status(500).json({ message: 'Lỗi khi tạo hóa đơn', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi khi tạo hóa đơn' });
     } finally {
         conn.release();
     }
@@ -241,11 +245,12 @@ async function taoHoaDonTaiQuay(req, res) {
             message: 'Tạo hóa đơn tại quầy thành công',
             maHD: hdResult.insertId,
             maDH,
-            tongTien,
+            tongTien
         });
     } catch (err) {
         await conn.rollback();
-        res.status(500).json({ message: 'Lỗi khi tạo hóa đơn tại quầy', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi khi tạo hóa đơn tại quầy' });
     } finally {
         conn.release();
     }

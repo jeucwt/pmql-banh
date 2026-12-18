@@ -83,7 +83,8 @@ async function taoPhieuSanXuat(req, res) {
       const maSize = item.MaSize || item.maSize || null;
       
       if (!maBanh || !soLuong || soLuong <= 0) {
-        throw new Error('Thông tin chi tiết bánh không hợp lệ');
+        await conn.rollback();
+        return res.status(400).json({ message: 'Thông tin chi tiết bánh không hợp lệ' });
       }
 
       if (groupedItems[maBanh]) {
@@ -109,7 +110,7 @@ async function taoPhieuSanXuat(req, res) {
   } catch (err) {
     await conn.rollback();
     console.error('Error in taoPhieuSanXuat:', err);
-    res.status(500).json({ message: err.message || 'Lỗi hệ thống' });
+    res.status(500).json({ message: 'Lỗi hệ thống' });
   } finally {
     conn.release();
   }
@@ -168,8 +169,8 @@ async function capNhatTrangThai(req, res) {
           thieu: thieuRows.map(row => ({
             TenNL: row.TenNL,
             CanDung: Number(row.CanDung),
-            SoLuongTon: Number(row.SoLuongTon),
-          })),
+            SoLuongTon: Number(row.SoLuongTon)
+          }))
         });
       }
 

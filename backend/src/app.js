@@ -6,6 +6,13 @@ const app = express();
 
 const path = require('path');
 
+app.disable('x-powered-by');
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  next();
+});
 app.use(cors({ origin: 'http://localhost:3000' }));
 app.use(express.json());
 
@@ -34,6 +41,12 @@ app.use('/api/admin/phieunhap', require('./routes/phieunhap.route'));
 app.use('/api/admin/nhacc', require('./routes/nhacc.route'));
 app.use('/api/admin/congthuc', require('./routes/congthuc.route'));
 app.use('/api/loaibanh', require('./routes/loaibanh.route'));
+
+// Lỗi chưa bắt (vd. lỗi DB trong login/register): ghi log, không lộ chi tiết ra client
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(err.status || 500).json({ message: err.status < 500 ? err.message : 'Lỗi hệ thống' });
+});
 
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {

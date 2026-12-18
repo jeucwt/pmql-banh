@@ -15,9 +15,9 @@ async function layDanhSachBanhDangBan(req, res) {
         `);
         res.json(rows);
     } catch (err) {
+        console.error(err);
         res.status(500).json({
-            message: "Lỗi khi lấy danh sách",
-            error: err.message,
+            message: "Lỗi khi lấy danh sách"
         });
     }
 }
@@ -35,9 +35,9 @@ async function layDanhSachBanh(req, res) {
         `);
         res.json(rows);
     } catch (err) {
+        console.error(err);
         res.status(500).json({
-            message: "Lỗi khi lấy danh sách",
-            error: err.message,
+            message: "Lỗi khi lấy danh sách"
         });
     }
 }
@@ -67,9 +67,9 @@ async function layChiTietBanhDangBan(req, res) {
 
         res.json(row[0]);
     } catch (err) {
+        console.error(err);
         res.status(500).json({
-            message: "Lỗi khi lấy chi tiết bánh",
-            error: err.message,
+            message: "Lỗi khi lấy chi tiết bánh"
         });
     }
 }
@@ -98,9 +98,9 @@ async function layChiTietBanh(req, res) {
 
         res.json(row[0]);
     } catch (err) {
+        console.error(err);
         res.status(500).json({
-            message: "Lỗi khi lấy chi tiết bánh",
-            error: err.message,
+            message: "Lỗi khi lấy chi tiết bánh"
         });
     }
 }
@@ -133,9 +133,7 @@ async function themBanh(req, res) {
         console.error(err);
         await conn.rollback();
         res.status(500).json({
-            message: "Lỗi khi thêm bánh",
-            error: err.message,
-            
+            message: "Lỗi khi thêm bánh"
         });
     } finally {
         conn.release();
@@ -199,14 +197,14 @@ async function capNhatBanh(req, res) {
             await conn.commit();
 
             res.json({
-            message: 'Cập nhật bánh thành công',
+            message: 'Cập nhật bánh thành công'
             });
         } catch (err) {
             await conn.rollback();
 
+            console.error(err);
             res.status(500).json({
-            message: 'Lỗi khi cập nhật bánh',
-            error: err.message,
+            message: 'Lỗi khi cập nhật bánh'
             });
         } finally {
             conn.release();
@@ -233,12 +231,12 @@ async function xoaBanh(req, res) {
     }
 
     res.json({
-      message: 'Đã ngừng bán bánh',
+      message: 'Đã ngừng bán bánh'
     });
   } catch (err) {
+    console.error(err);
     res.status(500).json({
-      message: 'Lỗi khi xóa bánh',
-      error: err.message,
+      message: 'Lỗi khi xóa bánh'
     });
   }
 }
@@ -250,7 +248,8 @@ async function uploadAnhBanh(req, res) {
         }
         res.json({ url: `/uploads/${req.file.filename}` });
     } catch (err) {
-        res.status(500).json({ message: 'Lỗi khi tải ảnh lên', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi khi tải ảnh lên' });
     }
 }
 

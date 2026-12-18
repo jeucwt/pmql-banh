@@ -5,9 +5,9 @@ async function layDanhSachLoaiBanh(req, res) {
         const [rows] = await pool.query('SELECT * FROM LoaiBanh');
         res.json(rows);
     } catch (err) {
+        console.error(err);
         res.status(500).json({
-            message: "Lỗi khi lấy danh sách loại bánh",
-            error: err.message,
+            message: "Lỗi khi lấy danh sách loại bánh"
         });
     }
 }

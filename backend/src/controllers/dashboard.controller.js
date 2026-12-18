@@ -18,7 +18,8 @@ async function doanhThu(req, res) {
         );
         res.json(rows);
     } catch (err) {
-        res.status(500).json({ message: 'Lỗi thống kê doanh thu', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi thống kê doanh thu' });
     }
 }
 
@@ -32,7 +33,8 @@ async function donHangTheoTrangThai(req, res) {
         );
         res.json(rows);
     } catch (err) {
-        res.status(500).json({ message: 'Lỗi thống kê đơn hàng', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi thống kê đơn hàng' });
     }
 }
 
@@ -54,7 +56,8 @@ async function topSanPham(req, res) {
         );
         res.json(rows);
     } catch (err) {
-        res.status(500).json({ message: 'Lỗi thống kê sản phẩm', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi thống kê sản phẩm' });
     }
 }
 
@@ -70,7 +73,8 @@ async function donHangChoSanXuat(req, res) {
         );
         res.json(rows);
     } catch (err) {
-        res.status(500).json({ message: 'Lỗi lấy đơn chờ sản xuất', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi lấy đơn chờ sản xuất' });
     }
 }
 
@@ -88,7 +92,8 @@ async function taoLenhSanXuat(req, res) {
         );
         res.json({ message: 'Cập nhật trạng thái thành Đang làm thành công' });
     } catch (err) {
-        res.status(500).json({ message: 'Lỗi cập nhật trạng thái đơn hàng', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi cập nhật trạng thái đơn hàng' });
     }
 }
 
@@ -122,7 +127,8 @@ async function donHangDangLam(req, res) {
         }
         res.json(orders);
     } catch (err) {
-        res.status(500).json({ message: 'Lỗi lấy đơn đang sản xuất', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi lấy đơn đang sản xuất' });
     }
 }
 
@@ -161,7 +167,8 @@ async function diDonHangSanXuat(req, res) {
             }
 
             if (!isReady) {
-                throw new Error(`Đơn hàng #${maDH} chưa đủ bánh trong kho.`);
+                await conn.rollback();
+                return res.status(400).json({ message: `Đơn hàng #${maDH} chưa đủ bánh trong kho.` });
             }
 
             for (let detail of details) {
@@ -171,23 +178,18 @@ async function diDonHangSanXuat(req, res) {
                 );
             }
 
+            // Chỉ đủ hàng, chưa thu tiền: thanh toán được ghi khi đơn hoàn tất
             const [hdRows] = await conn.query('SELECT MaHD FROM HoaDon WHERE MaDH = ?', [maDH]);
-            if (hdRows.length > 0) {
-                const hdId = hdRows[0].MaHD;
-                await conn.query(`UPDATE HoaDon SET TrangThai = 'DaThanhToan' WHERE MaHD = ?`, [hdId]);
-                await conn.query(`UPDATE ThanhToan SET TrangThai = 'ThanhCong', NgayTT = NOW() WHERE MaHD = ?`, [hdId]);
-            } else {
+            if (hdRows.length === 0) {
                 const [hdResult] = await conn.query(
                     `INSERT INTO HoaDon (MaNV, NgayLap, TongTien, TrangThai, MaDH)
-                     VALUES (1, NOW(), ?, 'DaThanhToan', ?)`,
-                    [tongTien, maDH]
+                     VALUES (?, NOW(), ?, 'ChuaThanhToan', ?)`,
+                    [req.user.maNguoiDung || 1, tongTien, maDH]
                 );
-                const hdId = hdResult.insertId;
-
                 await conn.query(
                     `INSERT INTO ThanhToan (SoTien, PhuongThuc, LoaiTT, TrangThai, NgayTT, MaHD)
-                     VALUES (?, 'TienMat', 'ThanhToanToanBo', 'ThanhCong', NOW(), ?)`,
-                    [tongTien, hdId]
+                     VALUES (?, 'TienMat', 'ThanhToanToanBo', 'ChoThanhToan', NOW(), ?)`,
+                    [tongTien, hdResult.insertId]
                 );
             }
 
@@ -201,7 +203,8 @@ async function diDonHangSanXuat(req, res) {
         res.json({ message: 'Đã đi đơn hàng thành công' });
     } catch (err) {
         await conn.rollback();
-        res.status(500).json({ message: 'Lỗi khi đi đơn hàng', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi khi đi đơn hàng' });
     } finally {
         conn.release();
     }

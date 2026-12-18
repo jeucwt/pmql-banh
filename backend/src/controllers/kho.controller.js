@@ -14,7 +14,8 @@ async function getDanhSachNguyenLieu(req, res) {
     `);
         res.json(rows);
     } catch (err) {
-        res.status(500).json({ message: 'Lỗi khi lấy danh sách nguyên liệu', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi khi lấy danh sách nguyên liệu' });
     }
 }
 
@@ -44,7 +45,8 @@ async function themNguyenLieu(req, res) {
         res.status(201).json({ message: 'Thêm nguyên liệu thành công', maNL });
     } catch (err) {
         await conn.rollback();
-        res.status(500).json({ message: 'Lỗi khi thêm nguyên liệu', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi khi thêm nguyên liệu' });
     } finally {
         conn.release();
     }
@@ -80,7 +82,8 @@ async function capNhatNguyenLieu(req, res) {
         res.json({ message: 'Cập nhật thành công' });
     } catch (err) {
         await conn.rollback();
-        res.status(500).json({ message: 'Lỗi khi cập nhật nguyên liệu', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi khi cập nhật nguyên liệu' });
     } finally {
         conn.release();
     }
@@ -108,7 +111,8 @@ async function xoaNguyenLieu(req, res) {
         if (err.code === 'ER_ROW_IS_REFERENCED_2') {
             return res.status(400).json({ message: 'Nguyên liệu đang được dùng trong công thức, không thể xóa' });
         }
-        res.status(500).json({ message: 'Lỗi khi xóa nguyên liệu', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi khi xóa nguyên liệu' });
     } finally {
         conn.release();
     }
