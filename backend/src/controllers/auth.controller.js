@@ -17,7 +17,7 @@ async function Register(req, res) {
     await conn.beginTransaction();
     const [r] = await conn.query(
       'INSERT INTO TaiKhoan (TenDangNhap, MatKhau, Email, VaiTro) VALUES (?, ?, ?, "KhachHang")',
-      [name, hash, email]
+      [username, hash, email]
     );
     const maTK = r.insertId;
     await conn.query(
@@ -52,12 +52,15 @@ async function Login(req, res) {
 
   // Lấy MaKH hoặc MaNV để dùng sau
   let maNguoiDung = null;
+  let hoTen = null;
   if (tk.VaiTro === 'KhachHang') {
-    const [kh] = await pool.query('SELECT MaKH FROM KhachHang WHERE MaTK = ?', [tk.MaTK]);
+    const [kh] = await pool.query('SELECT MaKH, HoTen FROM KhachHang WHERE MaTK = ?', [tk.MaTK]);
     maNguoiDung = kh[0]?.MaKH;
+    hoTen = kh[0]?.HoTen;
   } else {
-    const [nv] = await pool.query('SELECT MaNV FROM NhanVien WHERE MaTK = ?', [tk.MaTK]);
+    const [nv] = await pool.query('SELECT MaNV, TenNV FROM NhanVien WHERE MaTK = ?', [tk.MaTK]);
     maNguoiDung = nv[0]?.MaNV;
+    hoTen = nv[0]?.TenNV;
   }
 
   const token = jwt.sign(
@@ -71,7 +74,8 @@ async function Login(req, res) {
     role: tk.VaiTro,
     maTK: tk.MaTK,
     maNguoiDung,
-    tenDangNhap: tk.TenDangNhap
+    tenDangNhap: tk.TenDangNhap,
+    hoTen
   });
 }
 

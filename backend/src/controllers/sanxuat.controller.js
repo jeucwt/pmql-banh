@@ -83,7 +83,8 @@ async function taoPhieuSanXuat(req, res) {
       const maSize = item.MaSize || item.maSize || null;
       
       if (!maBanh || !soLuong || soLuong <= 0) {
-        throw new Error('Thông tin chi tiết bánh không hợp lệ');
+        await conn.rollback();
+        return res.status(400).json({ message: 'Thông tin chi tiết bánh không hợp lệ' });
       }
 
       if (groupedItems[maBanh]) {
@@ -109,7 +110,7 @@ async function taoPhieuSanXuat(req, res) {
   } catch (err) {
     await conn.rollback();
     console.error('Error in taoPhieuSanXuat:', err);
-    res.status(500).json({ message: err.message || 'Lỗi hệ thống' });
+    res.status(500).json({ message: 'Lỗi hệ thống' });
   } finally {
     conn.release();
   }
@@ -168,18 +169,28 @@ async function capNhatTrangThai(req, res) {
           thieu: thieuRows.map(row => ({
             TenNL: row.TenNL,
             CanDung: Number(row.CanDung),
-            SoLuongTon: Number(row.SoLuongTon),
-          })),
+            SoLuongTon: Number(row.SoLuongTon)
+          }))
         });
       }
 
-      await pool.query('UPDATE PhieuSanXuat SET TrangThai = ? WHERE MaPSX = ?', [targetTrangThai, id]);
+      const [u] = await pool.query(
+        "UPDATE PhieuSanXuat SET TrangThai = 'DangSanXuat' WHERE MaPSX = ? AND TrangThai = 'ChoSanXuat'", [id]);
+      if (u.affectedRows === 0) return res.status(409).json({ message: 'Phiếu vừa được cập nhật bởi người khác' });
       return res.json({ message: 'Chuyển sang trạng thái đang sản xuất thành công.' });
 
     } else if (targetTrangThai === 'HoanThanh') {
       const conn = await pool.getConnection();
       try {
         await conn.beginTransaction();
+
+        // Đổi trạng thái trước, có điều kiện: bấm "Hoàn thành" 2 lần chỉ cộng kho 1 lần
+        const [u] = await conn.query(
+          "UPDATE PhieuSanXuat SET TrangThai = 'HoanThanh' WHERE MaPSX = ? AND TrangThai = 'DangSanXuat'", [id]);
+        if (u.affectedRows === 0) {
+          await conn.rollback();
+          return res.status(409).json({ message: 'Phiếu vừa được cập nhật bởi người khác' });
+        }
 
         await conn.query('UPDATE ChiTietPSX SET SoLuongHoanThanh = SoLuong WHERE MaPSX = ?', [id]);
 
@@ -206,8 +217,6 @@ async function capNhatTrangThai(req, res) {
           await conn.query('UPDATE Kho SET SoLuongTon = SoLuongTon - ? WHERE MaNL = ?', [nl.CanDung, nl.MaNL]);
         }
 
-        await conn.query('UPDATE PhieuSanXuat SET TrangThai = ? WHERE MaPSX = ?', [targetTrangThai, id]);
-
         await conn.commit();
         res.json({ message: 'Hoàn thành phiếu sản xuất thành công.' });
       } catch (err) {
@@ -219,7 +228,9 @@ async function capNhatTrangThai(req, res) {
 
     } else {
       // DaHuy
-      await pool.query('UPDATE PhieuSanXuat SET TrangThai = ? WHERE MaPSX = ?', [targetTrangThai, id]);
+      const [u] = await pool.query(
+        "UPDATE PhieuSanXuat SET TrangThai = 'DaHuy' WHERE MaPSX = ? AND TrangThai IN ('ChoSanXuat', 'DangSanXuat')", [id]);
+      if (u.affectedRows === 0) return res.status(409).json({ message: 'Phiếu vừa được cập nhật bởi người khác' });
       res.json({ message: 'Hủy phiếu sản xuất thành công.' });
     }
 

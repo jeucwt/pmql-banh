@@ -117,7 +117,7 @@ export default function CustomerProfilePage() {
                         <div className="w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold mb-3" style={{ backgroundColor: "#FFDBBB", color: "#664930" }}>
                             {profile.HoTen ? profile.HoTen.charAt(0).toUpperCase() : "?"}
                         </div>
-                        <h3 className="font-semibold text-lg" style={{ color: "#664930" }}>{profile.TenDangNhap || "Khách hàng"}</h3>
+                        <h3 className="font-semibold text-lg" style={{ color: "#664930" }}>{profile.HoTen || profile.TenDangNhap || "Khách hàng"}</h3>
                     </div>
 
                     <nav className="space-y-2">

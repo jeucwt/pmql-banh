@@ -16,11 +16,13 @@ async function taoDonHang(req, res) {
     let tongTien = 0;
     const chiTietItems = [];
     let tatCaDuHang = true;
+    const canTheoBanh = {}; // cùng 1 bánh nhiều size dùng chung tồn kho Banh.SoLuong
 
     for (const item of items) {
-      const { maBanh, maSize, soLuong } = item;
+      const { maBanh, maSize } = item;
+      const soLuong = Number(item.soLuong);
 
-      if (!maBanh || !maSize || !soLuong || soLuong <= 0) {
+      if (!maBanh || !maSize || !Number.isInteger(soLuong) || soLuong <= 0) {
         await conn.rollback();
         return res.status(400).json({ message: 'Thông tin sản phẩm không hợp lệ' });
       }
@@ -29,7 +31,8 @@ async function taoDonHang(req, res) {
         `SELECT b.MaBanh, b.SoLuong AS TonKho, s.MaSize, s.GiaTien
          FROM Banh b
          INNER JOIN SizeBanh s ON b.MaBanh = s.MaBanh
-         WHERE b.MaBanh = ? AND s.MaSize = ? AND b.TrangThaiBanh = 'dang_ban'`,
+         WHERE b.MaBanh = ? AND s.MaSize = ? AND b.TrangThaiBanh = 'dang_ban'
+         FOR UPDATE`,
         [maBanh, maSize]
       );
 
@@ -42,7 +45,8 @@ async function taoDonHang(req, res) {
       const donGia = Number(sanPham.GiaTien);
       tongTien += donGia * soLuong;
 
-      if (Number(sanPham.TonKho) < soLuong) tatCaDuHang = false;
+      canTheoBanh[maBanh] = (canTheoBanh[maBanh] || 0) + soLuong;
+      if (Number(sanPham.TonKho) < canTheoBanh[maBanh]) tatCaDuHang = false;
 
       chiTietItems.push({ maBanh, maSize, soLuong, donGia });
     }
@@ -63,20 +67,19 @@ async function taoDonHang(req, res) {
       );
     }
 
-    const hdTrangThai = tatCaDuHang ? 'DaThanhToan' : 'ChuaThanhToan';
-    const ttTrangThai = tatCaDuHang ? 'ThanhCong' : 'ChoThanhToan';
-
+    // Chưa thu tiền lúc đặt: hóa đơn chỉ thành DaThanhToan khi đơn hoàn tất / thu ngân duyệt.
+    // MaNV = 1 là nhân viên tạm, được thay bằng người duyệt/hoàn tất đơn.
     const [hdResult] = await conn.query(
       `INSERT INTO HoaDon (MaNV, NgayLap, TongTien, TrangThai, MaDH)
-       VALUES (1, NOW(), ?, ?, ?)`,
-      [tongTien, hdTrangThai, maDH]
+       VALUES (1, NOW(), ?, 'ChuaThanhToan', ?)`,
+      [tongTien, maDH]
     );
     const maHD = hdResult.insertId;
 
     await conn.query(
       `INSERT INTO ThanhToan (SoTien, PhuongThuc, LoaiTT, TrangThai, NgayTT, MaHD)
-       VALUES (?, ?, 'ThanhToanToanBo', ?, NOW(), ?)`,
-      [tongTien, phuongThucThanhToan, ttTrangThai, maHD]
+       VALUES (?, ?, 'ThanhToanToanBo', 'ChoThanhToan', NOW(), ?)`,
+      [tongTien, phuongThucThanhToan, maHD]
     );
 
     if (tatCaDuHang) {
@@ -91,14 +94,15 @@ async function taoDonHang(req, res) {
     await conn.commit();
 
     res.status(201).json({
-      message: tatCaDuHang ? 'Đặt hàng và thanh toán thành công' : 'Đặt hàng thành công, chờ xác nhận',
+      message: tatCaDuHang ? 'Đặt hàng thành công' : 'Đặt hàng thành công, chờ xác nhận',
       donHang: { MaDH: maDH, TongTien: tongTien, TrangThai: trangThai },
       maHD,
-      duHang: tatCaDuHang,
+      duHang: tatCaDuHang
     });
   } catch (err) {
     await conn.rollback();
-    res.status(500).json({ message: 'Lỗi khi tạo đơn hàng', error: err.message });
+    console.error(err);
+    res.status(500).json({ message: 'Lỗi khi tạo đơn hàng' });
   } finally {
     conn.release();
   }
@@ -121,16 +125,17 @@ async function layDonHangCuaToi(req, res) {
 
     res.json(rows);
   } catch (err) {
+    console.error(err);
     res.status(500).json({
-      message: 'Lỗi khi lấy danh sách đơn hàng',
-      error: err.message,
+      message: 'Lỗi khi lấy danh sách đơn hàng'
     });
   }
 }
 
 async function layChiTietDonHang(req, res) {
-  const maKH = req.user.maNguoiDung;
   const { id } = req.params;
+  // Khách chỉ xem đơn của mình; nhân viên/quản lý xem mọi đơn (maNguoiDung của họ là MaNV, không phải MaKH)
+  const laKhach = req.user.role === 'KhachHang';
 
   try {
     const [donHangRows] = await pool.query(
@@ -138,9 +143,9 @@ async function layChiTietDonHang(req, res) {
       SELECT dh.*, dv.TenDVVC
       FROM DonHang dh
       LEFT JOIN DonViVanChuyen dv ON dh.MaDVVC = dv.MaDVVC
-      WHERE dh.MaDH = ? AND dh.MaKH = ?
+      WHERE dh.MaDH = ? ${laKhach ? 'AND dh.MaKH = ?' : ''}
       `,
-      [id, maKH]
+      laKhach ? [id, req.user.maNguoiDung] : [id]
     );
 
     if (donHangRows.length === 0) {
@@ -160,12 +165,12 @@ async function layChiTietDonHang(req, res) {
 
     res.json({
       donHang: donHangRows[0],
-      chiTiet: chiTietRows,
+      chiTiet: chiTietRows
     });
   } catch (err) {
+    console.error(err);
     res.status(500).json({
-      message: 'Lỗi khi lấy chi tiết đơn hàng',
-      error: err.message,
+      message: 'Lỗi khi lấy chi tiết đơn hàng'
     });
   }
 }
@@ -188,17 +193,18 @@ async function capNhatVanChuyen(req, res) {
     const [result] = await pool.query(
       `UPDATE DonHang 
        SET MaDVVC = ?, MaVanDon = ?, TrangThai = 'DangGiao' 
-       WHERE MaDH = ?`,
+       WHERE MaDH = ? AND TrangThai = 'DangXuLy'`,
       [maDVVC, maVanDon, id]
     );
 
     if (result.affectedRows === 0) {
-      return res.status(404).json({ message: 'Không tìm thấy đơn hàng' });
+      return res.status(400).json({ message: 'Đơn hàng không tồn tại hoặc không ở trạng thái Đang xử lý' });
     }
 
     res.json({ message: 'Cập nhật thông tin vận chuyển thành công' });
   } catch (err) {
-    res.status(500).json({ message: 'Lỗi cập nhật vận chuyển', error: err.message });
+    console.error(err);
+    res.status(500).json({ message: 'Lỗi cập nhật vận chuyển' });
   }
 }
 
@@ -226,7 +232,7 @@ async function xacNhanHoanThanhDonHang(req, res) {
     const [hdRows] = await conn.query('SELECT MaHD FROM HoaDon WHERE MaDH = ?', [id]);
     if (hdRows.length > 0) {
       const maHD = hdRows[0].MaHD;
-      await conn.query(`UPDATE HoaDon SET TrangThai = 'DaThanhToan' WHERE MaHD = ?`, [maHD]);
+      await conn.query(`UPDATE HoaDon SET MaNV = ?, TrangThai = 'DaThanhToan' WHERE MaHD = ?`, [req.user.maNguoiDung || 1, maHD]);
       await conn.query(`UPDATE ThanhToan SET TrangThai = 'ThanhCong', NgayTT = NOW() WHERE MaHD = ?`, [maHD]);
     } else {
       const maNV = req.user.maNguoiDung || 1;
@@ -244,7 +250,8 @@ async function xacNhanHoanThanhDonHang(req, res) {
     res.json({ message: 'Xác nhận hoàn tất đơn hàng thành công' });
   } catch (err) {
     await conn.rollback();
-    res.status(500).json({ message: 'Lỗi xác nhận hoàn tất đơn hàng', error: err.message });
+    console.error(err);
+    res.status(500).json({ message: 'Lỗi xác nhận hoàn tất đơn hàng' });
   } finally {
     conn.release();
   }
@@ -261,7 +268,8 @@ async function layDonHangDangXuLy(req, res) {
     );
     res.json(rows);
   } catch (err) {
-    res.status(500).json({ message: 'Lỗi khi lấy đơn hàng đang xử lý', error: err.message });
+    console.error(err);
+    res.status(500).json({ message: 'Lỗi khi lấy đơn hàng đang xử lý' });
   }
 }
 
@@ -283,7 +291,8 @@ async function khachHangXacNhanDaGiao(req, res) {
 
     res.json({ message: 'Xác nhận đã giao hàng thành công' });
   } catch (err) {
-    res.status(500).json({ message: 'Lỗi xác nhận đã giao', error: err.message });
+    console.error(err);
+    res.status(500).json({ message: 'Lỗi xác nhận đã giao' });
   }
 }
 

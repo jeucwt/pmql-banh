@@ -8,7 +8,8 @@ const getDanhSachNCC = async (req, res) => {
         );
         res.json(rows);
     } catch (err) {
-        res.status(500).json({ message: "Lỗi server", error: err.message });
+        console.error(err);
+        res.status(500).json({ message: "Lỗi server" });
     }
 };
 
@@ -25,7 +26,8 @@ const themNCC = async (req, res) => {
         );
         res.status(201).json({ message: "Thêm nhà cung cấp thành công", maNCC: result.insertId });
     } catch (err) {
-        res.status(500).json({ message: "Lỗi server", error: err.message });
+        console.error(err);
+        res.status(500).json({ message: "Lỗi server" });
     }
 };
 
@@ -44,7 +46,8 @@ const capNhatNCC = async (req, res) => {
         if (result.affectedRows === 0) return res.status(404).json({ message: "Không tìm thấy nhà cung cấp" });
         res.json({ message: "Cập nhật thành công" });
     } catch (err) {
-        res.status(500).json({ message: "Lỗi server", error: err.message });
+        console.error(err);
+        res.status(500).json({ message: "Lỗi server" });
     }
 };
 
@@ -62,7 +65,8 @@ const xoaNCC = async (req, res) => {
         if (err.code === "ER_ROW_IS_REFERENCED_2") {
             return res.status(409).json({ message: "Không thể xóa: nhà cung cấp đang có phiếu nhập liên kết" });
         }
-        res.status(500).json({ message: "Lỗi server", error: err.message });
+        console.error(err);
+        res.status(500).json({ message: "Lỗi server" });
     }
 };
 

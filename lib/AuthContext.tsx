@@ -74,7 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const mappedRole = mapDbRoleToFrontend(data.role);
       const loggedInUser: User = {
         id: String(data.maTK),
-        name: data.tenDangNhap,
+        name: data.hoTen || data.tenDangNhap,
         email: email,
         role: mappedRole,
       };
@@ -93,7 +93,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: name, // Sử dụng email làm tên đăng nhập
+          name: name,
           password: password,
           email: email,
           username: email,

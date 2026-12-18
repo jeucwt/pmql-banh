@@ -15,9 +15,9 @@ async function layDanhSachBanhDangBan(req, res) {
         `);
         res.json(rows);
     } catch (err) {
+        console.error(err);
         res.status(500).json({
-            message: "Lỗi khi lấy danh sách",
-            error: err.message,
+            message: "Lỗi khi lấy danh sách"
         });
     }
 }
@@ -35,9 +35,9 @@ async function layDanhSachBanh(req, res) {
         `);
         res.json(rows);
     } catch (err) {
+        console.error(err);
         res.status(500).json({
-            message: "Lỗi khi lấy danh sách",
-            error: err.message,
+            message: "Lỗi khi lấy danh sách"
         });
     }
 }
@@ -67,9 +67,9 @@ async function layChiTietBanhDangBan(req, res) {
 
         res.json(row[0]);
     } catch (err) {
+        console.error(err);
         res.status(500).json({
-            message: "Lỗi khi lấy chi tiết bánh",
-            error: err.message,
+            message: "Lỗi khi lấy chi tiết bánh"
         });
     }
 }
@@ -98,9 +98,9 @@ async function layChiTietBanh(req, res) {
 
         res.json(row[0]);
     } catch (err) {
+        console.error(err);
         res.status(500).json({
-            message: "Lỗi khi lấy chi tiết bánh",
-            error: err.message,
+            message: "Lỗi khi lấy chi tiết bánh"
         });
     }
 }
@@ -133,9 +133,7 @@ async function themBanh(req, res) {
         console.error(err);
         await conn.rollback();
         res.status(500).json({
-            message: "Lỗi khi thêm bánh",
-            error: err.message,
-            
+            message: "Lỗi khi thêm bánh"
         });
     } finally {
         conn.release();
@@ -167,30 +165,46 @@ async function capNhatBanh(req, res) {
             });
         }
         if (Array.isArray(sizes)) {
-            await conn.query('DELETE FROM SizeBanh WHERE MaBanh = ?', [id]);
-
+            // Không xóa-tạo lại SizeBanh: đơn hàng/phiếu SX cũ đang trỏ tới MaSize.
+            // Size trùng KichThuoc → cập nhật giá; size mới → thêm.
+            const [cu] = await conn.query('SELECT MaSize, KichThuoc FROM SizeBanh WHERE MaBanh = ?', [id]);
+            const giuLai = [];
             for (const size of sizes) {
+                const daCo = cu.find((c) => c.KichThuoc === size.kichThuoc);
+                if (daCo) {
+                    await conn.query('UPDATE SizeBanh SET GiaTien = ? WHERE MaSize = ?', [size.giaTien, daCo.MaSize]);
+                    giuLai.push(daCo.MaSize);
+                } else {
+                    await conn.query(
+                        'INSERT INTO SizeBanh (KichThuoc, GiaTien, MaBanh) VALUES (?, ?, ?)',
+                        [size.kichThuoc, size.giaTien, id]
+                    );
+                }
+            }
+            // Size bị bỏ: chỉ xóa khi chưa có đơn/phiếu SX nào dùng.
+            // shortcut: size đã có đơn thì vẫn còn hiển thị; muốn ẩn hẳn cần thêm cột trạng thái cho SizeBanh.
+            for (const c of cu) {
+                if (giuLai.includes(c.MaSize)) continue;
                 await conn.query(
-                `
-                INSERT INTO SizeBanh (KichThuoc, GiaTien, MaBanh)
-                VALUES (?, ?, ?)
-                `,
-                [size.kichThuoc, size.giaTien, id]
+                    `DELETE FROM SizeBanh WHERE MaSize = ?
+                     AND NOT EXISTS (SELECT 1 FROM ChiTietDH WHERE MaSize = ?)
+                     AND NOT EXISTS (SELECT 1 FROM ChiTietPSX WHERE MaSize = ?)`,
+                    [c.MaSize, c.MaSize, c.MaSize]
                 );
             }
-            }
+        }
 
             await conn.commit();
 
             res.json({
-            message: 'Cập nhật bánh thành công',
+            message: 'Cập nhật bánh thành công'
             });
         } catch (err) {
             await conn.rollback();
 
+            console.error(err);
             res.status(500).json({
-            message: 'Lỗi khi cập nhật bánh',
-            error: err.message,
+            message: 'Lỗi khi cập nhật bánh'
             });
         } finally {
             conn.release();
@@ -217,12 +231,12 @@ async function xoaBanh(req, res) {
     }
 
     res.json({
-      message: 'Đã ngừng bán bánh',
+      message: 'Đã ngừng bán bánh'
     });
   } catch (err) {
+    console.error(err);
     res.status(500).json({
-      message: 'Lỗi khi xóa bánh',
-      error: err.message,
+      message: 'Lỗi khi xóa bánh'
     });
   }
 }
@@ -234,7 +248,8 @@ async function uploadAnhBanh(req, res) {
         }
         res.json({ url: `/uploads/${req.file.filename}` });
     } catch (err) {
-        res.status(500).json({ message: 'Lỗi khi tải ảnh lên', error: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Lỗi khi tải ảnh lên' });
     }
 }
 

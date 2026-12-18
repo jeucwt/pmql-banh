@@ -18,7 +18,8 @@ const getDanhSachPhieu = async (req, res) => {
     `);
         res.json(rows);
     } catch (err) {
-        res.status(500).json({ message: "Lỗi server", error: err.message });
+        console.error(err);
+        res.status(500).json({ message: "Lỗi server" });
     }
 };
 
@@ -51,7 +52,8 @@ const getChiTietPhieu = async (req, res) => {
 
         res.json({ ...phieu, chiTiet });
     } catch (err) {
-        res.status(500).json({ message: "Lỗi server", error: err.message });
+        console.error(err);
+        res.status(500).json({ message: "Lỗi server" });
     }
 };
 
@@ -112,7 +114,8 @@ const taoPhieuNhap = async (req, res) => {
         res.status(201).json({ message: "Tạo phiếu nhập thành công", maPN });
     } catch (err) {
         await conn.rollback();
-        res.status(500).json({ message: "Lỗi server", error: err.message });
+        console.error(err);
+        res.status(500).json({ message: "Lỗi server" });
     } finally {
         conn.release();
     }
