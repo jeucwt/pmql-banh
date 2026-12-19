@@ -30,6 +30,10 @@ const DashBoardItems = [
         href: "/dashboard/nhapkho",
     },
     {
+        label: "Gợi ý nhập hàng (AI)",
+        href: "/dashboard/du-bao-nhap",
+    },
+    {
         label: "Đơn chờ sản xuất",
         href: "/dashboard/don-cho-sx",
     },
