@@ -1,0 +1,15 @@
+{
+  "_huongDan": "Ghép mỗi sản phẩm mà AI dự báo (article) với một bánh trong bảng Banh (maBanh). heSo dùng để thu nhỏ số liệu demo: tiệm Pháp bán nhiều hơn tiệm mình, ví dụ heSo 0.1 nghĩa là lấy 10% số dự báo. Để maBanh = null nếu chưa muốn ghép.",
+  "ghep": [
+    { "article": "CROISSANT", "maBanh": null, "heSo": 0.1 },
+    { "article": "PAIN AU CHOCOLAT", "maBanh": null, "heSo": 0.1 },
+    { "article": "TRADITIONAL BAGUETTE", "maBanh": null, "heSo": 0.05 },
+    { "article": "BAGUETTE", "maBanh": null, "heSo": 0.1 },
+    { "article": "BANETTE", "maBanh": null, "heSo": 0.1 },
+    { "article": "CEREAL BAGUETTE", "maBanh": null, "heSo": 0.2 },
+    { "article": "COUPE", "maBanh": null, "heSo": 0.1 },
+    { "article": "SPECIAL BREAD", "maBanh": null, "heSo": 0.2 },
+    { "article": "TARTELETTE", "maBanh": null, "heSo": 0.3 },
+    { "article": "FORMULE SANDWICH", "maBanh": null, "heSo": 0.3 }
+  ]
+}
